@@ -34,6 +34,13 @@ function EinBlock({ block }: { block: Block }) {
           </pre>
         </div>
       );
+    case 'klappe':
+      return (
+        <details className="klappe">
+          <summary>{block.titel}</summary>
+          <Bloecke bloecke={block.bloecke} />
+        </details>
+      );
     case 'tabelle':
       return (
         <div className="tabelle" tabIndex={0} role="group" aria-label={`Tabelle: ${block.kopf.join(', ')}`}>

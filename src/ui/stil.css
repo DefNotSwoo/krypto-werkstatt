@@ -345,3 +345,7 @@ textarea[aria-invalid='true'] { border-color: var(--orange-dunkel); border-width
 
 /* Modular rechnen */
 .umbruch, .satz { overflow-wrap: anywhere; }
+
+/* Stationen in den Hinweisen des Finales */
+.klappe { border-left: 3px solid var(--messing); padding-left: 0.8rem; }
+.klappe > :not(summary) { margin-top: 0.6rem; }

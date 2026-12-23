@@ -1,8 +1,7 @@
 import { bytesZuHex, textZuBytes } from '../../../crypto/bytes';
 import { diskreterLogarithmus, kanal, kleineTeiler } from '../../../crypto/dh';
 import { potenzModulo, wurzel } from '../../../crypto/modular';
-import { istPrim } from '../../../crypto/primzahlen';
-import { grosseZahl, primzahl } from '../../../zufall/primzahl';
+import { glattePrimzahl, grosseZahl, primzahl } from '../../../zufall/primzahl';
 import { neueFlag, ohneUmlaute, saetze } from '../../../zufall/texte';
 import type { Zufall } from '../../../zufall/zufall';
 import { formel, js, liste, tabelle, text } from '../../typen';
@@ -24,20 +23,6 @@ interface Werte {
   geheim: Uint8Array;
   /** Verschiedene Primteiler von p - 1. */
   teiler: bigint[];
-}
-
-const KLEINE_PRIMZAHLEN = Array.from({ length: 2000 }, (_, i) => BigInt(2 * i + 201)).filter((n) => istPrim(n));
-
-/** Primzahl p, bei der p - 1 nur aus verschiedenen kleinen Primzahlen besteht. */
-function glattePrimzahl(zufall: Zufall, bits: number): bigint {
-  for (;;) {
-    let produkt = 2n;
-    for (const q of zufall.mische(KLEINE_PRIMZAHLEN)) {
-      produkt *= q;
-      if (bitLaenge(produkt) >= bits) break;
-    }
-    if (istPrim(produkt + 1n)) return produkt + 1n;
-  }
 }
 
 function erzeuge(zufall: Zufall, stufe: Stufe): Werte {

@@ -15,13 +15,17 @@ export type Block =
   | { art: 'liste'; punkte: string[] }
   | { art: 'formel'; text: string }
   | { art: 'code'; sprache: 'js' | 'text'; text: string }
-  | { art: 'tabelle'; kopf: string[]; zeilen: string[][] };
+  | { art: 'tabelle'; kopf: string[]; zeilen: string[][] }
+  /** Eingeklappt, damit man bei mehreren Stationen nicht zu weit vorausliest. */
+  | { art: 'klappe'; titel: string; bloecke: Block[] };
 
 export const text = (inhalt: string): Block => ({ art: 'text', text: inhalt });
 export const liste = (...punkte: string[]): Block => ({ art: 'liste', punkte });
 export const formel = (inhalt: string): Block => ({ art: 'formel', text: inhalt });
 export const js = (inhalt: string): Block => ({ art: 'code', sprache: 'js', text: inhalt.trim() });
 export const tabelle = (kopf: string[], zeilen: string[][]): Block => ({ art: 'tabelle', kopf, zeilen });
+
+export const klappe = (titel: string, bloecke: Block[]): Block => ({ art: 'klappe', titel, bloecke });
 
 /** Öffentliche Datei, die Spielende ansehen und herunterladen können. */
 export interface Material {
