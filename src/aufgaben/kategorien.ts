@@ -31,7 +31,7 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'rsa',
     titel: 'RSA falsch benutzt',
     beschreibung: 'Schlechte Primzahlen und fehlendes Padding.',
-    geplant: ['Kleines n', 'Zu nahe Primzahlen', 'e = 3 ohne Padding', 'Gemeinsamer Modulus'],
+    geplant: [],
   },
   {
     id: 'protokolle',

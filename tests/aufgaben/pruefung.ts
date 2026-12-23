@@ -29,6 +29,7 @@ function hinweisCodeAusfuehren(bloecke: Block[], material: MaterialMap, orakel: 
 
 /** Das Orakel, wie es ein Angriff sieht: nur Fragen und Antworten. */
 function zugang(aufgabe: Aufgabe, stufe: Stufe, seed: string): OrakelZugang {
+  if (!aufgabe.orakel) return {};
   const orakel = orakelOeffnen(aufgabe, stufe, seed);
   return Object.fromEntries((aufgabe.orakel?.(stufe) ?? []).map((b) => [b.name, async (e: string) => orakel(b.name, e)]));
 }
@@ -36,6 +37,7 @@ function zugang(aufgabe: Aufgabe, stufe: Stufe, seed: string): OrakelZugang {
 /** Was von außen sichtbar ist. Aufgaben mit Orakel antworten zusätzlich auf ihre Beispiele. */
 function aeusseres(aufgabe: Aufgabe, stufe: Stufe, seed: string): unknown[] {
   const { material, flag } = baueVariante(aufgabe, stufe, seed);
+  if (!aufgabe.orakel) return [material, flag];
   const orakel = orakelOeffnen(aufgabe, stufe, seed);
   return [material, flag, ...(aufgabe.orakel?.(stufe) ?? []).map((b) => orakel(b.name, b.beispiel))];
 }
