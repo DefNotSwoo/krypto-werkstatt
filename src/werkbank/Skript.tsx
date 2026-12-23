@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { findeAufgabe } from '../aufgaben/register';
 import { KopierKnopf } from '../ui/KopierKnopf';
 import type { Ablage } from './ablage';
 import { ausfuehren } from './ausfuehren';
@@ -16,7 +17,7 @@ const limitName = (s: number) => (s < 60 ? `${s} Sekunden` : `${s / 60} Minuten`
 function endeText(ende: Ende, ms: number, sekunden: number): string {
   switch (ende.art) {
     case 'fertig':
-      return `Fertig nach ${ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} s`}.${ende.wert === null ? ' Mit return bekommst du hier ein Ergebnis.' : ''}`;
+      return `Fertig nach ${ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1).replace('.', ',')} s`}${ende.anfragen > 0 ? `, ${ende.anfragen} ${ende.anfragen === 1 ? 'Anfrage' : 'Anfragen'} an das Orakel` : ''}.${ende.wert === null ? ' Mit return bekommst du hier ein Ergebnis.' : ''}`;
     case 'gescheitert':
       return `Fehler${ende.zeile ? ` in Zeile ${ende.zeile}` : ''}: ${ende.text}`;
     case 'zeitlimit':
@@ -27,7 +28,9 @@ function endeText(ende: Ende, ms: number, sekunden: number): string {
 }
 
 export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze }) {
-  const start = useRef(codeLaden(stand.aufgabe) ?? vorlage(stand.material));
+  const befehle = (stand.variante && findeAufgabe(stand.aufgabe)?.orakel?.(stand.variante.stufe)) || [];
+  const neueVorlage = () => vorlage(stand.material, befehle);
+  const start = useRef(codeLaden(stand.aufgabe) ?? neueVorlage());
   const code = useRef(start.current);
   const griff = useRef<EditorGriff>(null);
   const [zeilen, setZeilen] = useState<Zeile[]>([]);
@@ -58,7 +61,14 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
       puffer.push(z);
       uhr ??= setTimeout(leeren, 60);
     };
-    const stopp = ausfuehren(code.current, stand.material, sekunden, beiZeile, (e) => {
+    const umgebung = {
+      material: stand.material,
+      orakel:
+        stand.variante && befehle.length > 0
+          ? { ort: { aufgabe: stand.aufgabe, ...stand.variante }, befehle: befehle.map((b) => b.name) }
+          : null,
+    };
+    const stopp = ausfuehren(code.current, umgebung, sekunden, beiZeile, (e) => {
       clearTimeout(uhr);
       leeren();
       laufend.current = null;
@@ -71,7 +81,7 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
 
   const merken = (neu: string) => {
     code.current = neu;
-    codeSichern(stand.aufgabe, neu === vorlage(stand.material) ? null : neu);
+    codeSichern(stand.aufgabe, neu === neueVorlage() ? null : neu);
   };
 
   const ergebnis = ende?.ende.art === 'fertig' ? ende.ende.wert : null;
@@ -93,6 +103,10 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
             {dateien.map((d) => (
               <code key={d} className="datei">{`material['${d}']`}</code>
             ))}
+            {befehle.length > 0 && 'Orakel: '}
+            {befehle.map((b) => (
+              <code key={b.name} className="datei">{`await orakel.${b.name}(…)`}</code>
+            ))}
           </>
         )}
       </p>
@@ -104,7 +118,7 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
         <button type="button" className="knopf haupt" onClick={abbrechen ?? starten}>
           {abbrechen ? 'Abbrechen' : 'Starten'}
         </button>
-        <button type="button" className="knopf" onClick={() => griff.current?.ersetze(vorlage(stand.material))}>
+        <button type="button" className="knopf" onClick={() => griff.current?.ersetze(neueVorlage())}>
           Vorlage einsetzen
         </button>
         <span className="format">

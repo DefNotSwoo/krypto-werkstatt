@@ -38,12 +38,38 @@ self.werkstatt = (() => {
   };
   self.addEventListener('unhandledrejection', (e) => scheitern(e.reason));
 
+  let anfragen = 0;
+
+  // Für jeden Befehl eine Funktion, die fragt und auf die Antwort wartet.
+  async function orakelVerbinden(befehle) {
+    const kanal = await new Promise((da) => {
+      self.addEventListener('message', (e) => da(e.ports[0]), { once: true });
+    });
+    const offen = new Map();
+    kanal.onmessage = ({ data }) => {
+      const { ja, nein, fehler } = offen.get(data.nr);
+      offen.delete(data.nr);
+      if ('fehler' in data) {
+        fehler.message = `Orakel: ${data.fehler}`;
+        nein(fehler);
+      } else ja(data.antwort);
+    };
+    const frage = (befehl) => (eingabe = '') => new Promise((ja, nein) => {
+      if (typeof eingabe !== 'string') throw new Error(`orakel.${befehl} erwartet Text, Bytes bitte als Hex.`);
+      // Schon hier angelegt, denn nur jetzt kennt der Stapel die Zeile des Aufrufs.
+      offen.set(++anfragen, { ja, nein, fehler: new Error() });
+      kanal.postMessage({ nr: anfragen, befehl, eingabe });
+    });
+    return Object.fromEntries(befehle.map((b) => [b, frage(b)]));
+  }
+
   return {
-    async starten(material, programm) {
+    async starten(material, befehle, programm) {
       self.material = material;
       try {
+        if (befehle.length > 0) self.orakel = await orakelVerbinden(befehle);
         const wert = await programm();
-        senden({ art: 'fertig', wert: wert === undefined ? null : kuerzen(alsText(wert)) });
+        senden({ art: 'fertig', wert: wert === undefined ? null : kuerzen(alsText(wert)), anfragen });
       } catch (e) {
         scheitern(e);
       }

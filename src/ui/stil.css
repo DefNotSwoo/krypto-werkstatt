@@ -321,3 +321,24 @@ textarea[aria-invalid='true'] { border-color: var(--orange-dunkel); border-width
 .ergebnis pre { background: var(--blatt); border: 2px solid var(--gruen); }
 .konsole pre { background: var(--petrol); color: var(--auf-petrol); }
 .konsole .warnung { color: var(--messing); }
+
+/* Orakel */
+.orakel { display: grid; gap: 0.6rem; justify-items: start; grid-template-columns: minmax(0, 1fr); background: var(--blatt); border: 1px solid var(--linie); border-radius: 5px; padding: 1rem; }
+.orakel h3 { font: 600 1.05rem var(--mono); }
+.orakel [role='status'] { display: grid; gap: 0.5rem; justify-items: start; width: 100%; grid-template-columns: minmax(0, 1fr); }
+.antwort { width: 100%; padding: 0.7rem 0.9rem; border-radius: 5px; background: var(--petrol); color: var(--auf-petrol); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow-y: auto; }
+.antwort.fehler { background: #f8e7c9; color: var(--orange-dunkel); }
+.orakel summary, .java summary { cursor: pointer; font-weight: 600; }
+.orakel dl { margin: 0.6rem 0 0; display: grid; gap: 0.6rem; font: 0.85rem var(--mono); }
+.orakel dt { color: var(--leise); overflow-wrap: anywhere; }
+.orakel dd { margin: 0; overflow-wrap: anywhere; }
+.java > :not(summary) { margin-top: 0.75rem; }
+
+/* Blockansicht */
+.blockbild { overflow-x: auto; max-height: 40rem; padding: 0.75rem; background: #fff; border: 1px solid var(--linie); border-radius: 5px; }
+.blockbild > div { display: flex; gap: 3px; margin-bottom: 3px; width: max-content; }
+.blockbild i { width: 2rem; height: 1.25rem; background: #dfe6e2; border-radius: 2px; }
+.blockbild i.andere { background: #8b9b99; }
+.blockbild.klein > div { gap: 0; margin: 0; }
+.blockbild.klein i { width: 0.7rem; height: 0.7rem; border-radius: 0; }
+.farbprobe { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; }

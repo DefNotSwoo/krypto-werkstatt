@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { materialMap } from '../aufgaben/variante';
-import type { Material, MaterialMap } from '../aufgaben/typen';
+import type { Material, MaterialMap, Stufe } from '../aufgaben/typen';
 import type { Format } from './formate';
 
 /**
@@ -13,7 +13,14 @@ export interface Ablage {
   xor: { daten: string; datenFormat: Format; schluessel: string; schluesselFormat: Format; ausgabe: Format };
   zaehlen: { text: string; art: 'buchstaben' | 'bytes'; schritt: number; start: number };
   /** Der Code selbst liegt je Aufgabe in codeSpeicher.ts. */
-  skript: { aufgabe: string; material: MaterialMap; sekunden: number };
+  skript: {
+    aufgabe: string;
+    material: MaterialMap;
+    sekunden: number;
+    /** Für das Orakel, das genau diese Variante spielt. */
+    variante: { stufe: Stufe; seed: string } | null;
+  };
+  bloecke: { text: string; breite: number };
 }
 
 const NAME = 'krypto-werkstatt-werkbank';
@@ -23,7 +30,8 @@ const LEER: Ablage = {
   umwandeln: { format: 'text', wert: 'Werkstatt' },
   xor: { daten: '', datenFormat: 'hex', schluessel: '', schluesselFormat: 'hex', ausgabe: 'text' },
   zaehlen: { text: '', art: 'buchstaben', schritt: 1, start: 1 },
-  skript: { aufgabe: 'frei', material: {}, sekunden: 30 },
+  skript: { aufgabe: 'frei', material: {}, sekunden: 30, variante: null },
+  bloecke: { text: '', breite: 8 },
 };
 
 function laden(): Ablage {
@@ -44,16 +52,23 @@ function sichern(ablage: Ablage): void {
 }
 
 interface Lieferung {
-  /** Diese Datei kommt in Umwandeln, XOR und Häufigkeiten. */
+  /** Diese Datei kommt in Umwandeln, XOR, Häufigkeiten und Blockansicht. */
   inhalt: string;
   /** Der Editor bekommt alle Dateien der Aufgabe. */
   alles: Material[];
   aufgabe: string;
+  variante: { stufe: Stufe; seed: string };
   herkunft: Ablage['herkunft'];
 }
 
+/** Nur Editor und Orakel, die anderen Werkzeuge behalten ihren Inhalt. */
+export function inDenEditor({ alles, aufgabe, variante, herkunft }: Omit<Lieferung, 'inhalt'>): void {
+  const alt = laden();
+  sichern({ ...alt, herkunft, skript: { ...alt.skript, aufgabe, variante, material: materialMap(alles) } });
+}
+
 /** Legt Material aus einer Aufgabe in alle Werkzeuge, zu denen es passt. */
-export function aufDieWerkbank({ inhalt, alles, aufgabe, herkunft }: Lieferung): void {
+export function aufDieWerkbank({ inhalt, alles, aufgabe, variante, herkunft }: Lieferung): void {
   const alt = laden();
   const istHex = /^[0-9a-f\s]+$/i.test(inhalt) && inhalt.replace(/\s/g, '').length % 2 === 0;
   sichern({
@@ -62,7 +77,8 @@ export function aufDieWerkbank({ inhalt, alles, aufgabe, herkunft }: Lieferung):
     umwandeln: { format: istHex ? 'hex' : 'text', wert: inhalt },
     xor: { ...alt.xor, daten: inhalt, datenFormat: istHex ? 'hex' : 'text' },
     zaehlen: { text: inhalt, art: istHex ? 'bytes' : 'buchstaben', schritt: 1, start: 1 },
-    skript: { ...alt.skript, aufgabe, material: materialMap(alles) },
+    skript: { ...alt.skript, aufgabe, variante, material: materialMap(alles) },
+    bloecke: istHex ? { text: inhalt, breite: 8 } : alt.bloecke,
   });
 }
 

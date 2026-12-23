@@ -4,6 +4,7 @@ import { KopierKnopf } from '../ui/KopierKnopf';
 import { springeZu } from '../ui/springeZu';
 import type { Ablage } from './ablage';
 import { useAblage } from './ablage';
+import { Blockansicht } from './Blockansicht';
 import { FORMATE, FORMAT_NAME, istText, lies, schreibe } from './formate';
 import type { Format } from './formate';
 import { Haeufigkeit } from './Haeufigkeit';
@@ -33,6 +34,7 @@ export function Werkbank() {
       <Umwandeln stand={ablage.umwandeln} setze={setze} />
       <Xor stand={ablage.xor} setze={setze} />
       <Haeufigkeit stand={ablage.zaehlen} setze={setze} />
+      <Blockansicht stand={ablage.bloecke} setze={setze} />
       <Skript stand={ablage.skript} setze={setze} />
     </div>
   );

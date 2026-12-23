@@ -30,11 +30,15 @@ export function codeSichern(aufgabe: string, code: string | null): void {
   }
 }
 
-/** Startpunkt mit den Dateien der Aufgabe und zwei nützlichen Umwandlungen. */
-export function vorlage(material: MaterialMap): string {
+/** Startpunkt mit Dateien und Orakel der Aufgabe und zwei nützlichen Umwandlungen. */
+export function vorlage(material: MaterialMap, befehle: { name: string; beispiel: string }[] = []): string {
   const dateien = Object.keys(material).map((d) => `//   material['${d}']`);
+  const fragen =
+    befehle.length === 0
+      ? ''
+      : `// So fragst du das Orakel, Eingabe und Antwort sind Text:\n${befehle.map((b) => `//   const antwort = await orakel.${b.name}('${b.beispiel}');`).join('\n')}\n`;
   return `${dateien.length > 0 ? `// Diese Dateien liegen als Text bereit:\n${dateien.join('\n')}` : '// Noch liegt kein Material auf der Werkbank.'}
-// console.log zeigt Zwischenergebnisse, return das Endergebnis.
+${fragen}// console.log zeigt Zwischenergebnisse, return das Endergebnis.
 
 const hexZuBytes = (hex) => (hex.match(/[0-9a-f]{2}/gi) ?? []).map((h) => parseInt(h, 16));
 const bytesZuText = (bytes) => bytes.map((b) => String.fromCharCode(b)).join('');

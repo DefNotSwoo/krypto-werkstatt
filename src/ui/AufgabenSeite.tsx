@@ -10,12 +10,13 @@ import {
 } from '../fortschritt/modell';
 import type { Stand } from '../fortschritt/modell';
 import { aendern, jetzigerFortschritt, standAendern, useFortschritt } from '../fortschritt/speicher';
-import { aufDieWerkbank } from '../werkbank/ablage';
+import { aufDieWerkbank, inDenEditor } from '../werkbank/ablage';
 import { neuerSeed } from '../zufall/seed';
 import { Bloecke } from './Bloecke';
 import { herunterladen } from './herunterladen';
 import { HinweisTafel } from './HinweisTafel';
 import { KopierKnopf } from './KopierKnopf';
+import { OrakelTafel } from './OrakelTafel';
 import { aufgabenLink } from './route';
 import type { Route } from './route';
 import { springeZu } from './springeZu';
@@ -60,6 +61,7 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
   const stand = useFortschritt().varianten[variante.schluessel] ?? LEERER_STAND;
   const basis = aufgabe.punkte[variante.stufe];
   const kategorie = KATEGORIEN.find((k) => k.id === aufgabe.kategorie);
+  const befehle = aufgabe.orakel?.(variante.stufe) ?? [];
   useAktiveZeit(variante.schluessel, !stand.geloest);
 
   const neueVariante = () => {
@@ -117,12 +119,24 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
               <MaterialAnsicht
                 key={m.datei}
                 material={m}
-                alles={variante.material}
                 aufgabe={aufgabe}
-                praefix={`${aufgabe.id}-${variante.stufe}-${variante.seed}`}
+                variante={variante}
               />
             ))}
           </section>
+          {befehle.length > 0 && (
+            <OrakelTafel
+              key={variante.schluessel}
+              ort={{ aufgabe: aufgabe.id, stufe: variante.stufe, seed: variante.seed }}
+              befehle={befehle}
+              onEditor={() => {
+                inDenEditor(lieferung(aufgabe, variante));
+                location.hash = '#/werkbank';
+                // Die Werkbank erscheint erst nach dem Wechsel der Adresse.
+                setTimeout(() => springeZu('skript-titel'), 100);
+              }}
+            />
+          )}
         </div>
 
         <aside className="aufgabe-seite" aria-label="Lösen">
@@ -155,14 +169,24 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
   );
 }
 
-interface MaterialProps {
-  material: Material;
-  alles: Material[];
-  aufgabe: Aufgabe;
-  praefix: string;
+/** Was Editor und Orakel über die offene Aufgabe wissen müssen. */
+function lieferung(aufgabe: Aufgabe, { material, stufe, seed }: Variante) {
+  return {
+    alles: material,
+    aufgabe: aufgabe.id,
+    variante: { stufe, seed },
+    herkunft: { titel: aufgabe.titel, link: location.hash },
+  };
 }
 
-function MaterialAnsicht({ material, alles, aufgabe, praefix }: MaterialProps) {
+interface MaterialProps {
+  material: Material;
+  aufgabe: Aufgabe;
+  variante: Variante;
+}
+
+function MaterialAnsicht({ material, aufgabe, variante }: MaterialProps) {
+  const praefix = `${aufgabe.id}-${variante.stufe}-${variante.seed}`;
   return (
     <figure className="material">
       <figcaption>
@@ -183,12 +207,7 @@ function MaterialAnsicht({ material, alles, aufgabe, praefix }: MaterialProps) {
             type="button"
             className="knopf klein"
             onClick={() => {
-              aufDieWerkbank({
-                inhalt: material.inhalt,
-                alles,
-                aufgabe: aufgabe.id,
-                herkunft: { titel: aufgabe.titel, link: location.hash },
-              });
+              aufDieWerkbank({ ...lieferung(aufgabe, variante), inhalt: material.inhalt });
               location.hash = '#/werkbank';
             }}
           >

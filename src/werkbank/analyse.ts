@@ -34,3 +34,26 @@ export function haeufigsteBytes(bytes: Uint8Array, hoechstens: number): [number,
   for (const b of bytes) anzahl.set(b, (anzahl.get(b) ?? 0) + 1);
   return [...anzahl].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, hoechstens);
 }
+
+/**
+ * Zerlegt Hex in Blöcke zu 16 Bytes. Bei mehreren Zeilen bleibt die Einteilung,
+ * sonst stehen `breite` Blöcke in einer Zeile. Ein kurzer Rest wird gemeldet.
+ */
+export function blockZeilen(text: string, breite: number): { zeilen: string[][]; fehler: string } {
+  const roh = text.trim().toLowerCase().split('\n').map((z) => z.replace(/\s+/g, ''));
+  if (roh.some((z) => !/^[0-9a-f]*$/.test(z))) return { zeilen: [], fehler: 'Hex erlaubt nur 0-9 und a-f.' };
+  const alle = roh.map((z) => z.match(/.{1,32}/g) ?? []);
+  const rest = alle.some((z) => z.some((b) => b.length < 32));
+  if (rest) return { zeilen: [], fehler: 'Die Länge ist kein Vielfaches von 16 Bytes (32 Hex-Zeichen).' };
+  if (alle.length > 1) return { zeilen: alle, fehler: '' };
+  const zeilen: string[][] = [];
+  for (let i = 0; i < alle[0].length; i += breite) zeilen.push(alle[0].slice(i, i + breite));
+  return { zeilen, fehler: '' };
+}
+
+/** Jeder Block mit seiner Anzahl, häufigste zuerst. */
+export function bloeckeZaehlen(bloecke: string[]): [string, number][] {
+  const anzahl = new Map<string, number>();
+  for (const b of bloecke) anzahl.set(b, (anzahl.get(b) ?? 0) + 1);
+  return [...anzahl].sort((a, b) => b[1] - a[1]);
+}
