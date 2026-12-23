@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "orakel": "node werkzeuge/orakel.mjs",
+    "aufgaben": "node werkzeuge/aufgaben.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
