@@ -13,7 +13,7 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'klassisch',
     titel: 'Klassisch',
     beschreibung: 'Verfahren von Hand, geknackt mit Zählen und Probieren.',
-    geplant: ['Substitution', 'Vigenère', 'Spaltentransposition'],
+    geplant: [],
   },
   {
     id: 'xor',

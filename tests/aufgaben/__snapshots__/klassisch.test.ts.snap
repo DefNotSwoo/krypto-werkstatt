@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`caesar > leicht > alte Links bleiben gültig 1`] = `"v1 e4b19ac4eb214179cde1efa1894c0a1449ccae1ab537370f21be83102da75148"`;
+
+exports[`caesar > mittel > alte Links bleiben gültig 1`] = `"v1 36672e17209da9aab49c43dbad18d6a4146ee838ea9d975e84ff89c50f0b91bc"`;
+
+exports[`caesar > schwer > alte Links bleiben gültig 1`] = `"v1 89a376ba0be35ab0bc572d73b03eafb12c0ddd2a2ba235a48b55aa91b2805460"`;
+
+exports[`substitution > leicht > alte Links bleiben gültig 1`] = `"v1 4eadc36d316410343e1c6985b270ab4e0557938c1a421eb758e5aca6a7dd2174"`;
+
+exports[`substitution > mittel > alte Links bleiben gültig 1`] = `"v1 fdddad547921f4026bcb4dc32d85a3aab7290bce849d2e13c8784fd0c6e58e04"`;
+
+exports[`substitution > schwer > alte Links bleiben gültig 1`] = `"v1 57a5105637faf46cdc0bd70aafaf33d94603d9be6f9272706f3b85c8c6120269"`;
+
+exports[`transposition > leicht > alte Links bleiben gültig 1`] = `"v1 7c5991bad843f0f867c7ac2e490222d98ff7a48a1520aa2e922671b7d1e943da"`;
+
+exports[`transposition > mittel > alte Links bleiben gültig 1`] = `"v1 b633c8e162c972fe407c614a40c44a24fcc92a6d0a29d1de6de2f5598c61f9d8"`;
+
+exports[`transposition > schwer > alte Links bleiben gültig 1`] = `"v1 0d0e727fb643506450754997c44bc5e56895188213796d3b123f5a32eb1f9d38"`;
+
+exports[`vigenere > leicht > alte Links bleiben gültig 1`] = `"v1 84e05a37d2ce87f927e0c51b497eb1c439069bf46fd0896dc53450c8aa556518"`;
+
+exports[`vigenere > mittel > alte Links bleiben gültig 1`] = `"v1 e61876102d6e6929f4dee7ea9c4d4112d5e483be372ba3fbcff9f8aca58da8cd"`;
+
+exports[`vigenere > schwer > alte Links bleiben gültig 1`] = `"v1 ed6fc08cb918a71a07632900120065aa95e41511e01b748fff6592423ab9f582"`;
