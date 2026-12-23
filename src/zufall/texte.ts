@@ -75,3 +75,26 @@ export function nurBuchstaben(text: string): string {
 export function inGruppen(text: string, laenge = 5): string {
   return (text.match(new RegExp(`.{1,${laenge}}`, 'g')) ?? []).join(' ');
 }
+
+/** Ein Wort aus der Werkstatt mit einer Länge von min bis max. */
+export function werkstattwort(zufall: Zufall, min: number, max: number): string {
+  return zufall.wahl(WORT.filter((w) => w.length >= min && w.length <= max));
+}
+
+/** Teilt lange Texte in Fünfergruppen mit acht Gruppen je Zeile. */
+export function alsFunkspruch(text: string): string {
+  return (text.match(/.{1,40}/g) ?? []).map((zeile) => inGruppen(zeile)).join('\n');
+}
+
+/**
+ * Codewort, dessen Buchstaben alle auch im übrigen Text vorkommen. Sonst wäre
+ * bei einer Substitution ein Buchstabe des Codeworts nur geraten.
+ */
+export function codewortZu(zufall: Zufall, text: string, mindestens: number): string {
+  const oft = (z: string) => text.split(z).length - 1;
+  let codewort = wortpaar(zufall).join('');
+  for (let i = 0; i < 500 && [...codewort].some((z) => oft(z) < mindestens); i++) {
+    codewort = wortpaar(zufall).join('');
+  }
+  return codewort;
+}

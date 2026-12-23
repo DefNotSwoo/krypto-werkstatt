@@ -41,3 +41,18 @@ export function klartextWert(bytes: Uint8Array): number {
   }
   return summe;
 }
+
+/**
+ * Koinzidenzindex: Wahrscheinlichkeit, dass zwei zufällig gezogene Buchstaben
+ * eines Textes gleich sind. Deutsch liegt bei etwa 0,076, Zufall bei 0,038.
+ */
+export function koinzidenzindex(text: string): number {
+  const anzahl = buchstabenZaehlen(text);
+  const n = anzahl.reduce((a, b) => a + b, 0);
+  return n < 2 ? 0 : anzahl.reduce((s, a) => s + a * (a - 1), 0) / (n * (n - 1));
+}
+
+/** Nur jeder n-te Buchstabe ab einer Startstelle (ab 0 gezählt). */
+export function jederNte(text: string, n: number, start: number): string {
+  return [...text.replace(/[^A-Za-z]/g, '')].filter((_, i) => i % n === start).join('');
+}
