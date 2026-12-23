@@ -10,6 +10,7 @@ import {
 } from '../fortschritt/modell';
 import type { Stand } from '../fortschritt/modell';
 import { aendern, jetzigerFortschritt, standAendern, useFortschritt } from '../fortschritt/speicher';
+import { aufDieWerkbank } from '../werkbank/ablage';
 import { neuerSeed } from '../zufall/seed';
 import { Bloecke } from './Bloecke';
 import { herunterladen } from './herunterladen';
@@ -112,7 +113,12 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
           <section aria-labelledby="material-titel">
             <h2 id="material-titel">Material</h2>
             {variante.material.map((m) => (
-              <MaterialAnsicht key={m.datei} material={m} praefix={`${aufgabe.id}-${variante.stufe}-${variante.seed}`} />
+              <MaterialAnsicht
+                key={m.datei}
+                material={m}
+                titel={aufgabe.titel}
+                praefix={`${aufgabe.id}-${variante.stufe}-${variante.seed}`}
+              />
             ))}
           </section>
         </div>
@@ -147,7 +153,7 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
   );
 }
 
-function MaterialAnsicht({ material, praefix }: { material: Material; praefix: string }) {
+function MaterialAnsicht({ material, titel, praefix }: { material: Material; titel: string; praefix: string }) {
   return (
     <figure className="material">
       <figcaption>
@@ -163,6 +169,16 @@ function MaterialAnsicht({ material, praefix }: { material: Material; praefix: s
             onClick={() => herunterladen(`${praefix}-${material.datei}`, material.inhalt)}
           >
             Herunterladen
+          </button>
+          <button
+            type="button"
+            className="knopf klein"
+            onClick={() => {
+              aufDieWerkbank(material.inhalt, { titel, link: location.hash });
+              location.hash = '#/werkbank';
+            }}
+          >
+            Zur Werkbank
           </button>
         </span>
       </figcaption>

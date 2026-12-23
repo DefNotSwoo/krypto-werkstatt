@@ -5,6 +5,7 @@ import { seedPruefen } from '../zufall/seed';
 export type Route =
   | { seite: 'karte' }
   | { seite: 'fortschritt' }
+  | { seite: 'werkbank' }
   | { seite: 'aufgabe'; id: string; stufe: Stufe | null; seed: string | null; version: number | null }
   | { seite: 'unbekannt' };
 
@@ -13,6 +14,7 @@ export function routeLesen(hash: string): Route {
   const [pfad, frage = ''] = hash.replace(/^#\/?/, '').split('?');
   if (pfad === '') return { seite: 'karte' };
   if (pfad === 'fortschritt') return { seite: 'fortschritt' };
+  if (pfad === 'werkbank') return { seite: 'werkbank' };
   const id = pfad.match(/^aufgabe\/([a-z0-9-]+)$/)?.[1];
   if (!id) return { seite: 'unbekannt' };
   const werte = new URLSearchParams(frage);

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AUFGABEN, findeAufgabe } from '../aufgaben/register';
 import { typErgebnis } from '../fortschritt/modell';
 import { useFortschritt } from '../fortschritt/speicher';
+import { Werkbank } from '../werkbank/Werkbank';
 import { AufgabenSeite } from './AufgabenSeite';
 import { FortschrittSeite } from './FortschrittSeite';
 import { Karte } from './Karte';
@@ -34,7 +35,8 @@ export function App() {
     inhalt.current?.focus({ preventScroll: true });
   }, [ort]);
 
-  const titel = aufgabe?.titel ?? (route.seite === 'fortschritt' ? 'Fortschritt' : null);
+  const seitentitel: Partial<Record<typeof route.seite, string>> = { fortschritt: 'Fortschritt', werkbank: 'Werkbank' };
+  const titel = aufgabe?.titel ?? seitentitel[route.seite] ?? null;
   useEffect(() => {
     document.title = titel ? `${titel} · Krypto-Werkstatt` : 'Krypto-Werkstatt';
   }, [titel]);
@@ -60,6 +62,9 @@ export function App() {
           <a href="#/" aria-current={route.seite === 'karte' ? 'page' : undefined}>
             Aufgaben
           </a>
+          <a href="#/werkbank" aria-current={route.seite === 'werkbank' ? 'page' : undefined}>
+            Werkbank
+          </a>
           <a href="#/fortschritt" aria-current={route.seite === 'fortschritt' ? 'page' : undefined}>
             Fortschritt
           </a>
@@ -70,6 +75,7 @@ export function App() {
       </header>
       <main ref={inhalt} tabIndex={-1}>
         {route.seite === 'karte' && <Karte fortschritt={fortschritt} />}
+        {route.seite === 'werkbank' && <Werkbank />}
         {route.seite === 'fortschritt' && <FortschrittSeite fortschritt={fortschritt} />}
         {route.seite === 'aufgabe' && aufgabe && <AufgabenSeite key={aufgabe.id} aufgabe={aufgabe} route={route} />}
         {(route.seite === 'unbekannt' || (route.seite === 'aufgabe' && !aufgabe)) && (

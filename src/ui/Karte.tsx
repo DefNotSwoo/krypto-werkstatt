@@ -4,6 +4,7 @@ import { STUFEN } from '../aufgaben/typen';
 import type { Aufgabe } from '../aufgaben/typen';
 import { typErgebnis } from '../fortschritt/modell';
 import type { Fortschritt } from '../fortschritt/modell';
+import { ZufallsWahl } from './ZufallsWahl';
 
 /** Welche Stufen eines Aufgabentyps sind schon gelöst? */
 function geloesteStufen(fortschritt: Fortschritt, id: string): Set<string> {
@@ -74,6 +75,8 @@ export function Karte({ fortschritt }: { fortschritt: Fortschritt }) {
           )}
         </div>
       </div>
+
+      <ZufallsWahl />
 
       <div className="wand">
         {KATEGORIEN.map((k) => (
