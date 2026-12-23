@@ -55,8 +55,8 @@ export function OrakelTafel({ ort, befehle, onEditor }: Props) {
     <section aria-labelledby="orakel-titel">
       <h2 id="orakel-titel">Orakel</h2>
       <p>
-        Diesen Server darfst du angreifen. Er läuft nur in deinem Browser. Von Hand reicht das zum Ausprobieren, für den
-        Angriff nimmst du am besten ein Programm.
+        Dieses Gegenüber darfst du angreifen. Es wird nur in deinem Browser simuliert. Von Hand reicht das zum
+        Ausprobieren, für den Angriff nimmst du am besten ein Programm.
       </p>
       {befehle.map((b) => (
         <Befehl key={b.name} befehl={b} fragen={fragen} />

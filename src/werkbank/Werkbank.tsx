@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { bytesZuHex } from '../crypto/bytes';
+import { sha256 } from '../crypto/sha256';
 import { xor } from '../crypto/xor';
 import { KopierKnopf } from '../ui/KopierKnopf';
 import { springeZu } from '../ui/springeZu';
@@ -30,7 +32,7 @@ export function Werkbank() {
         <h1>Werkbank</h1>
         {ablage.herkunft ? (
           <p>
-            Hier liegt das Material aus <a href={ablage.herkunft.link}>{ablage.herkunft.titel}</a>.
+            Zuletzt hergelegt: Material aus <a href={ablage.herkunft.link}>{ablage.herkunft.titel}</a>.
           </p>
         ) : (
           <p>Alles hier rechnet nur in deinem Browser. Material kannst du direkt aus einer Aufgabe herlegen.</p>
@@ -80,6 +82,11 @@ function Umwandeln({ stand, setze }: { stand: Ablage['umwandeln']; setze: Setze 
           );
         })}
       </div>
+      {bytes && (
+        <p className="leise umbruch">
+          SHA-256 dieser Bytes: <code>{bytesZuHex(sha256(bytes))}</code>
+        </p>
+      )}
       <p id="um-meldung" role="status" className={fehler ? 'meldung' : 'leise'}>
         {fehler ??
           `${bytes?.length} Bytes${bytes && !istText(bytes) ? '. Nicht alle davon sind lesbarer Text, im Textfeld steht dort �.' : ''}`}
