@@ -25,7 +25,8 @@ const ORT = [
   'in der stillen Halle', 'hinter dem Vorhang',
 ];
 
-const WORT = [
+/** Wörter für Flags und Schlüssel. Änderungen verändern alle alten Aufgaben. */
+export const WORT = [
   'AMBOSS', 'BOHRER', 'DRAHT', 'EISEN', 'FEDER', 'FUNKE', 'GEWINDE', 'HAMMER', 'HEBEL', 'HOBEL',
   'KESSEL', 'KETTE', 'KOLBEN', 'KUPFER', 'LAMPE', 'LEITER', 'MAGNET', 'MEISSEL', 'MESSING', 'MUTTER',
   'NAGEL', 'NIETE', 'PINSEL', 'RADNABE', 'RIEGEL', 'SCHRAUBE', 'SPINDEL', 'STEMPEL', 'VENTIL',

@@ -19,7 +19,7 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'xor',
     titel: 'XOR und Zufall',
     beschreibung: 'Schlüssel, die zu kurz, doppelt benutzt oder vorhersagbar sind.',
-    geplant: ['Wiederholter Schlüssel', 'Zweimal benutztes One-Time-Pad', 'Vorhersagbarer Zufall'],
+    geplant: [],
   },
   {
     id: 'aes',
