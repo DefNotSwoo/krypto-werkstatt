@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { materialMap } from '../aufgaben/variante';
 import type { Material, MaterialMap, Stufe } from '../aufgaben/typen';
 import type { Format } from './formate';
+import type { RechnungId } from './rechnen';
 
 /**
  * Was auf der Werkbank liegt, bleibt bis zum Schließen des Tabs. So geht beim
@@ -21,6 +22,7 @@ export interface Ablage {
     variante: { stufe: Stufe; seed: string } | null;
   };
   bloecke: { text: string; breite: number };
+  rechnen: { art: RechnungId; a: string; b: string; m: string };
 }
 
 const NAME = 'krypto-werkstatt-werkbank';
@@ -32,6 +34,7 @@ const LEER: Ablage = {
   zaehlen: { text: '', art: 'buchstaben', schritt: 1, start: 1 },
   skript: { aufgabe: 'frei', material: {}, sekunden: 30, variante: null },
   bloecke: { text: '', breite: 8 },
+  rechnen: { art: 'potenz', a: '3', b: '7', m: '11' },
 };
 
 function laden(): Ablage {

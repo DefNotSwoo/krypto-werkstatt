@@ -18,7 +18,7 @@ export function Blockansicht({ stand, setze }: { stand: Ablage['bloecke']; setze
 
   return (
     <section aria-labelledby="bloecke-titel">
-      <h2 id="bloecke-titel">Blockansicht</h2>
+      <h2 id="bloecke-titel" tabIndex={-1}>Blockansicht</h2>
       <p>Zerlegt Hex in Blöcke zu 16 Bytes. Blöcke, die mehrfach vorkommen, bekommen eine Farbe.</p>
       <textarea
         aria-label="Daten in Hex"

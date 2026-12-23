@@ -8,9 +8,19 @@ import { Blockansicht } from './Blockansicht';
 import { FORMATE, FORMAT_NAME, istText, lies, schreibe } from './formate';
 import type { Format } from './formate';
 import { Haeufigkeit } from './Haeufigkeit';
+import { Rechner } from './Rechner';
 import { Skript } from './Skript';
 
 export type Setze = ReturnType<typeof useAblage>[1];
+
+const WERKZEUGE = [
+  ['umwandeln', 'Umwandeln'],
+  ['xor', 'XOR'],
+  ['zaehlen', 'Häufigkeiten'],
+  ['bloecke', 'Blockansicht'],
+  ['rechnen', 'Modular rechnen'],
+  ['skript', 'JavaScript-Editor'],
+] as const;
 
 export function Werkbank() {
   const [ablage, setze] = useAblage();
@@ -26,15 +36,18 @@ export function Werkbank() {
           <p>Alles hier rechnet nur in deinem Browser. Material kannst du direkt aus einer Aufgabe herlegen.</p>
         )}
         <div className="knopfreihe">
-          <button type="button" className="knopf klein" onClick={() => springeZu('skript-titel')}>
-            Zum JavaScript-Editor
-          </button>
+          {WERKZEUGE.map(([id, name]) => (
+            <button key={id} type="button" className="knopf klein" onClick={() => springeZu(`${id}-titel`)}>
+              {name}
+            </button>
+          ))}
         </div>
       </header>
       <Umwandeln stand={ablage.umwandeln} setze={setze} />
       <Xor stand={ablage.xor} setze={setze} />
       <Haeufigkeit stand={ablage.zaehlen} setze={setze} />
       <Blockansicht stand={ablage.bloecke} setze={setze} />
+      <Rechner stand={ablage.rechnen} setze={setze} />
       <Skript stand={ablage.skript} setze={setze} />
     </div>
   );
@@ -44,7 +57,7 @@ function Umwandeln({ stand, setze }: { stand: Ablage['umwandeln']; setze: Setze 
   const { bytes, fehler } = lies(stand.format, stand.wert);
   return (
     <section aria-labelledby="umwandeln-titel">
-      <h2 id="umwandeln-titel">Umwandeln</h2>
+      <h2 id="umwandeln-titel" tabIndex={-1}>Umwandeln</h2>
       <p>Schreib in ein beliebiges Feld, die anderen folgen.</p>
       <div className="felder">
         {FORMATE.map((f) => {
@@ -100,7 +113,7 @@ function Xor({ stand, setze }: { stand: Ablage['xor']; setze: Setze }) {
 
   return (
     <section aria-labelledby="xor-titel">
-      <h2 id="xor-titel">XOR</h2>
+      <h2 id="xor-titel" tabIndex={-1}>XOR</h2>
       <p>Ist der Schlüssel kürzer als die Daten, wiederholt er sich.</p>
       <div className="felder">
         <div className="feld">

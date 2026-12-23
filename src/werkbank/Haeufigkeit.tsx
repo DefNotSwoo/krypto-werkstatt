@@ -11,7 +11,7 @@ const zahl = (x: number, stellen: number) => x.toFixed(stellen).replace('.', ','
 export function Haeufigkeit({ stand, setze }: { stand: Ablage['zaehlen']; setze: Setze }) {
   return (
     <section aria-labelledby="zaehlen-titel">
-      <h2 id="zaehlen-titel">Häufigkeiten</h2>
+      <h2 id="zaehlen-titel" tabIndex={-1}>Häufigkeiten</h2>
       <div className="felder">
         <div className="feld breit">
           <label htmlFor="zaehl-text">Text</label>

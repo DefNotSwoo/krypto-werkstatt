@@ -3,6 +3,8 @@ import { zufaelligeAufgabe } from '../src/aufgaben/auswahl';
 import { AUFGABEN } from '../src/aufgaben/register';
 import { buchstabenAnalyse, haeufigsteBytes, haeufigsteGruppen } from '../src/werkbank/analyse';
 import { FORMATE, istText, lies, schreibe } from '../src/werkbank/formate';
+import { rechnen, zahlLesen } from '../src/werkbank/rechnen';
+import type { RechnungId } from '../src/werkbank/rechnen';
 
 describe('Umwandeln', () => {
   it('jedes Format übersteht den Weg über jedes andere', () => {
@@ -50,5 +52,37 @@ describe('Zufällige Aufgabe', () => {
     expect(zufaelligeAufgabe([a, b], { kategorie: 'alle', stufe: 'alle' }, a.id, erste)?.aufgabe).toBe(b);
     expect(zufaelligeAufgabe([a], { kategorie: 'alle', stufe: 'alle' }, a.id, erste)?.aufgabe).toBe(a);
     expect(zufaelligeAufgabe([], { kategorie: 'alle', stufe: 'alle' }, null, erste)).toBeNull();
+  });
+});
+
+describe('Modular rechnen', () => {
+  const r = (art: RechnungId, a = '', b = '', m = '') => rechnen(art, { a, b, m });
+
+  it('versteht dezimal, Hex, Text und kopierte Zeilen', () => {
+    expect(zahlLesen(' 12 345 ', 'a')).toBe(12345n);
+    expect(zahlLesen('0xFf', 'a')).toBe(255n);
+    expect(zahlLesen('-0x10', 'a')).toBe(-16n);
+    expect(zahlLesen('n = 3233', 'a')).toBe(3233n);
+    expect(zahlLesen('"KW"', 'a')).toBe(0x4b57n);
+    for (const x of ['', '1.5', 'abc', '1e9', '0x', '9'.repeat(2501)]) expect(() => zahlLesen(x, 'a'), x).toThrow();
+  });
+
+  it('rechnet', () => {
+    expect(r('potenz', '3', '7', '11')).toMatchObject({ ergebnis: 9n });
+    expect(r('potenz', '3', '-1', '7')).toMatchObject({ ergebnis: 5n });
+    expect(r('inverses', '3', '', '7')).toMatchObject({ ergebnis: 5n });
+    expect(r('inverses', '6', '', '9')).toMatchObject({ ergebnis: null, satz: expect.stringContaining('3') });
+    expect(r('mal', '-3', '5', '7')).toMatchObject({ ergebnis: 6n });
+    expect(r('teilen', '-7', '2')).toMatchObject({ ergebnis: -4n, satz: 'Rest: 1' });
+    expect(r('ggt', '240', '46')).toMatchObject({ ergebnis: 2n, satz: 'a · (-9) + b · (47) = 2' });
+    expect(r('wurzel', '27', '3')).toMatchObject({ ergebnis: 3n, satz: expect.stringContaining('genau') });
+    expect(r('prim', '97')).toMatchObject({ satz: expect.stringContaining('Ja') });
+    expect(r('text', String(0x4b57n))).toMatchObject({ text: 'KW' });
+  });
+
+  it('meldet Fehler, statt abzustürzen', () => {
+    for (const e of [r('potenz', '3', '7', '0'), r('teilen', '3', '0'), r('wurzel', '-1', '2'), r('wurzel', '8', '0'), r('potenz', '3', '7')]) {
+      expect(e.fehler).toEqual(expect.any(String));
+    }
   });
 });
