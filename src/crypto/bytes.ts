@@ -77,3 +77,14 @@ export function base64ZuBytes(base64: string): Uint8Array {
   }
   return bytes;
 }
+
+/** Bytes als eine große Zahl, das erste Byte zählt am meisten (wie `new BigInteger(1, bytes)`). */
+export function bytesZuZahl(bytes: Uint8Array): bigint {
+  return BigInt(`0x${bytesZuHex(bytes) || '0'}`);
+}
+
+/** Umkehrung ohne führende Nullbytes. */
+export function zahlZuBytes(zahl: bigint): Uint8Array {
+  const hex = zahl.toString(16);
+  return zahl === 0n ? new Uint8Array(0) : hexZuBytes(hex.length % 2 ? `0${hex}` : hex);
+}
