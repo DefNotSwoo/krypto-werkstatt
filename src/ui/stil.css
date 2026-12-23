@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light;
+  --papier: #eef0eb;
+  --blatt: #fbfcf9;
+  --tinte: #18282c;
+  --leise: #4d6065;
+  --linie: #c3ccc8;
+  --petrol: #123f49;
+  --petrol-hell: #1f5a66;
+  --auf-petrol: #e8f0ee;
+  --auf-petrol-leise: #a9c4c6;
+  --orange: #b9410a;
+  --orange-dunkel: #96330a;
+  --messing: #f0a24b;
+  --gruen: #1f6b43;
+  --serif: 'Bitter Variable', Georgia, serif;
+  --sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 400 1.0625rem/1.55 var(--sans);
+}
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -0.015em; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1.125rem; font-weight: 700; }
+p, ul, ol { margin: 0; }
+a { color: var(--petrol-hell); text-underline-offset: 0.18em; }
+code, pre { font-family: var(--mono); font-size: 0.9em; }
+:not(pre) > code {
+  background: #dfe6e2;
+  border-radius: 3px;
+  padding: 0.08em 0.32em;
+  overflow-wrap: anywhere;
+}
+pre { margin: 0; line-height: 1.6; }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+main:focus, h2:focus { outline: none; }
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sprungmarke { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: var(--blatt); padding: 0.6rem 1rem; }
+.sprungmarke:focus { top: 0.5rem; }
+.leise { color: var(--leise); font-size: 0.95rem; }
+
+/* Kopfzeile */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 2rem;
+  padding: 0.7rem clamp(1rem, 4vw, 3rem);
+  background: var(--blatt);
+  border-bottom: 1px solid var(--linie);
+}
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 750 1.15rem var(--serif);
+  color: var(--tinte);
+  text-decoration: none;
+}
+.kopf nav { display: flex; gap: 0.25rem; }
+.kopf nav a { padding: 0.45rem 0.7rem; color: var(--tinte); text-decoration: none; border-bottom: 3px solid transparent; }
+.kopf nav a:hover { border-color: var(--linie); }
+.kopf nav a[aria-current] { border-color: var(--orange); font-weight: 600; }
+.kopf-punkte { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+main { max-width: 84rem; margin: 0 auto; padding: 2.25rem clamp(1rem, 4vw, 3rem) 5rem; }
+.schmal { max-width: 44rem; display: grid; gap: 1.25rem; justify-items: start; }
+
+/* Knöpfe */
+.knopf {
+  display: inline-block;
+  font: 600 1rem/1.3 var(--sans);
+  padding: 0.6rem 1rem;
+  color: var(--tinte);
+  background: var(--blatt);
+  border: 1px solid #8b9b99;
+  border-radius: 5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.knopf:hover { background: #e3e9e5; }
+.knopf.haupt { background: var(--orange); border-color: var(--orange); color: #fff; }
+.knopf.haupt:hover { background: var(--orange-dunkel); }
+.knopf.klein { font-size: 0.95rem; padding: 0.42rem 0.75rem; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Aufgabenkarte */
+.karte-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-bottom: 2rem; }
+.karte-kopf > div:first-child { flex: 1 1 26rem; max-width: 40rem; }
+.karte-kopf h1 { margin-bottom: 0.5rem; }
+.karte-stand { display: grid; gap: 0.6rem; justify-items: start; }
+progress { width: 100%; height: 0.6rem; appearance: none; border: 0; background: #d3dbd7; border-radius: 3px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #d3dbd7; }
+progress::-webkit-progress-value { background: var(--gruen); }
+progress::-moz-progress-bar { background: var(--gruen); }
+
+.wand {
+  background: radial-gradient(circle at 12px 12px, #0b2d35 2.5px, transparent 3px) 0 0 / 24px 24px, var(--petrol);
+  border: 10px solid #d9c39c;
+  border-radius: 6px;
+  color: var(--auf-petrol);
+}
+.wand section { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; padding: 1.5rem; }
+.wand section + section { border-top: 2px solid #0b2d35; }
+.schild { align-self: start; background: var(--blatt); color: var(--tinte); padding: 0.75rem 0.9rem; border-radius: 3px; }
+.schild p { font-size: 0.95rem; line-height: 1.4; color: var(--leise); margin-top: 0.25rem; }
+.haken { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: stretch; }
+.werkzeug {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  width: 25rem;
+  max-width: 100%;
+  padding: 1rem;
+  background: var(--petrol);
+  border: 2px solid #4b8089;
+  border-radius: 5px;
+  color: var(--auf-petrol);
+  text-decoration: none;
+}
+.werkzeug:hover { border-color: var(--messing); background: #174a55; }
+.wand :focus-visible { outline-color: var(--messing); }
+.werkzeug svg { flex: none; width: 4.75rem; height: 4.75rem; }
+/* Schattenbrett: Umriss, solange das Werkzeug fehlt, danach gefüllt. */
+.werkzeug path { fill: none; stroke: var(--auf-petrol-leise); stroke-width: 1.2; stroke-dasharray: 2.5 2; }
+.werkzeug.geloest path { fill: var(--messing); stroke: none; }
+.werkzeug-text { display: grid; gap: 0.3rem; align-content: start; line-height: 1.35; }
+.werkzeug strong { font: 700 1.1rem/1.25 var(--serif); }
+.stufen { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; color: var(--auf-petrol-leise); font-size: 0.95rem; }
+.stufen .fertig { color: var(--messing); font-weight: 600; }
+.werkzeug-fuss { font-weight: 600; font-size: 0.95rem; }
+.leer {
+  display: grid;
+  align-content: center;
+  min-height: 4.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed #4b8089;
+  border-radius: 5px;
+  background: var(--petrol);
+  color: var(--auf-petrol-leise);
+  line-height: 1.35;
+}
+.leer span { font-size: 0.875rem; }
+
+/* Aufgabenseite */
+.aufgabe-kopf { display: grid; gap: 0.7rem; margin-bottom: 1.75rem; }
+.pfad { color: var(--leise); }
+.aufgabe-daten { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.75rem; }
+.stufenwahl { display: flex; border: 1px solid #8b9b99; border-radius: 5px; padding: 0; margin: 0; background: var(--blatt); }
+.stufenwahl label { position: relative; cursor: pointer; }
+.stufenwahl input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.stufenwahl span { display: block; padding: 0.4rem 0.95rem; border-radius: 4px; }
+.stufenwahl input:checked + span { background: var(--petrol); color: #fff; font-weight: 600; }
+.stufenwahl input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.aufgabe-raster { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.25rem; align-items: start; }
+.aufgabe-text, .aufgabe-text > section, .aufgabe-seite { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.aufgabe-text { gap: 2rem; }
+.aufgabe-text p { max-width: 42rem; }
+.aufgabe-text > section:first-child { font-size: 1.125rem; }
+
+.material { margin: 0; background: var(--blatt); border: 1px solid var(--linie); border-radius: 5px; }
+.material figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--linie);
+}
+.material figcaption > span:first-child { display: grid; flex: 1 1 16rem; }
+.material figcaption strong { font: 600 1rem var(--mono); }
+.material pre { padding: 1rem; max-height: 28rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.material pre.zeilen { white-space: pre; overflow-wrap: normal; }
+
+.tafel { background: var(--blatt); border: 1px solid var(--linie); border-radius: 5px; padding: 1.1rem 1.2rem; display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+.tafel.geschafft { border: 2px solid var(--gruen); }
+.tafel.geschafft h2 { color: var(--gruen); }
+form label { font-weight: 600; }
+.flag-zeile { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
+.flag-zeile input {
+  flex: 1;
+  min-width: 0;
+  font: 400 1rem var(--mono);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #6d7f7e;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--tinte);
+}
+.flag-zeile input::placeholder { color: #66777a; }
+.meldung { color: var(--orange-dunkel); font-weight: 600; }
+.meldung:not(:empty) { margin-top: 0.5rem; }
+.hilfe { border-top: 1px solid var(--linie); padding-top: 0.75rem; display: grid; gap: 0.6rem; }
+.notiz { background: #f8e7c9; border-radius: 5px; padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
+
+.hinweise { list-style: none; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
+.hinweis-knopf, .hinweise .zu { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.6rem 0.8rem; border-radius: 5px; }
+.hinweis-knopf { font: 600 1rem/1.3 var(--sans); text-align: left; color: #fff; background: var(--petrol); border: 0; cursor: pointer; }
+.hinweis-knopf:hover { background: var(--petrol-hell); }
+.hinweise .zu { color: var(--leise); border: 1px dashed var(--linie); }
+.hinweise .rueckfrage { display: grid; gap: 0.6rem; padding: 0.8rem; background: #f8e7c9; border-radius: 5px; }
+.hinweise details { border: 1px solid var(--linie); border-radius: 5px; padding: 0.6rem 0.8rem; }
+.hinweise summary { font-weight: 600; cursor: pointer; }
+.hinweise details > :not(summary) { margin-top: 0.6rem; }
+
+.formel { background: #e2e9e6; border-radius: 4px; padding: 0.75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code { background: var(--petrol); color: var(--auf-petrol); border-radius: 5px; padding: 0.75rem; }
+.code pre { overflow-x: auto; margin-top: 0.75rem; font-size: 0.85rem; }
+.tabelle { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.4rem 1.4rem 0.4rem 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+th { font-weight: 600; white-space: nowrap; }
+.erklaerung td { font: 0.9rem var(--mono); white-space: pre; }
+
+.erklaerung { grid-column: 1; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); border-top: 3px solid var(--gruen); padding-top: 1.75rem; }
+.erklaerung > h2 { font-size: 1.6rem; }
+.erklaerung > h3 { margin-top: 0.9rem; }
+.erklaerung p, .erklaerung ul { max-width: 44rem; }
+.erklaerung ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+
+dialog { border: 1px solid var(--linie); border-radius: 6px; padding: 1.5rem; max-width: 30rem; color: var(--tinte); background: var(--blatt); }
+dialog[open] { display: grid; gap: 1rem; }
+dialog::backdrop { background: rgb(11 45 53 / 0.55); }
+
+/* Breit: Die Lösungsspalte bleibt beim Lesen des Materials sichtbar. */
+@media (min-width: 60.01rem) {
+  .aufgabe-seite { grid-row: 1 / span 2; grid-column: 2; }
+}
+@media (max-width: 60rem) {
+  .aufgabe-raster { grid-template-columns: minmax(0, 1fr); }
+  .wand section { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.1rem; }
+}
+@media (max-width: 34rem) {
+  .haken, .haken > li:not(.leer) { width: 100%; }
+  .wand { border-width: 6px; }
+  main { padding-top: 1.5rem; }
+  .werkzeug svg { width: 3.5rem; height: 3.5rem; }
+}
+
+/* Leere Meldebereiche bleiben für Vorleseprogramme da, nehmen aber keinen Platz. */
+.tafel > [role='status']:empty { margin-top: -0.75rem; }

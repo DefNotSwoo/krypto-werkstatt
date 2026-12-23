@@ -1,0 +1,31 @@
+import { STUFEN } from '../aufgaben/typen';
+import type { Stufe } from '../aufgaben/typen';
+import { seedPruefen } from '../zufall/seed';
+
+export type Route =
+  | { seite: 'karte' }
+  | { seite: 'fortschritt' }
+  | { seite: 'aufgabe'; id: string; stufe: Stufe | null; seed: string | null; version: number | null }
+  | { seite: 'unbekannt' };
+
+/** Die Adresse steht hinter dem #, weil GitHub Pages keine Umleitungen kennt. */
+export function routeLesen(hash: string): Route {
+  const [pfad, frage = ''] = hash.replace(/^#\/?/, '').split('?');
+  if (pfad === '') return { seite: 'karte' };
+  if (pfad === 'fortschritt') return { seite: 'fortschritt' };
+  const id = pfad.match(/^aufgabe\/([a-z0-9-]+)$/)?.[1];
+  if (!id) return { seite: 'unbekannt' };
+  const werte = new URLSearchParams(frage);
+  const version = Number(werte.get('v'));
+  return {
+    seite: 'aufgabe',
+    id,
+    stufe: STUFEN.find((s) => s === werte.get('stufe')) ?? null,
+    seed: seedPruefen(werte.get('seed')),
+    version: Number.isInteger(version) && version > 0 ? version : null,
+  };
+}
+
+export function aufgabenLink(id: string, stufe: Stufe, seed: string, version: number): string {
+  return `#/aufgabe/${id}?${new URLSearchParams({ stufe, seed, v: String(version) })}`;
+}
