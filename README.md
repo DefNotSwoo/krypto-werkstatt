@@ -31,7 +31,7 @@ npm run dev
 | `npm run orakel` | Orakel auf `127.0.0.1:4100`, für Lösungen in Java oder anderen Sprachen |
 | `npm run aufgaben -- pruefe <id>` | eine Aufgabe mit vielen zusätzlichen Seeds prüfen |
 
-`dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages.
+`dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages. Der Workflow `.github/workflows/seite.yml` testet jeden Stand auf `main`. Veröffentlicht wird nur von Hand über **Actions > Seite > Run workflow**.
 
 ## Ehrlich gesagt
 

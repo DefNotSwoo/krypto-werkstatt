@@ -35,6 +35,7 @@ export default defineConfig({
   plugins: [react(), sicherheitsregeln],
   test: {
     include: ['tests/**/*.test.ts'],
-    testTimeout: 60_000,
+    // Großzügig, weil die Rechner bei GitHub deutlich langsamer sind.
+    testTimeout: 180_000,
   },
 });
