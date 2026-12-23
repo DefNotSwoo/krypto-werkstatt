@@ -1,7 +1,7 @@
 import { chinesischerRest, wurzel } from '../../../crypto/modular';
 import { zahlZuText } from '../../../crypto/rsa';
 import type { Loesung } from '../../typen';
-import { werteLesen } from '../hilfen';
+import { werteLesen } from '../../zahlen';
 
 const loesung: Loesung = (material) => {
   const w = werteLesen(material);

@@ -5,7 +5,7 @@ import { neueFlag, ohneUmlaute, saetze, werkstattwort } from '../../../zufall/te
 import type { Zufall } from '../../../zufall/zufall';
 import { formel, js, liste, text } from '../../typen';
 import type { Aufgabe, Block, Stufe } from '../../typen';
-import { alsDatei, bitLaenge, codeAus, JS, kurz, TEXT_ALS_ZAHL } from '../hilfen';
+import { alsDatei, bitLaenge, codeAus, JS, kurz, TEXT_ALS_ZAHL } from '../../zahlen';
 
 interface Werte {
   stufe: Stufe;

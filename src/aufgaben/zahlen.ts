@@ -1,4 +1,4 @@
-import type { MaterialMap } from '../typen';
+import type { MaterialMap } from './typen';
 
 /** Dateiinhalt mit einer Zahl je Zeile, zum Beispiel "n = 3233". */
 export const alsDatei = (werte: Record<string, bigint | number>) =>

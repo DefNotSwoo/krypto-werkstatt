@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`kleine-gruppe > leicht > alte Links bleiben gültig 1`] = `"v1 34bce820ef7f913f3c57171869f67a4f865d87333d749e3d39c7b3b109ea2ee7"`;
+
+exports[`kleine-gruppe > mittel > alte Links bleiben gültig 1`] = `"v1 4453d416a678c0cedca0e2f08fc9b6ea549b3392232b4ca3f0f5986b4c9d88bb"`;
+
+exports[`kleine-gruppe > schwer > alte Links bleiben gültig 1`] = `"v1 1602d993e52a1b73cabd8f0bd4b0181ad2165e37e3a083fb9e7688f4ddfcc339"`;

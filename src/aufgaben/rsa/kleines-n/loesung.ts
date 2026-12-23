@@ -2,7 +2,7 @@ import { ggT } from '../../../crypto/modular';
 import { pollardRho } from '../../../crypto/primzahlen';
 import { rsaEntschluesseln, rsaSchluessel, zahlZuText } from '../../../crypto/rsa';
 import type { Loesung } from '../../typen';
-import { werteLesen } from '../hilfen';
+import { werteLesen } from '../../zahlen';
 
 const loesung: Loesung = (material) => {
   const w = werteLesen(material);

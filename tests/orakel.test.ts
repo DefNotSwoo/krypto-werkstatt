@@ -53,3 +53,13 @@ describe('Blockansicht', () => {
     expect(bloeckeZaehlen(['x', 'y', 'y'])).toEqual([['y', 2], ['x', 1]]);
   });
 });
+
+describe('Gedächtnis', () => {
+  it('gilt nur innerhalb einer Verbindung', () => {
+    const aufgabe = findeAufgabe('mitm')!;
+    const eins = orakelOeffnen(aufgabe, 'mittel', 'k7m2-x9qd');
+    eins('anna', '1024');
+    expect(eins('annaweiter', '00')).toContain('nicht das Losungswort');
+    expect(orakelOeffnen(aufgabe, 'mittel', 'k7m2-x9qd')('annaweiter', '00')).toContain('wartet noch');
+  });
+});

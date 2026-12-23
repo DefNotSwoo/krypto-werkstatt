@@ -18,10 +18,11 @@ export function orakelOeffnen(aufgabe: Aufgabe, stufe: Stufe, seed: string): Ora
   // Eigener Zufall für die Antworten, damit er die Variante nicht verändert.
   const zufall = new Zufall(`${schluessel}|orakel`);
   const befehle = aufgabe.orakel?.(stufe) ?? [];
+  const gedaechtnis = new Map<string, unknown>();
   return (befehl, eingabe) => {
     const treffer = befehle.find((b) => b.name === befehl);
     if (!treffer) throw new Error(`Dieses Orakel kennt den Befehl „${befehl}“ nicht.`);
     if (eingabe.length > MAX_EINGABE) throw new Error(`Das Orakel nimmt höchstens ${MAX_EINGABE} Zeichen an.`);
-    return treffer.antworte(w, eingabe, zufall);
+    return treffer.antworte(w, eingabe, zufall, gedaechtnis);
   };
 }

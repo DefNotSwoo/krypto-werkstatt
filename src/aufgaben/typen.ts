@@ -42,8 +42,11 @@ export interface OrakelBefehl<W> {
   eingabe: string;
   /** Eine gültige Eingabe, für die Oberfläche und die Tests. */
   beispiel: string;
-  /** Wirft einen Fehler, wenn die Eingabe unlesbar ist. */
-  antworte(w: W, eingabe: string, zufall: Zufall): string;
+  /**
+   * Wirft einen Fehler, wenn die Eingabe unlesbar ist. In `gedaechtnis` merkt sich
+   * der Server etwas bis zur nächsten Anfrage, jede Verbindung beginnt leer.
+   */
+  antworte(w: W, eingabe: string, zufall: Zufall, gedaechtnis: Map<string, unknown>): string;
 }
 
 /** So sieht ein Angriff das Orakel: pro Befehl eine Funktion. */

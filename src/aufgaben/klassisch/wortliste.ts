@@ -1,6 +1,6 @@
 /**
- * Wörterbuch des Angreifers, nur von den Lösungsangriffen benutzt. Es enthält
- * allgemeine Wörter aus Werkstatt und Haushalt, mehr als je in Aufgaben vorkommen.
+ * Wörterbuch des Angreifers für die Lösungsangriffe. Die Aufgabe „wortliste“ gibt
+ * es auch als Material heraus. Änderungen verändern deshalb deren alte Varianten.
  */
 export const WOERTER = `
 AHLE AMBOSS ANKER ANTRIEB AXT BANDSAEGE BECHER BEIL BESEN BLECH BOHRER BOLZEN BRETT BUERSTE DECKEL DICHTUNG DRAHT

@@ -37,7 +37,7 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'protokolle',
     titel: 'Hashes und Protokolle',
     beschreibung: 'Gute Bausteine, falsch zusammengesetzt.',
-    geplant: ['Wortliste und Salt', 'Length Extension', 'Diffie-Hellman, kleine Gruppe', 'Man-in-the-Middle'],
+    geplant: [],
   },
   {
     id: 'finale',

@@ -2,7 +2,7 @@ import { ggT } from '../../../crypto/modular';
 import { fermatFaktoren } from '../../../crypto/primzahlen';
 import { rsaEntschluesseln, rsaSchluessel, zahlZuText } from '../../../crypto/rsa';
 import type { Loesung } from '../../typen';
-import { werteLesen } from '../hilfen';
+import { werteLesen } from '../../zahlen';
 
 /**
  * Fermat findet Faktoren nahe beieinander. Stehen sie im Verhältnis u : v,
