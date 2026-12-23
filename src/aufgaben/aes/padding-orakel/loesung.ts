@@ -11,7 +11,7 @@ type Pruefung = (davor: Uint8Array, block: Uint8Array) => Promise<boolean>;
  * Bytes alle n ergeben. Die schon bekannten lassen sich passend einstellen,
  * für das nächste werden alle 256 Werte probiert.
  */
-async function zwischenwert(block: Uint8Array, gueltig: Pruefung): Promise<Uint8Array> {
+export async function zwischenwert(block: Uint8Array, gueltig: Pruefung): Promise<Uint8Array> {
   const z = new Uint8Array(16);
   for (let stelle = 15; stelle >= 0; stelle--) {
     const n = 16 - stelle;

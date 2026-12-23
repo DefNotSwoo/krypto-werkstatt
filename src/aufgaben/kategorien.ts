@@ -43,6 +43,6 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'finale',
     titel: 'Finale',
     beschreibung: 'Mehrere Schwachstellen nacheinander.',
-    geplant: ['Das Meisterstück'],
+    geplant: [],
   },
 ];
