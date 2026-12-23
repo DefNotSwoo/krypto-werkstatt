@@ -30,8 +30,24 @@ export interface Material {
   inhalt: string;
 }
 
-/** Dateiname zu Inhalt. Mehr bekommt ein Angriff nicht zu sehen. */
+/** Dateiname zu Inhalt. Mehr als das und das Orakel bekommt ein Angriff nicht zu sehen. */
 export type MaterialMap = Record<string, string>;
+
+/** Ein Befehl des simulierten Servers. Eingabe und Antwort sind Text, Bytes stehen als Hex darin. */
+export interface OrakelBefehl<W> {
+  /** Auch der Name der Funktion im Editor, zum Beispiel `orakel.pruefen`. */
+  name: string;
+  beschreibung: string;
+  /** Beschriftung des Eingabefelds. */
+  eingabe: string;
+  /** Eine gültige Eingabe, für die Oberfläche und die Tests. */
+  beispiel: string;
+  /** Wirft einen Fehler, wenn die Eingabe unlesbar ist. */
+  antworte(w: W, eingabe: string, zufall: Zufall): string;
+}
+
+/** So sieht ein Angriff das Orakel: pro Befehl eine Funktion. */
+export type OrakelZugang = Record<string, (eingabe: string) => Promise<string>>;
 
 /** Denkanstoß, Ansatz, erster Schritt, vollständige Lösung. */
 export type Hinweise = [Block[], Block[], Block[], Block[]];
@@ -68,13 +84,15 @@ export interface Aufgabe<W = unknown> {
   geschichte(w: W): Block[];
   ziel(w: W): Block[];
   material(w: W): Material[];
+  /** Nur bei Aufgaben mit angreifbarem Server. Er läuft simuliert, nie im Netz. */
+  orakel?(stufe: Stufe): OrakelBefehl<W>[];
   /**
-   * Hinweis 4 enthält einen JS-Block. Er bekommt `material` und gibt die Flag
-   * zurück. Die Tests führen ihn wirklich aus.
+   * Hinweis 4 enthält einen JS-Block. Er bekommt `material` und `orakel` und gibt
+   * die Flag zurück. Die Tests führen ihn wirklich aus.
    */
   hinweise(w: W): Hinweise;
   erklaerung(w: W): Erklaerung;
 }
 
-/** Angriff in loesung.ts. Er sieht nur öffentliches Material, nie W. */
-export type Loesung = (material: MaterialMap) => Promise<string> | string;
+/** Angriff in loesung.ts. Er sieht nur öffentliches Material und das Orakel, nie W. */
+export type Loesung = (material: MaterialMap, orakel: OrakelZugang) => Promise<string> | string;

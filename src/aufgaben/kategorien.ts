@@ -25,7 +25,7 @@ export const KATEGORIEN: Kategorie[] = [
     id: 'aes',
     titel: 'AES falsch benutzt',
     beschreibung: 'Die Chiffre hält. Der Betrieb drumherum nicht.',
-    geplant: ['ECB erkennen', 'ECB auslesen', 'CBC-Bitflipping', 'Padding-Orakel'],
+    geplant: [],
   },
   {
     id: 'rsa',

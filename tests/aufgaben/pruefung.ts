@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { AUFGABEN } from '../../src/aufgaben/register';
 import { STUFEN } from '../../src/aufgaben/typen';
-import type { Block, KategorieId, Loesung, MaterialMap } from '../../src/aufgaben/typen';
+import type { Aufgabe, Block, KategorieId, Loesung, MaterialMap, OrakelZugang, Stufe } from '../../src/aufgaben/typen';
 import { baueVariante, materialMap, pruefeFlag } from '../../src/aufgaben/variante';
+import { orakelOeffnen } from '../../src/orakel/instanz';
 
 /**
  * Prüft jede Aufgabe einer Kategorie mit 50 Seeds je Schwierigkeit. Neue
@@ -19,32 +20,48 @@ const loesungFuer = (id: string) =>
 const alsText = (bloecke: Block[]) => JSON.stringify(bloecke);
 
 /** Führt den Lösungscode aus Hinweis 4 so aus, wie es später die Werkbank tut. */
-function hinweisCodeAusfuehren(bloecke: Block[], material: MaterialMap): unknown {
+function hinweisCodeAusfuehren(bloecke: Block[], material: MaterialMap, orakel: OrakelZugang): Promise<unknown> {
   const code = bloecke.find((b) => b.art === 'code' && b.sprache === 'js');
   if (code?.art !== 'code') throw new Error('Hinweis 4 enthält keinen JS-Block.');
-  return new Function('material', `'use strict';\n${code.text}`)(material);
+  const AsyncFunction = (async () => {}).constructor as FunctionConstructor;
+  return new AsyncFunction('material', 'orakel', `'use strict';\n${code.text}`)(material, orakel);
 }
 
-export function pruefeKategorie(kategorie: KategorieId): void {
-  describe.each(AUFGABEN.filter((a) => a.kategorie === kategorie).map((a) => [a.id, a] as const))('%s', (id, aufgabe) => {
+/** Das Orakel, wie es ein Angriff sieht: nur Fragen und Antworten. */
+function zugang(aufgabe: Aufgabe, stufe: Stufe, seed: string): OrakelZugang {
+  const orakel = orakelOeffnen(aufgabe, stufe, seed);
+  return Object.fromEntries((aufgabe.orakel?.(stufe) ?? []).map((b) => [b.name, async (e: string) => orakel(b.name, e)]));
+}
+
+/** Was von außen sichtbar ist. Aufgaben mit Orakel antworten zusätzlich auf ihre Beispiele. */
+function aeusseres(aufgabe: Aufgabe, stufe: Stufe, seed: string): unknown[] {
+  const { material, flag } = baueVariante(aufgabe, stufe, seed);
+  const orakel = orakelOeffnen(aufgabe, stufe, seed);
+  return [material, flag, ...(aufgabe.orakel?.(stufe) ?? []).map((b) => orakel(b.name, b.beispiel))];
+}
+
+/** Mit `passt` lassen sich langsame Aufgaben in eine eigene, parallele Datei legen. */
+export function pruefeKategorie(kategorie: KategorieId, passt: (id: string) => boolean = () => true): void {
+  describe.each(AUFGABEN.filter((a) => a.kategorie === kategorie && passt(a.id)).map((a) => [a.id, a] as const))('%s', (id, aufgabe) => {
     it('hat einen Lösungsangriff im gleichnamigen Ordner', () => {
       expect(loesungFuer(id)).toBeTypeOf('function');
     });
 
     describe.each(STUFEN)('%s', (stufe) => {
-      it('der Angriff findet bei 50 Seeds die Flag, nur mit dem Material', async () => {
+      it('der Angriff findet bei 50 Seeds die Flag, nur mit Material und Orakel', async () => {
         for (const seed of SEEDS) {
           const v = baueVariante(aufgabe, stufe, seed);
           expect(v.flag, seed).toMatch(/^KW\{[A-Z0-9_]+\}$/);
-          expect(await loesungFuer(id)!(materialMap(v.material)), seed).toBe(v.flag);
+          expect(await loesungFuer(id)!(materialMap(v.material), zugang(aufgabe, stufe, seed)), seed).toBe(v.flag);
           expect(pruefeFlag(v.flag, v.flag)).toBe('richtig');
         }
       });
 
-      it('der Code aus Hinweis 4 findet bei 50 Seeds die Flag', () => {
+      it('der Code aus Hinweis 4 findet bei 50 Seeds die Flag', async () => {
         for (const seed of SEEDS) {
           const v = baueVariante(aufgabe, stufe, seed);
-          expect(hinweisCodeAusfuehren(v.hinweise[3], materialMap(v.material)), seed).toBe(v.flag);
+          const orakel = zugang(aufgabe, stufe, seed);
+          expect(await hinweisCodeAusfuehren(v.hinweise[3], materialMap(v.material), orakel), seed).toBe(v.flag);
         }
       });
 
@@ -66,16 +83,15 @@ export function pruefeKategorie(kategorie: KategorieId): void {
         for (const seed of SEEDS) {
           expect(baueVariante(aufgabe, stufe, seed)).toEqual(baueVariante(aufgabe, stufe, seed));
         }
-        const material = SEEDS.map((s) => JSON.stringify(baueVariante(aufgabe, stufe, s).material));
-        expect(new Set(material).size).toBe(SEEDS.length);
+        const alle = SEEDS.map((s) => JSON.stringify(aeusseres(aufgabe, stufe, s)));
+        expect(new Set(alle).size).toBe(SEEDS.length);
       });
 
       // Schlägt dieser Test fehl, hat sich der Generator geändert und alte Links
       // zeigen eine andere Aufgabe. Dann `version` erhöhen und die Prüfsumme mit
       // `npx vitest run -u` erneuern.
       it('alte Links bleiben gültig', () => {
-        const { material, flag } = baueVariante(aufgabe, stufe, 'k7m2-x9qd');
-        const summe = createHash('sha256').update(JSON.stringify([material, flag])).digest('hex');
+        const summe = createHash('sha256').update(JSON.stringify(aeusseres(aufgabe, stufe, 'k7m2-x9qd'))).digest('hex');
         expect(`v${aufgabe.version} ${summe}`).toMatchSnapshot();
       });
     });

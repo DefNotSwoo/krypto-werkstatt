@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`padding-orakel > leicht > alte Links bleiben gültig 1`] = `"v1 92c58348aea6524b57bc86ad921be2a30f883b2f74bcfc112edc1211e63649e9"`;
+
+exports[`padding-orakel > mittel > alte Links bleiben gültig 1`] = `"v1 0aed61bdd585869a6e45e02220a57d6d49e5a490b0194b0c7261f3fb0bceb0b1"`;
+
+exports[`padding-orakel > schwer > alte Links bleiben gültig 1`] = `"v1 367c1f4b7bcc039b59e0d31ad8339e2f7f05c6700c2d7d757d4588fc55c8fd76"`;

@@ -1,0 +1,19 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cbc-bitflipping > leicht > alte Links bleiben gültig 1`] = `"v1 8515dc6d2f8d377cb52481524502b284728d28c0a3307dd53956c9437117899e"`;
+
+exports[`cbc-bitflipping > mittel > alte Links bleiben gültig 1`] = `"v1 fe3b427dbadbb9c15d8a26867d189234803cf491283fbfa3710a8b574b14e565"`;
+
+exports[`cbc-bitflipping > schwer > alte Links bleiben gültig 1`] = `"v1 2e01312c6b47391b4b78450ec11f1b68100080d4162d9e39d96d56d92183633a"`;
+
+exports[`ecb-auslesen > leicht > alte Links bleiben gültig 1`] = `"v1 7298018472c22dd202f1f9b7c8e2a01171c9d6af634f84ffdf8ee458971483b3"`;
+
+exports[`ecb-auslesen > mittel > alte Links bleiben gültig 1`] = `"v1 6268cbf4837744426ad5d47129b72d52d9a14c2b01ef10557a38149c640fe730"`;
+
+exports[`ecb-auslesen > schwer > alte Links bleiben gültig 1`] = `"v1 99d323901f080380fcd5182e9f846e529bf478cca53c81201aa03bc44c6c30c0"`;
+
+exports[`ecb-erkennen > leicht > alte Links bleiben gültig 1`] = `"v1 749e88355d806f57b20d327a6cbcc6ad593c2e5868ba1545df27b961c8cdb2a0"`;
+
+exports[`ecb-erkennen > mittel > alte Links bleiben gültig 1`] = `"v1 13cfc1e8904c8749f29438e74ffb73b5920f60ec735e4bdc8759a62be3f005ee"`;
+
+exports[`ecb-erkennen > schwer > alte Links bleiben gültig 1`] = `"v1 3db463dcf4f70519ba5914325f47ebbfed5aa5c590fed5354e13d9fb06c95bc7"`;
