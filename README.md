@@ -1,0 +1,80 @@
+# Krypto-Werkstatt
+
+Eine Lernplattform für Kryptografie im Stil eines CTF („Capture the Flag“). Jede Aufgabe enthält ein Verfahren, das falsch gebaut oder falsch benutzt wurde. Wer die Schwachstelle findet, bekommt eine Flag wie `KW{HAMMER_FUNKE_47}` und danach eine Erklärung mit den echten Zahlen der eigenen Aufgabe.
+
+Die Seite läuft komplett im Browser, ohne Backend und ohne Anmeldung.
+
+## Was es gibt
+
+- **Aufgaben in sechs Kategorien:** Klassisch, XOR und Zufall, AES falsch benutzt, RSA falsch benutzt, Hashes und Protokolle, Finale. Jede gibt es in leicht, mittel und schwer.
+- **Immer neue Varianten:** Jede Aufgabe ist ein Generator. Derselbe Seed ergibt immer dieselbe Aufgabe und lässt sich per Link teilen.
+- **Hinweise in vier Stufen,** vom Denkanstoß bis zur vollständigen Lösung. Sie kosten Punkte, der Preis steht vorher dabei.
+- **Simulierte Server („Orakel“),** die man angreifen darf. Sie laufen in einem Web Worker, nie im Netz.
+- **Werkbank:** Umwandeln, XOR, Häufigkeitsanalyse, Blockansicht, Rechnen modulo n und ein JavaScript-Editor mit Abbruch und Zeitlimit.
+- **Fortschritt** bleibt im Browser gespeichert, mit Export, Import und Zurücksetzen.
+
+## Starten
+
+Voraussetzung ist Node.js, entwickelt wurde mit Version 26.
+
+```sh
+npm install
+npm run dev
+```
+
+| Befehl | Zweck |
+| --- | --- |
+| `npm run dev` | Entwicklungsserver |
+| `npm test` | alle Tests |
+| `npm run build` | Typprüfung und fertige Seite in `dist/` |
+| `npm run preview` | fertige Seite lokal ansehen |
+| `npm run orakel` | Orakel auf `127.0.0.1:4100`, für Lösungen in Java oder anderen Sprachen |
+| `npm run aufgaben -- pruefe <id>` | eine Aufgabe mit vielen zusätzlichen Seeds prüfen |
+
+`dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages.
+
+## Ehrlich gesagt
+
+- **Die Flags sind im Browser auffindbar.** Ohne Backend muss die Seite jede Aufgabe selbst erzeugen und prüfen. Wer den Quelltext oder den Debugger benutzt, kommt ohne Angriff an die Lösung. Punkte und Fortschritt lassen sich genauso fälschen. Die Plattform ist zum Lernen da und taugt nicht für einen Wettbewerb mit Rangliste.
+- **Die Kryptografie ist selbst gebaut und nur zum Lernen da.** AES, SHA-256, RSA und Diffie-Hellman sind hier verständlich geschrieben und werden, wo möglich, in den Tests mit Node verglichen. Sie sind aber nicht gegen Seitenkanäle geschützt und nie unabhängig geprüft worden. In echten Programmen gehören geprüfte Bibliotheken an diese Stelle, im Browser zum Beispiel die Web Crypto API.
+- **Der Zufall der Aufgaben ist absichtlich vorhersagbar,** sonst gäbe es keine teilbaren Links.
+- **Die Angriffe gelten nur den eingebauten Simulationen.** Angriffe auf fremde Systeme ohne Erlaubnis sind strafbar.
+
+## Aufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src/crypto` | Verfahren und Angriffe als reine Funktionen |
+| `src/zufall` | Zufall mit Seed, Textbausteine, Primzahlen |
+| `src/aufgaben` | ein Ordner je Aufgabe mit Generator (`index.ts`) und Lösungsangriff (`loesung.ts`), **verrät alle Lösungen** |
+| `src/orakel` | simulierte Server, gemeinsam genutzt von Browser, Tests und `npm run orakel` |
+| `src/werkbank` | Werkzeuge und Code-Editor |
+| `src/fortschritt` | Punkte, Hinweise, Speichern |
+| `src/ui` | Oberfläche in React |
+| `tests` | Tests mit Vitest |
+| `werkzeuge` | Skripte für die Kommandozeile |
+
+### Wie die Aufgaben geprüft werden
+
+Zu jeder Aufgabe gehört ein Angriff, der nur das öffentliche Material und das Orakel bekommt, nie die Geheimnisse. Die Tests lassen ihn und den Code aus dem letzten Hinweis je Schwierigkeit gegen 50 Seeds laufen. Außerdem prüfen sie, dass kein früher Hinweis die Flag verrät und dass alte Links dieselbe Aufgabe ergeben.
+
+### Eigener Code im Editor
+
+Code aus dem Editor läuft in einem Web Worker, getrennt von der Oberfläche und den Orakeln. In der gebauten Seite sperrt eine Content Security Policy (`connect-src 'none'`) außerdem alle Netzwerkverbindungen.
+
+## Neue Aufgaben mit Claude Code
+
+Im Projekt liegt ein Skill, der eine neue Aufgabe entwirft, baut und prüft:
+
+```
+/neue-aufgabe [Kategorie] [Schwierigkeit]
+/neue-aufgabe rsa mittel
+```
+
+Kategorien sind `klassisch`, `xor`, `aes`, `rsa`, `protokolle` und `finale`. Ohne Angaben wählt der Skill selbst. Er nimmt eine Aufgabe nur auf, wenn alle Tests und der Build durchlaufen, speichert sie als lokalen Commit und nennt im Chat nur Titel, Kategorie und Schwierigkeit. Vorher müssen alle eigenen Änderungen committet sein.
+
+Die KI hilft nur beim Entwickeln. Die Website selbst ruft keine KI auf und enthält keinen API-Schlüssel.
+
+## Technik
+
+Vite, React, TypeScript (strict), Vitest und CodeMirror für den Editor. Weitere Bibliotheken zur Laufzeit gibt es nicht, auch keine für Kryptografie.
