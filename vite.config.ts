@@ -1,11 +1,38 @@
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+
+/**
+ * Content Security Policy für die fertige Seite. Der Worker mit dem Code aus
+ * dem Editor erbt sie: connect-src 'none' sperrt fetch und WebSockets, der Code
+ * erreicht also keine fremden Server. Nur beim Bauen, weil der Dev-Server
+ * selbst Verbindungen und eingebettete Skripte braucht.
+ */
+const REGELN = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data:",
+  "connect-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+const sicherheitsregeln: Plugin = {
+  name: 'sicherheitsregeln',
+  apply: 'build',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: REGELN }, injectTo: 'head-prepend' },
+  ],
+};
 
 export default defineConfig({
   // Relative Pfade: die Seite läuft unter jeder Adresse, auch in einem
   // Unterordner wie bei GitHub Pages.
   base: './',
-  plugins: [react()],
+  plugins: [react(), sicherheitsregeln],
   test: {
     include: ['tests/**/*.test.ts'],
     testTimeout: 60_000,

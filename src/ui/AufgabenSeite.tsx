@@ -18,6 +18,7 @@ import { HinweisTafel } from './HinweisTafel';
 import { KopierKnopf } from './KopierKnopf';
 import { aufgabenLink } from './route';
 import type { Route } from './route';
+import { springeZu } from './springeZu';
 import { useAktiveZeit } from './useAktiveZeit';
 
 type AufgabenRoute = Extract<Route, { seite: 'aufgabe' }>;
@@ -116,7 +117,8 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
               <MaterialAnsicht
                 key={m.datei}
                 material={m}
-                titel={aufgabe.titel}
+                alles={variante.material}
+                aufgabe={aufgabe}
                 praefix={`${aufgabe.id}-${variante.stufe}-${variante.seed}`}
               />
             ))}
@@ -153,7 +155,14 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
   );
 }
 
-function MaterialAnsicht({ material, titel, praefix }: { material: Material; titel: string; praefix: string }) {
+interface MaterialProps {
+  material: Material;
+  alles: Material[];
+  aufgabe: Aufgabe;
+  praefix: string;
+}
+
+function MaterialAnsicht({ material, alles, aufgabe, praefix }: MaterialProps) {
   return (
     <figure className="material">
       <figcaption>
@@ -174,7 +183,12 @@ function MaterialAnsicht({ material, titel, praefix }: { material: Material; tit
             type="button"
             className="knopf klein"
             onClick={() => {
-              aufDieWerkbank(material.inhalt, { titel, link: location.hash });
+              aufDieWerkbank({
+                inhalt: material.inhalt,
+                alles,
+                aufgabe: aufgabe.id,
+                herkunft: { titel: aufgabe.titel, link: location.hash },
+              });
               location.hash = '#/werkbank';
             }}
           >
@@ -192,12 +206,6 @@ function MaterialAnsicht({ material, titel, praefix }: { material: Material; tit
       </pre>
     </figure>
   );
-}
-
-function springeZu(id: string) {
-  const ziel = document.getElementById(id);
-  ziel?.scrollIntoView({ block: 'start' });
-  ziel?.focus({ preventScroll: true });
 }
 
 interface FlagProps {

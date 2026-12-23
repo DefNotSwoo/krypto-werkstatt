@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { xor } from '../crypto/xor';
 import { KopierKnopf } from '../ui/KopierKnopf';
+import { springeZu } from '../ui/springeZu';
 import type { Ablage } from './ablage';
 import { useAblage } from './ablage';
 import { FORMATE, FORMAT_NAME, istText, lies, schreibe } from './formate';
 import type { Format } from './formate';
 import { Haeufigkeit } from './Haeufigkeit';
+import { Skript } from './Skript';
 
 export type Setze = ReturnType<typeof useAblage>[1];
 
@@ -22,10 +24,16 @@ export function Werkbank() {
         ) : (
           <p>Alles hier rechnet nur in deinem Browser. Material kannst du direkt aus einer Aufgabe herlegen.</p>
         )}
+        <div className="knopfreihe">
+          <button type="button" className="knopf klein" onClick={() => springeZu('skript-titel')}>
+            Zum JavaScript-Editor
+          </button>
+        </div>
       </header>
       <Umwandeln stand={ablage.umwandeln} setze={setze} />
       <Xor stand={ablage.xor} setze={setze} />
       <Haeufigkeit stand={ablage.zaehlen} setze={setze} />
+      <Skript stand={ablage.skript} setze={setze} />
     </div>
   );
 }
