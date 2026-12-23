@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`caesar > leicht > alte Links bleiben gültig 1`] = `"v1 e4b19ac4eb214179cde1efa1894c0a1449ccae1ab537370f21be83102da75148"`;
+
+exports[`caesar > mittel > alte Links bleiben gültig 1`] = `"v1 36672e17209da9aab49c43dbad18d6a4146ee838ea9d975e84ff89c50f0b91bc"`;
+
+exports[`caesar > schwer > alte Links bleiben gültig 1`] = `"v1 89a376ba0be35ab0bc572d73b03eafb12c0ddd2a2ba235a48b55aa91b2805460"`;
+
+exports[`ein-byte-xor > leicht > alte Links bleiben gültig 1`] = `"v1 24c80283bd1c2ea61cb803f340d704d6e052757be7b0f34dae77cafc32e73ed6"`;
+
+exports[`ein-byte-xor > mittel > alte Links bleiben gültig 1`] = `"v1 d2ba7f29f7ef4342f5a82107148941b89e7bfdb9791f9a98324401c28f2a4e1a"`;
+
+exports[`ein-byte-xor > schwer > alte Links bleiben gültig 1`] = `"v1 50be27ca353f08d91d5a0cc08a1e3786fe494ca481b6df26dc741648a3a0bc47"`;
