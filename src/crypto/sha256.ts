@@ -17,14 +17,16 @@ const START = [
 
 const rotr = (x: number, n: number) => (x >>> n) | (x << (32 - n));
 
-/** Füllt auf ein Vielfaches von 64 Byte auf: 0x80, Nullen, Länge in Bit (64 Bit). */
-function auffuellen(nachricht: Uint8Array): Uint8Array {
-  const laenge = Math.ceil((nachricht.length + 9) / 64) * 64;
-  const voll = new Uint8Array(laenge);
-  voll.set(nachricht);
-  voll[nachricht.length] = 0x80;
-  new DataView(voll.buffer).setBigUint64(laenge - 8, BigInt(nachricht.length) * 8n);
-  return voll;
+/**
+ * Was SHA-256 an eine Nachricht mit `laenge` Bytes anhängt: 0x80, Nullen und
+ * die Länge in Bit, bis ein Vielfaches von 64 Bytes erreicht ist. Es hängt nur
+ * von der Länge ab, nicht vom Inhalt.
+ */
+export function sha256Padding(laenge: number): Uint8Array {
+  const fuellung = new Uint8Array(Math.ceil((laenge + 9) / 64) * 64 - laenge);
+  fuellung[0] = 0x80;
+  new DataView(fuellung.buffer).setBigUint64(fuellung.length - 8, BigInt(laenge) * 8n);
+  return fuellung;
 }
 
 /** Verarbeitet einen 64-Byte-Block und verändert dabei den Zustand. */
@@ -60,8 +62,24 @@ function verdichte(zustand: Uint32Array, block: DataView): void {
 }
 
 export function sha256(nachricht: Uint8Array): Uint8Array {
-  const voll = auffuellen(nachricht);
-  const zustand = new Uint32Array(START);
+  return weiterrechnen(new Uint32Array(START), 0, nachricht);
+}
+
+/**
+ * Rechnet an einem fertigen Hash weiter, ohne den Anfang der Nachricht zu
+ * kennen. Das geht, weil der Hash genau der innere Zustand nach dem letzten
+ * Block ist. `bisher` zählt alle Bytes davor samt Padding.
+ */
+export function sha256Fortsetzen(hash: Uint8Array, bisher: number, mehr: Uint8Array): Uint8Array {
+  const sicht = new DataView(hash.buffer, hash.byteOffset);
+  return weiterrechnen(Uint32Array.from({ length: 8 }, (_, i) => sicht.getUint32(4 * i)), bisher, mehr);
+}
+
+function weiterrechnen(zustand: Uint32Array, bisher: number, nachricht: Uint8Array): Uint8Array {
+  const fuellung = sha256Padding(bisher + nachricht.length);
+  const voll = new Uint8Array(nachricht.length + fuellung.length);
+  voll.set(nachricht);
+  voll.set(fuellung, nachricht.length);
   for (let i = 0; i < voll.length; i += 64) {
     verdichte(zustand, new DataView(voll.buffer, i, 64));
   }
