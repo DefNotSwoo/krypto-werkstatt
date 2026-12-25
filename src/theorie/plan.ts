@@ -52,13 +52,61 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Die Buchstaben bleiben gleich, nur ihre Plätze nicht.',
     aufgaben: ['transposition'],
   },
+  {
+    id: 'xor',
+    titel: 'XOR und Schlüsselstrom',
+    kurz: 'Eine Rechnung, die sich selbst rückgängig macht.',
+    aufgaben: ['ein-byte-xor'],
+  },
+  {
+    id: 'wiederholter-schluessel',
+    titel: 'Wiederholter Schlüssel',
+    kurz: 'Was ein kurzer Schlüssel verrät, und wie man Ähnlichkeit misst.',
+    aufgaben: ['wiederholter-xor'],
+  },
+  {
+    id: 'one-time-pad',
+    titel: 'One-Time-Pad',
+    kurz: 'Beweisbar sicher, solange alle Bedingungen stimmen.',
+    aufgaben: ['doppelter-block'],
+  },
+  {
+    id: 'zufall',
+    titel: 'Zufall aus dem Rechner',
+    kurz: 'Warum gut aussehende Zufallszahlen nicht reichen.',
+    aufgaben: ['losautomat'],
+  },
+  {
+    id: 'aes',
+    titel: 'AES als Baustein',
+    kurz: 'Was in einem Block passiert, und was AES allein nicht kann.',
+    aufgaben: [],
+  },
+  {
+    id: 'ecb',
+    titel: 'ECB',
+    kurz: 'Jeder Block für sich, mit sichtbaren Folgen.',
+    aufgaben: ['ecb-erkennen', 'ecb-auslesen'],
+  },
+  {
+    id: 'cbc',
+    titel: 'CBC, IV und Padding',
+    kurz: 'Verkettete Blöcke mit zufälligem Anfang.',
+    aufgaben: ['cbc-bitflipping', 'padding-orakel'],
+  },
+  {
+    id: 'ctr-gcm',
+    titel: 'CTR, GCM und Echtheit',
+    kurz: 'AES als Schlüsselstrom, dazu ein Siegel gegen Veränderung.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
 export const KATEGORIE_THEMEN: Record<KategorieId, string[]> = {
   klassisch: ['caesar', 'substitution', 'vigenere', 'transposition'],
-  xor: [],
-  aes: [],
+  xor: ['xor', 'wiederholter-schluessel', 'one-time-pad', 'zufall'],
+  aes: ['aes', 'ecb', 'cbc', 'ctr-gcm'],
   rsa: [],
   protokolle: [],
   finale: [],

@@ -120,3 +120,20 @@ describe.each(THEMEN.map((t) => [t.id] as const))('Thema %s', (id) => {
     expect(JSON.stringify(tabellen.filter((b) => b.art === 'tabelle'))).not.toMatch(/\$|\*\*|`/);
   });
 });
+
+it('Schaubilder haben eine Beschreibung, und alles liegt in der Zeichenfläche', () => {
+  let anzahl = 0;
+  for (const t of Object.values(texte)) {
+    for (const b of bloeckeTief([...t.worum, ...t.beispiel.bloecke, ...(t.mehr ?? []).flatMap((m) => m.bloecke)])) {
+      if (b.art !== 'bild') continue;
+      anzahl++;
+      expect(b.beschreibung.length).toBeGreaterThan(40);
+      const punkte = [
+        ...b.pfeile.flat(),
+        ...b.kaesten.flatMap((k) => [[k.ort[0] - k.breite / 2, k.ort[1] - 15], [k.ort[0] + k.breite / 2, k.ort[1] + 15]]),
+      ];
+      for (const [x, y] of punkte) expect(x >= 0 && y >= 0 && x <= b.breite && y <= b.hoehe, `${x}, ${y}`).toBe(true);
+    }
+  }
+  expect(anzahl).toBeGreaterThan(0);
+});
