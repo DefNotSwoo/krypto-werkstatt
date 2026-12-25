@@ -85,3 +85,7 @@ Die KI hilft nur beim Entwickeln. Die Website selbst ruft keine KI auf und enth�
 ## Technik
 
 Vite, React, TypeScript (strict), Vitest und CodeMirror für den Editor. Weitere Bibliotheken zur Laufzeit gibt es nicht, auch keine für Kryptografie.
+
+## Lizenz
+
+Der eigene Code steht unter der [MIT-Lizenz](LICENSE). Pakete und Schriften behalten ihre eigenen Lizenzen.
