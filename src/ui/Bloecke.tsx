@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Block } from '../aufgaben/typen';
-import { Formel } from './Formel';
+import { Formel, FormelImSatz } from './Formel';
 import { Schaubild } from './Schaubild';
 import { Schiebbar } from './Schiebbar';
 import { KopierKnopf } from './KopierKnopf';
@@ -13,12 +13,7 @@ export function inline(text: string): ReactNode[] {
     if (teil.length > 2 && teil.startsWith('$')) {
       // Satzzeichen bleiben an der Formel und rutschen nicht allein in die nächste Zeile.
       const ende = teil.lastIndexOf('$');
-      return (
-        <span key={i} className="formel-im-satz">
-          <Formel formel={teil.slice(1, ende)} />
-          {teil.slice(ende + 1)}
-        </span>
-      );
+      return <FormelImSatz key={i} formel={teil.slice(1, ende)} danach={teil.slice(ende + 1)} />;
     }
     return teil;
   });

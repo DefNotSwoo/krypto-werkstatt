@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formelLesen, namenIn } from '../../src/theorie/formel';
+import { formelLesen, ketteTeilen, namenIn } from '../../src/theorie/formel';
 import { nachrechnen, umformungPruefen } from './rechnen';
 
 describe('Schreibweise für Formeln', () => {
@@ -19,6 +19,19 @@ describe('Schreibweise für Formeln', () => {
 
   it.each(['(a', 'a)', 'frac{a}', 'x_', '{a}', 'a^2^3', 'sqrt{}'])('lehnt %s ab', (f) => {
     expect(() => formelLesen(f)).toThrow('Formel');
+  });
+});
+
+describe('Umbruch langer Rechnungen', () => {
+  const teile = (f: string) => ketteTeilen(formelLesen(f));
+
+  it('teilt Ketten vor jedem Gleichheitszeichen und verliert nichts', () => {
+    const kette = 'x_5 = (5 · 11 + 3) mod 16 = 58 mod 16 ≈ 10';
+    expect(teile(kette)).toEqual(['x_5', '= (5 · 11 + 3) mod 16', '= 58 mod 16', '≈ 10'].map(formelLesen));
+  });
+
+  it('lässt einfache Gleichungen und Gleichheitszeichen in Klammern ganz', () => {
+    for (const f of ['a = b + c', 'a + b', 'f(a = b) = c']) expect(teile(f)).toEqual([formelLesen(f)]);
   });
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -12,7 +12,9 @@ interface Props {
 /** Rückfrage vor Schritten, die sich nicht zurücknehmen lassen. */
 export function Dialog({ titel, ja, onJa, onAbbruch, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Kein useEffect: Der räumt erst auf, wenn das Fenster schon aus der Seite
+  // entfernt ist. close() gibt den Fokus dann nicht mehr zurück.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
     return () => dialog?.close();

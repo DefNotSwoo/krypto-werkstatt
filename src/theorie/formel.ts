@@ -100,3 +100,11 @@ export function namenIn(k: Knoten): string[] {
       return [];
   }
 }
+
+/** Teilt eine Rechenkette vor jedem Gleichheitszeichen. Eine einfache Gleichung bleibt ganz. */
+export function ketteTeilen(k: Knoten): Knoten[] {
+  if (k.art !== 'zeile') return [k];
+  const gleich = k.teile.flatMap((t, i) => (i > 0 && t.art === 'op' && '=≡≈'.includes(t.text) ? [i] : []));
+  if (gleich.length < 2) return [k];
+  return [0, ...gleich].map((von, i) => ({ art: 'zeile', teile: k.teile.slice(von, gleich[i]) }));
+}

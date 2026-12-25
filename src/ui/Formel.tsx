@@ -1,6 +1,6 @@
 import { createElement as el, Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { formelLesen } from '../theorie/formel';
+import { formelLesen, ketteTeilen } from '../theorie/formel';
 import type { Knoten } from '../theorie/formel';
 
 /** Rechenzeichen aus Buchstaben brauchen Abstand, Funktionsnamen nicht. */
@@ -68,4 +68,23 @@ function bauen(k: Knoten): ReactNode {
 /** Eine Formel im Satz oder, mit `block`, auf eigener Zeile. */
 export function Formel({ formel, block = false }: { formel: string; block?: boolean }) {
   return el('math', block ? { display: 'block' } : null, bauen(formelLesen(formel)));
+}
+
+/**
+ * Formel im Fließtext. Browser brechen MathML nie um, eine lange Rechnung ragt
+ * auf dem Handy also aus der Seite. Ketten wie a = b = c werden deshalb vor
+ * jedem Gleichheitszeichen geteilt, dort darf die Zeile enden. `danach` ist ein
+ * Satzzeichen, das nicht allein in die nächste Zeile rutschen soll.
+ */
+export function FormelImSatz({ formel, danach }: { formel: string; danach: string }) {
+  const stuecke = ketteTeilen(formelLesen(formel));
+  return stuecke.map((k, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      <span className="formel-im-satz">
+        {el('math', null, bauen(k))}
+        {i === stuecke.length - 1 && danach}
+      </span>
+    </Fragment>
+  ));
 }
