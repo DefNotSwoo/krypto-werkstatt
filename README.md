@@ -71,7 +71,7 @@ Formeln stehen als Text im Quelltext, zum Beispiel `c = (m + k) mod 26`. Daraus 
 
 ### Wie die Oberfläche geprüft wird
 
-Playwright bedient die gebaute Seite in Chromium, Firefox und WebKit: Aufgabe lösen, Fortschritt sichern und laden, Orakel und Editor benutzen, durch die Theorie blättern. Dazu öffnet es jede Seite bei 390 und 320 px Breite und sucht nach Teilen, die über den Rand ragen. Jeder Test scheitert auch an Fehlern in der Konsole und an Anfragen nach außen. WebKit ist die Grundlage von Safari, ersetzt aber kein echtes iPhone.
+Playwright bedient die gebaute Seite in Chromium, Firefox und WebKit: Aufgabe lösen, Fortschritt sichern und laden, Orakel und Editor benutzen, durch die Theorie blättern. Dazu öffnet es jede Seite bei 390 und 300 px Breite und sucht nach Teilen, die über den Rand ragen. Jeder Test scheitert auch an Fehlern in der Konsole und an Anfragen nach außen. WebKit ist die Grundlage von Safari, ersetzt aber kein echtes iPhone.
 
 ### Wie die Barrierefreiheit geprüft wird
 

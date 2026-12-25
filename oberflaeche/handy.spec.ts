@@ -2,8 +2,12 @@ import type { Page } from '@playwright/test';
 import { AUFGABEN, findeThema, KATEGORIE_THEMEN, KATEGORIEN, STUFEN, VORSCHAU, WOCHEN } from './daten';
 import { expect, test } from './hilfen';
 
-/** Ein übliches Handy und der Schreibtisch mit 400 % Zoom, den WCAG 1.4.10 verlangt. */
-const BREITEN = [390, 320];
+/**
+ * Ein übliches Handy und der Schreibtisch mit 400 % Zoom. WCAG 1.4.10 verlangt dafür
+ * 320 px. Die 20 px weniger sind Reserve: Formeln nutzen Schriften des Systems, und
+ * die sind unter Linux, Windows und auf dem Handy verschieden breit.
+ */
+const BREITEN = [390, 300];
 
 /** Adresse und Überschrift. Die Listen kommen aus den Daten, neue Seiten sind also automatisch dabei. */
 type Seite = [adresse: string, titel: string];
@@ -60,6 +64,14 @@ function zuBreit(page: Page) {
     const ragtRaus = [...document.body.querySelectorAll('*')]
       .filter((e) => e.getBoundingClientRect().right > rand + 1 && !imKasten(e.parentElement))
       .map((e) => `${e.tagName.toLowerCase()}.${e.getAttribute('class') ?? ''}`);
+    // Ein langes Wort kann hinausragen, obwohl sein Element schmal genug ist.
+    const texte = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (texte.nextNode()) {
+      const bereich = document.createRange();
+      bereich.selectNodeContents(texte.currentNode);
+      const rechts = Math.max(0, ...[...bereich.getClientRects()].map((r) => r.right));
+      if (rechts > rand + 1 && !imKasten(texte.currentNode.parentElement)) ragtRaus.push(`Text: ${texte.currentNode.textContent?.slice(0, 60)}`);
+    }
     const breite = document.documentElement.scrollWidth;
     return breite > rand ? [`Seite ist ${breite} statt ${rand} breit`, ...ragtRaus.slice(0, 5)] : ragtRaus.slice(0, 5);
   });

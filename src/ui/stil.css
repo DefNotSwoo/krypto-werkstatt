@@ -32,6 +32,8 @@ h1 { overflow-wrap: anywhere; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
 h2 { font-size: 1.25rem; font-weight: 700; }
 h3 { font-size: 1.125rem; font-weight: 700; }
 p, ul, ol { margin: 0; }
+/* Neben einer Formel ist wenig Platz, lange Wörter dürfen dort getrennt werden. */
+dd { hyphens: auto; overflow-wrap: anywhere; }
 a { color: var(--petrol-hell); text-underline-offset: 0.18em; }
 code, pre { font-family: var(--mono); font-size: 0.9em; }
 :not(pre) > code {
