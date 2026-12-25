@@ -59,7 +59,7 @@ Vor dem ersten `npm run oberflaeche` lädt `npx playwright install --only-shell 
 | `src/ui` | Oberfläche in React |
 | `tests` | Tests mit Vitest |
 | `oberflaeche` | Browser-Tests mit Playwright |
-| `werkzeuge` | Skripte für die Kommandozeile, Lizenzliste für den Build |
+| `werkzeuge` | Skripte für die Kommandozeile, Lizenzliste und Schriften für den Build |
 
 ### Wie die Aufgaben geprüft werden
 
@@ -80,6 +80,10 @@ Die Browser-Tests prüfen jede Art von Seite mit axe gegen WCAG 2.2 AA, dazu Sei
 ### Eigener Code im Editor
 
 Code aus dem Editor läuft in einem Web Worker, getrennt von der Oberfläche und den Orakeln. In der gebauten Seite sperrt eine Content Security Policy (`connect-src 'none'`) außerdem alle Netzwerkverbindungen.
+
+### Was wann geladen wird
+
+Editor, Orakel und die Texte der Theorie laden erst beim Öffnen. Nach einer Veröffentlichung gibt es diese Dateien für einen noch offenen Tab nicht mehr. Die Seite zeigt dann eine Meldung mit einem Knopf zum Neuladen, Fortschritt und Code bleiben erhalten. Von den Schriften kommen nur die Teile in den Build, deren Zeichen in den Texten stehen (`werkzeuge/schriften.ts`).
 
 ## Neue Aufgaben mit Claude Code
 
