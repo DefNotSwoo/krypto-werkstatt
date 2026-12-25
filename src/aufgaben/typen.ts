@@ -34,6 +34,9 @@ export interface Bild {
   hoehe: number;
   kaesten: { ort: [number, number]; breite: number; text: string; betont?: boolean }[];
   xor?: [number, number][];
+  punkte?: { ort: [number, number]; betont?: boolean }[];
+  /** Freier Text ohne Kasten, etwa an Achsen. */
+  texte?: { ort: [number, number]; text: string }[];
   /** Verbindungen ohne Pfeilspitze, sie liegen unter den Kästen. */
   linien?: [[number, number], [number, number]][];
   /** Linienzüge, die Pfeilspitze sitzt am letzten Punkt. */

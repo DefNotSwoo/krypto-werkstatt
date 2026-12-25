@@ -238,6 +238,30 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Eine Falltür zum Anfassen, und warum sie nicht hält.',
     aufgaben: [],
   },
+  {
+    id: 'uhr-gruppe',
+    titel: 'Die Uhr als Gruppe',
+    kurz: 'Zeiten addieren, ohne Winkel auszurechnen.',
+    aufgaben: [],
+  },
+  {
+    id: 'elliptische-kurven',
+    titel: 'Elliptische Kurven',
+    kurz: 'Eine verbogene Uhr, auf der kleine Zahlen genügen.',
+    aufgaben: [],
+  },
+  {
+    id: 'ecdsa',
+    titel: 'Signieren mit ECDSA',
+    kurz: 'Eine Unterschrift, die an einer einzigen Zufallszahl hängt.',
+    aufgaben: ['losautomat'],
+  },
+  {
+    id: 'ed25519',
+    titel: 'Ed25519',
+    kurz: 'Signaturen, bei denen man weniger falsch machen kann.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -299,7 +323,7 @@ export const WOCHEN: Woche[] = [
     nr: 6,
     titel: 'Diffie-Hellman und RSA',
     kurz: 'Gruppen, diskreter Logarithmus und Primzahlen in der Praxis.',
-    themen: [],
+    themen: ['modulo', 'gruppen', 'diffie-hellman', 'rsa', 'primzahlen', 'rsa-padding', 'echtheit'],
     aufgaben: ['kleine-gruppe', 'mitm', 'kleines-n', 'fermat', 'kleiner-exponent', 'gemeinsamer-modulus'],
   },
   {
@@ -313,7 +337,7 @@ export const WOCHEN: Woche[] = [
     nr: 8,
     titel: 'Elliptische Kurven und Signaturen',
     kurz: 'Kleinere Schlüssel, und wie man Nachrichten unterschreibt.',
-    themen: [],
+    themen: ['uhr-gruppe', 'elliptische-kurven', 'ecdsa', 'ed25519'],
     aufgaben: ['losautomat'],
   },
   {

@@ -353,6 +353,7 @@ textarea[aria-invalid='true'] { border-color: var(--orange-dunkel); border-width
 /* Theorie und Studiengang */
 math { font-size: 1.1em; }
 p math, li math, dd math, summary math { font-size: 1.05em; }
+.formel-im-satz { white-space: nowrap; }
 .gesetzt { overflow-x: auto; overflow-y: hidden; }
 .gesetzt math[display='block'] { margin: 0.5rem 0; font-size: 1.25rem; width: max-content; }
 .wand .schild a { color: var(--petrol-hell); }
@@ -418,5 +419,7 @@ p math, li math, dd math, summary math { font-size: 1.05em; }
 .schaubild rect { fill: var(--blatt); stroke: #8b9b99; }
 .schaubild .xor circle { fill: var(--blatt); }
 .schaubild text { font: 0.875rem var(--sans); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.schaubild .punkt { fill: #8b9b99; }
+.schaubild .punkt.betont { fill: var(--orange); }
 .schaubild .betont rect { fill: var(--petrol); stroke: var(--petrol); }
 .schaubild .betont text { fill: #fff; font-weight: 600; }

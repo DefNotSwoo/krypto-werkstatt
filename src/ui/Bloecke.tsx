@@ -6,10 +6,19 @@ import { KopierKnopf } from './KopierKnopf';
 
 /** Wandelt `Code`, **fett** und $Formeln$ um. Es wird nie HTML aus Daten eingesetzt. */
 export function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\$[^$]+\$)/).map((teil, i) => {
+  return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\$[^$]+\$[.,:;!?)“]*)/).map((teil, i) => {
     if (teil.length > 2 && teil.startsWith('`')) return <code key={i}>{teil.slice(1, -1)}</code>;
     if (teil.length > 4 && teil.startsWith('**')) return <strong key={i}>{teil.slice(2, -2)}</strong>;
-    if (teil.length > 2 && teil.startsWith('$')) return <Formel key={i} formel={teil.slice(1, -1)} />;
+    if (teil.length > 2 && teil.startsWith('$')) {
+      // Satzzeichen bleiben an der Formel und rutschen nicht allein in die nächste Zeile.
+      const ende = teil.lastIndexOf('$');
+      return (
+        <span key={i} className="formel-im-satz">
+          <Formel formel={teil.slice(1, ende)} />
+          {teil.slice(ende + 1)}
+        </span>
+      );
+    }
     return teil;
   });
 }

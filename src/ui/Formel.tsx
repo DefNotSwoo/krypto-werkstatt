@@ -6,7 +6,18 @@ import type { Knoten } from '../theorie/formel';
 /** Rechenzeichen aus Buchstaben brauchen Abstand, Funktionsnamen nicht. */
 const WIE_RECHENZEICHEN = new Set(['mod', 'und', 'oder']);
 
-const alle = (teile: Knoten[]) => teile.map((t, i) => <Fragment key={i}>{bauen(t)}</Fragment>);
+/** Ein Minus am Anfang oder nach einem Zeichen ist ein Vorzeichen und steht dicht an der Zahl. */
+const istVorzeichen = (teile: Knoten[], i: number) => {
+  const [davor, t] = [teile[i - 1], teile[i]];
+  return t.art === 'op' && t.text === '−' && (!davor || (davor.art === 'op' && davor.text !== '!'));
+};
+
+const alle = (teile: Knoten[]) =>
+  teile.map((t, i) => (
+    <Fragment key={i}>
+      {istVorzeichen(teile, i) ? el('mo', { form: 'prefix', lspace: '0', rspace: '0' }, '−') : bauen(t)}
+    </Fragment>
+  ));
 
 /** MathML kann der Browser selbst darstellen und vorlesen, ganz ohne Bibliothek. */
 function bauen(k: Knoten): ReactNode {

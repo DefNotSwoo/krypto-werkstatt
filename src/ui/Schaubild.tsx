@@ -37,6 +37,14 @@ export function Schaubild({ bild }: { bild: Bild }) {
           </text>
         </g>
       ))}
+      {bild.punkte?.map(({ ort: [x, y], betont }, i) => (
+        <circle key={i} className={betont ? 'punkt betont' : 'punkt'} cx={x} cy={y} r={betont ? 6 : 4} />
+      ))}
+      {bild.texte?.map(({ ort: [x, y], text }, i) => (
+        <text key={i} x={x} y={y}>
+          {text}
+        </text>
+      ))}
       {bild.xor?.map(([x, y], i) => (
         <g key={i} className="xor">
           <circle cx={x} cy={y} r="10" />

@@ -96,6 +96,19 @@ const thema: Thema = {
       ],
     },
     {
+      titel: 'So zeigst du, dass etwas eine Gruppe ist',
+      bloecke: [
+        liste(
+          '**Abgeschlossen:** Zwei beliebige Elemente nehmen, verknüpfen und zeigen, dass das Ergebnis die Bedingung der Menge erfüllt.',
+          '**Assoziativ:** Oft reicht der Hinweis, dass die Rechnung auf bekanntem Addieren oder Malnehmen beruht.',
+          '**Neutrales Element:** Eins konkret angeben und einsetzen.',
+          '**Inverse:** Zu einem beliebigen Element eins angeben, einsetzen und prüfen, dass es in der Menge liegt.',
+        ),
+        text('Zum Beispiel die geraden Zahlen mit Addition: $2 · a + 2 · b = 2 · (a + b)$ ist wieder gerade, neutral ist 0, und das Inverse von $2 · a$ ist $-2 · a$, ebenfalls gerade. Fertig.'),
+        text('Sind Menge und Rechnung endlich und klein, darf man auch einfach alle Fälle in eine Tabelle schreiben.'),
+      ],
+    },
+    {
       titel: 'Modulo einer zusammengesetzten Zahl',
       bloecke: [
         text('Ist der Modul keine Primzahl, nimmt man nur die Zahlen, die teilerfremd zu ihm sind. Bei RSA mit $n = p · q$ sind das $φ(n) = (p - 1) · (q - 1)$ Stück. Auch das ist eine Gruppe, geschrieben $ℤ_n^*$, aber bei zwei verschiedenen ungeraden Primzahlen ist sie nicht zyklisch.'),

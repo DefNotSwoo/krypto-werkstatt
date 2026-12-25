@@ -87,6 +87,17 @@ const thema: Thema = {
       ],
     },
     {
+      titel: 'Was genau ist hier schwer?',
+      bloecke: [
+        liste(
+          'Wer $n$ zerlegen kann, berechnet $φ(n)$ und $d$. Dann ist RSA gebrochen.',
+          'Umgekehrt gelesen: Ist RSA sicher, muss Faktorisieren schwer sein.',
+          'Die eigentliche **RSA-Annahme** ist stärker: Niemand findet zu $n$, $e$ und $c$ die passende Nachricht $m$. Ob man das schafft, ohne $n$ zu zerlegen, ist nicht bekannt.',
+        ),
+        text('Bewiesen ist keine dieser Annahmen. Ein großer Quantencomputer würde sie alle umwerfen.'),
+      ],
+    },
+    {
       titel: 'Lehrbuch-RSA ist nicht sicher',
       bloecke: [
         text('Die Formeln oben heißen „Lehrbuch-RSA“. So darf man es nicht benutzen:'),
