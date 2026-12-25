@@ -6,6 +6,8 @@ export type Route =
   | { seite: 'karte' }
   | { seite: 'fortschritt' }
   | { seite: 'werkbank' }
+  | { seite: 'studium' }
+  | { seite: 'theorie'; ort: { woche: number } | { kategorie: string }; thema: string | null }
   | { seite: 'aufgabe'; id: string; stufe: Stufe | null; seed: string | null; version: number | null }
   | { seite: 'unbekannt' };
 
@@ -15,6 +17,12 @@ export function routeLesen(hash: string): Route {
   if (pfad === '') return { seite: 'karte' };
   if (pfad === 'fortschritt') return { seite: 'fortschritt' };
   if (pfad === 'werkbank') return { seite: 'werkbank' };
+  if (pfad === 'studium') return { seite: 'studium' };
+  const theorie = pfad.match(/^(?:studium\/(\d{1,2})|theorie\/([a-z]+))(?:\/([a-z0-9-]+))?$/);
+  if (theorie) {
+    const [, woche, kategorie, thema = null] = theorie;
+    return { seite: 'theorie', ort: woche ? { woche: Number(woche) } : { kategorie }, thema };
+  }
   const id = pfad.match(/^aufgabe\/([a-z0-9-]+)$/)?.[1];
   if (!id) return { seite: 'unbekannt' };
   const werte = new URLSearchParams(frage);

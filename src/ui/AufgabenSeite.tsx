@@ -11,6 +11,7 @@ import {
 import type { Stand } from '../fortschritt/modell';
 import { aendern, jetzigerFortschritt, standAendern, useFortschritt } from '../fortschritt/speicher';
 import { aufDieWerkbank, inDenEditor } from '../werkbank/ablage';
+import { theorieZu } from '../theorie/plan';
 import { neuerSeed } from '../zufall/seed';
 import { Bloecke } from './Bloecke';
 import { herunterladen } from './herunterladen';
@@ -62,6 +63,7 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
   const basis = aufgabe.punkte[variante.stufe];
   const kategorie = KATEGORIEN.find((k) => k.id === aufgabe.kategorie);
   const befehle = aufgabe.orakel?.(variante.stufe) ?? [];
+  const theorie = theorieZu(aufgabe);
   useAktiveZeit(variante.schluessel, !stand.geloest);
 
   const neueVariante = () => {
@@ -96,6 +98,11 @@ function VariantenAnsicht({ aufgabe, variante, veraltet }: { aufgabe: Aufgabe; v
             <strong>{basis}</strong> Punkte
           </p>
           <p>Vorwissen: {aufgabe.vorwissen.join(', ')}</p>
+          {theorie && (
+            <p>
+              Theorie: <a href={theorie.link}>{theorie.titel}</a>
+            </p>
+          )}
         </div>
       </header>
 

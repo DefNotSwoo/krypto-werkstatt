@@ -7,6 +7,7 @@ import { AufgabenSeite } from './AufgabenSeite';
 import { FortschrittSeite } from './FortschrittSeite';
 import { Karte } from './Karte';
 import { routeLesen } from './route';
+import { sammlungFinden, SammlungSeite, StudiumSeite, ThemaSeite } from './Theorie';
 
 function useRoute() {
   const [hash, setHash] = useState(location.hash);
@@ -23,10 +24,15 @@ export function App() {
   const fortschritt = useFortschritt();
   const punkte = AUFGABEN.reduce((s, a) => s + typErgebnis(fortschritt, a.id).punkte, 0);
   const aufgabe = route.seite === 'aufgabe' ? findeAufgabe(route.id) : undefined;
+  const sammlung = route.seite === 'theorie' ? sammlungFinden(route.ort) : undefined;
+  const themaId = route.seite === 'theorie' ? route.thema : null;
+  const thema = sammlung?.themen.find((t) => t.id === themaId);
+  const gefunden =
+    route.seite === 'aufgabe' ? !!aufgabe : route.seite === 'theorie' ? !!sammlung && (!!thema || !themaId) : route.seite !== 'unbekannt';
 
   // Nach einem Seitenwechsel beginnt die Tastatur wieder oben im Inhalt.
   const inhalt = useRef<HTMLElement>(null);
-  const ort = route.seite === 'aufgabe' ? route.id : route.seite;
+  const ort = route.seite === 'aufgabe' ? route.id : route.seite === 'theorie' ? `${sammlung?.link}/${themaId}` : route.seite;
   const letzterOrt = useRef(ort);
   useEffect(() => {
     if (letzterOrt.current === ort) return;
@@ -35,8 +41,12 @@ export function App() {
     inhalt.current?.focus({ preventScroll: true });
   }, [ort]);
 
-  const seitentitel: Partial<Record<typeof route.seite, string>> = { fortschritt: 'Fortschritt', werkbank: 'Werkbank' };
-  const titel = aufgabe?.titel ?? seitentitel[route.seite] ?? null;
+  const seitentitel: Partial<Record<typeof route.seite, string>> = {
+    fortschritt: 'Fortschritt',
+    werkbank: 'Werkbank',
+    studium: 'Mein Studiengang',
+  };
+  const titel = aufgabe?.titel ?? thema?.titel ?? (gefunden ? sammlung?.titel : 'Seite nicht gefunden') ?? seitentitel[route.seite] ?? null;
   useEffect(() => {
     document.title = titel ? `${titel} · Krypto-Werkstatt` : 'Krypto-Werkstatt';
   }, [titel]);
@@ -62,6 +72,14 @@ export function App() {
           <a href="#/" aria-current={route.seite === 'karte' ? 'page' : undefined}>
             Aufgaben
           </a>
+          <a
+            href="#/studium"
+            aria-current={
+              route.seite === 'studium' ? 'page' : route.seite === 'theorie' && 'woche' in route.ort ? 'true' : undefined
+            }
+          >
+            Mein Studiengang
+          </a>
           <a href="#/werkbank" aria-current={route.seite === 'werkbank' ? 'page' : undefined}>
             Werkbank
           </a>
@@ -78,7 +96,10 @@ export function App() {
         {route.seite === 'werkbank' && <Werkbank />}
         {route.seite === 'fortschritt' && <FortschrittSeite fortschritt={fortschritt} />}
         {route.seite === 'aufgabe' && aufgabe && <AufgabenSeite key={aufgabe.id} aufgabe={aufgabe} route={route} />}
-        {(route.seite === 'unbekannt' || (route.seite === 'aufgabe' && !aufgabe)) && (
+        {route.seite === 'studium' && <StudiumSeite fortschritt={fortschritt} />}
+        {gefunden && sammlung && !thema && <SammlungSeite sammlung={sammlung} fortschritt={fortschritt} />}
+        {sammlung && thema && <ThemaSeite sammlung={sammlung} kopf={thema} fortschritt={fortschritt} />}
+        {!gefunden && (
           <div className="schmal">
             <h1>Diese Seite gibt es nicht</h1>
             <p>Vielleicht ist der Link unvollständig.</p>

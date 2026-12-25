@@ -4,6 +4,8 @@ import { STUFEN } from '../aufgaben/typen';
 import type { Aufgabe } from '../aufgaben/typen';
 import { typErgebnis } from '../fortschritt/modell';
 import type { Fortschritt } from '../fortschritt/modell';
+import { KATEGORIE_THEMEN, WOCHEN } from '../theorie/plan';
+import { aufgabenStand } from './Theorie';
 import { ZufallsWahl } from './ZufallsWahl';
 
 /** Welche Stufen eines Aufgabentyps sind schon gelöst? */
@@ -45,6 +47,41 @@ function Werkzeug({ aufgabe, fortschritt, naechste }: { aufgabe: Aufgabe; fortsc
   );
 }
 
+/** Oberster Teil der Wand: der Vorlesungsstoff nach Wochen. */
+function Studiengang({ fortschritt }: { fortschritt: Fortschritt }) {
+  return (
+    <section aria-labelledby="kat-studium">
+      <div className="schild">
+        <h2 id="kat-studium">Mein Studiengang</h2>
+        <p>Der Vorlesungsstoff nach Wochen, mit Erklärungen und passenden Aufgaben.</p>
+        <p>
+          <a href="#/studium">Alle Wochen ansehen</a>
+        </p>
+      </div>
+      <ol className="haken wochen-haken">
+        {WOCHEN.map((w) =>
+          w.themen.length > 0 ? (
+            <li key={w.nr}>
+              <a className="werkzeug" href={`#/studium/${w.nr}`}>
+                <span className="werkzeug-text">
+                  <span>Woche {w.nr}</span>
+                  <strong>{w.titel}</strong>
+                  <span className="stufen">{aufgabenStand(fortschritt, w.aufgaben)}</span>
+                </span>
+              </a>
+            </li>
+          ) : (
+            <li key={w.nr} className="leer">
+              Woche {w.nr}: {w.titel}
+              <span>noch im Bau</span>
+            </li>
+          ),
+        )}
+      </ol>
+    </section>
+  );
+}
+
 export function Karte({ fortschritt }: { fortschritt: Fortschritt }) {
   const offen = AUFGABEN.filter((a) => typErgebnis(fortschritt, a.id).geloest === 0);
   const naechste = offen[0];
@@ -79,11 +116,21 @@ export function Karte({ fortschritt }: { fortschritt: Fortschritt }) {
       <ZufallsWahl />
 
       <div className="wand">
+        <Studiengang fortschritt={fortschritt} />
         {KATEGORIEN.map((k) => (
           <section key={k.id} aria-labelledby={`kat-${k.id}`}>
             <div className="schild">
               <h2 id={`kat-${k.id}`}>{k.titel}</h2>
               <p>{k.beschreibung}</p>
+              <p>
+                {KATEGORIE_THEMEN[k.id].length > 0 ? (
+                  <a href={`#/theorie/${k.id}`} aria-label={`Formeln und Erklärungen zu ${k.titel}`}>
+                    Formeln und Erklärungen
+                  </a>
+                ) : (
+                  'Formeln noch im Bau'
+                )}
+              </p>
             </div>
             <ul className="haken">
               {AUFGABEN.filter((a) => a.kategorie === k.id).map((a) => (
