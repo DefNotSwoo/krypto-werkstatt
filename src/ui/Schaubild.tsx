@@ -26,6 +26,9 @@ export function Schaubild({ bild }: { bild: Bild }) {
       {bild.linien?.map((l, i) => (
         <polyline key={i} points={l.map((p) => p.join(',')).join(' ')} />
       ))}
+      {bild.kurven?.map((k, i) => (
+        <polyline key={i} className={k.gestrichelt ? 'kurve gestrichelt' : 'kurve'} points={k.punkte.map((p) => p.join(',')).join(' ')} />
+      ))}
       {bild.pfeile.map((p, i) => (
         <Pfeil key={i} punkte={p} />
       ))}

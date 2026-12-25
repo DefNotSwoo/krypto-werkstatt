@@ -69,7 +69,7 @@ const thema: Thema = {
         ],
       ),
       mathe('frac{3/4}{1/4} = 3'),
-      text('Dieser Faktor 3 ist genau das $e^ε$ aus der Formel, also $ε = ln 3$, das sind rund 1,1.'),
+      text('Dieser Faktor 3 ist genau das $e^ε$ aus der Formel, also $ε = ln(3)$, das sind rund 1,1.'),
     ],
   },
   mehr: [

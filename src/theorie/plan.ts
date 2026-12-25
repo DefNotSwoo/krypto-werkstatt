@@ -262,6 +262,66 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Signaturen, bei denen man weniger falsch machen kann.',
     aufgaben: [],
   },
+  {
+    id: 'korrektheit',
+    titel: 'Was heißt korrekt?',
+    kurz: 'Spezifikation, Verifikation und Validierung.',
+    aufgaben: [],
+  },
+  {
+    id: 'testen',
+    titel: 'Testen',
+    kurz: 'Wenige Eingaben, die viel verraten.',
+    aufgaben: [],
+  },
+  {
+    id: 'temporallogik',
+    titel: 'Temporallogik LTL',
+    kurz: 'Immer, irgendwann, bis: Aussagen über Abläufe.',
+    aufgaben: [],
+  },
+  {
+    id: 'model-checking',
+    titel: 'Model Checking',
+    kurz: 'Alle Abläufe auf einmal prüfen, und was das beweist.',
+    aufgaben: [],
+  },
+  {
+    id: 'diagnose',
+    titel: 'Zusatz: Monitore und Diagnose',
+    kurz: 'Im Betrieb merken, dass etwas schiefläuft, und das schuldige Teil finden.',
+    aufgaben: [],
+  },
+  {
+    id: 'fehlerarten',
+    titel: 'Vom Defekt zum Ausfall',
+    kurz: 'Drei Begriffe für „Fehler“ und die Badewannenkurve.',
+    aufgaben: [],
+  },
+  {
+    id: 'ausfallrate',
+    titel: 'Mit Ausfällen rechnen',
+    kurz: 'Überleben, mittlere Lebensdauer und Verfügbarkeit.',
+    aufgaben: [],
+  },
+  {
+    id: 'redundanz',
+    titel: 'Abstimmen mit TMR',
+    kurz: 'Drei Module, eine Mehrheit und ein überraschender Haken.',
+    aufgaben: [],
+  },
+  {
+    id: 'redundanz-zusatz',
+    titel: 'Zusatz: Standby und Duplex',
+    kurz: 'Weitere Arten von Reserve aus Übungen und alten Klausuren.',
+    aufgaben: [],
+  },
+  {
+    id: 'gefahrenanalyse',
+    titel: 'Gefahren einschätzen',
+    kurz: 'Fehlerbaum, Ereignisbaum und Sicherheitsstufen.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -330,7 +390,7 @@ export const WOCHEN: Woche[] = [
     nr: 7,
     titel: 'Korrektheit von Software',
     kurz: 'Testen, Verifikation und Temporallogik.',
-    themen: [],
+    themen: ['korrektheit', 'testen', 'temporallogik', 'model-checking', 'diagnose'],
     aufgaben: [],
   },
   {
@@ -344,7 +404,7 @@ export const WOCHEN: Woche[] = [
     nr: 9,
     titel: 'Funktionale Sicherheit und Zuverlässigkeit',
     kurz: 'Ausfallraten, Redundanz und Systeme, die trotz Fehlern weiterlaufen.',
-    themen: [],
+    themen: ['fehlerarten', 'ausfallrate', 'redundanz', 'redundanz-zusatz', 'gefahrenanalyse'],
     aufgaben: [],
   },
   {

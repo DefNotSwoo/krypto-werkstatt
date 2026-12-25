@@ -415,6 +415,8 @@ p math, li math, dd math, summary math { font-size: 1.05em; }
 /* Schaubilder */
 .schaubild { display: block; width: 100%; height: auto; }
 .schaubild polyline, .schaubild .xor { fill: none; stroke: var(--tinte); stroke-width: 1.5; }
+.schaubild .kurve { stroke: var(--orange); stroke-width: 2.5; }
+.schaubild .kurve.gestrichelt { stroke: var(--petrol); stroke-dasharray: 6 4; }
 .schaubild .spitze { fill: var(--tinte); }
 .schaubild rect { fill: var(--blatt); stroke: #8b9b99; }
 .schaubild .xor circle { fill: var(--blatt); }

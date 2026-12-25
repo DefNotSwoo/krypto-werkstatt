@@ -32,7 +32,7 @@ const thema: Thema = {
     },
     {
       name: 'Wie viele Primzahlen gibt es?',
-      formel: 'A(x) ≈ frac{x}{ln x}',
+      formel: 'A(x) ≈ frac{x}{ln(x)}',
       zeichen: [
         ['A', 'Anzahl der Primzahlen bis x'],
         ['x', 'obere Grenze'],

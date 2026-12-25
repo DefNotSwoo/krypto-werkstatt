@@ -70,6 +70,8 @@ function rechne(teile: Knoten[]): Wert {
   if (teile.length === 2 && teile[0].art === 'index' && kopf(teile[0].basis) === 'log' && teile[0].unten) {
     return Math.log(zahl(wert(teile[1]))) / Math.log(zahl(wert(teile[0].unten)));
   }
+  if (teile.length === 2 && kopf(teile[0]) === 'ln') return Math.log(zahl(wert(teile[1])));
+  if (teile.length === 2 && kopf(teile[0]) === 'exp') return Math.exp(zahl(wert(teile[1])));
   if (teile.length === 2 && kopf(teile[0]) === 'ggT' && teile[1].art === 'klammer') {
     const i = teile[1].teile.findIndex((t) => kopf(t) === ',');
     return euklid(rechne(teile[1].teile.slice(0, i)), rechne(teile[1].teile.slice(i + 1)));

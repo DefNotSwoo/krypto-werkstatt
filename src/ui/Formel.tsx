@@ -29,6 +29,8 @@ function bauen(k: Knoten): ReactNode {
     case 'zahl':
       return el('mn', null, k.text);
     case 'name':
+      // Das „Until“ der Temporallogik steht zwischen zwei Formeln.
+      if (k.text === 'U') return el('mo', { lspace: '0.35em', rspace: '0.35em' }, 'U');
       return el('mi', null, k.text);
     case 'wort':
       return WIE_RECHENZEICHEN.has(k.text)
@@ -37,6 +39,8 @@ function bauen(k: Knoten): ReactNode {
     case 'text':
       return el('mtext', null, k.text);
     case 'op':
+      // Zeichen der Logik gehören zu dem, was rechts davon steht.
+      if ('¬□♢'.includes(k.text)) return el('mo', { form: 'prefix', lspace: '0', rspace: '0.12em' }, k.text);
       // Der Doppelstrich fürs Aneinanderhängen wäre sonst eine Klammer ohne Abstand.
       return el('mo', k.text === '‖' ? { lspace: '0.3em', rspace: '0.3em', stretchy: 'false' } : null, k.text);
     case 'bruch':

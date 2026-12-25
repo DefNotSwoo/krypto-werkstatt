@@ -107,7 +107,7 @@ const thema: Thema = {
   fehler: [
     'Entropie gehört zu einer **Verteilung**, nicht zu einem fertigen Wert. „Dieses Passwort hat 40 Bit“ meint immer die Art, wie es erzeugt wurde.',
     'Über falsche Fälle rechnen: Es zählen die möglichen Ergebnisse, nicht die Gewinnchancen einer Wette darauf.',
-    'Den Zehnerlogarithmus benutzen. Mit dem Taschenrechner gilt $log_2(x) = frac{ln x}{ln 2}$.',
+    'Den Zehnerlogarithmus benutzen. Mit dem Taschenrechner gilt $log_2(x) = frac{ln(x)}{ln(2)}$.',
     'Bei ungleichen Wahrscheinlichkeiten einfach $log_2(n)$ schreiben. Das ist dann nur die Obergrenze.',
   ],
   fragen: [

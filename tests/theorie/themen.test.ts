@@ -12,7 +12,7 @@ const texte = import.meta.glob<Thema>('../../src/theorie/themen/*.ts', { eager: 
 const inhalt = (id: string) => texte[`../../src/theorie/themen/${id}.ts`];
 
 /** Namen von Funktionen und Rechenzeichen, die man nicht jedes Mal erklären muss. */
-const BEKANNT = new Set(['mod', 'log', 'ggT', 'ln', 'sin', 'cos']);
+const BEKANNT = new Set(['mod', 'log', 'ggT', 'ln', 'sin', 'cos', 'exp']);
 
 function bloeckeTief(bloecke: Block[]): Block[] {
   return bloecke.flatMap((b) => (b.art === 'klappe' ? [b, ...bloeckeTief(b.bloecke)] : [b]));
@@ -131,6 +131,7 @@ it('Schaubilder haben eine Beschreibung, und alles liegt in der Zeichenfläche',
       const punkte = [
         ...b.pfeile.flat(),
         ...(b.linien ?? []).flat(),
+        ...(b.kurven ?? []).flatMap((k) => k.punkte),
         ...[...(b.punkte ?? []), ...(b.texte ?? [])].map((q) => q.ort),
         ...b.kaesten.flatMap((k) => [[k.ort[0] - k.breite / 2, k.ort[1] - 15], [k.ort[0] + k.breite / 2, k.ort[1] + 15]]),
       ];

@@ -37,6 +37,8 @@ export interface Bild {
   punkte?: { ort: [number, number]; betont?: boolean }[];
   /** Freier Text ohne Kasten, etwa an Achsen. */
   texte?: { ort: [number, number]; text: string }[];
+  /** Linienzüge für Funktionsverläufe. */
+  kurven?: { punkte: [number, number][]; gestrichelt?: boolean }[];
   /** Verbindungen ohne Pfeilspitze, sie liegen unter den Kästen. */
   linien?: [[number, number], [number, number]][];
   /** Linienzüge, die Pfeilspitze sitzt am letzten Punkt. */
@@ -45,6 +47,8 @@ export interface Bild {
 
 export const bild = (inhalt: Omit<Bild, 'art'>): Block => ({ art: 'bild', ...inhalt });
 
+/** Text, der kein JavaScript ist, zum Beispiel Java oder Promela. */
+export const quelltext = (inhalt: string): Block => ({ art: 'code', sprache: 'text', text: inhalt.replace(/^\n/, '').trimEnd() });
 export const text = (inhalt: string): Block => ({ art: 'text', text: inhalt });
 export const liste = (...punkte: string[]): Block => ({ art: 'liste', punkte });
 export const formel = (inhalt: string): Block => ({ art: 'formel', text: inhalt });
