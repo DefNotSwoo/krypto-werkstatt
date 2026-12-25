@@ -6,7 +6,7 @@ import { formelLesen, namenIn } from '../../src/theorie/formel';
 import { findeThema, KATEGORIE_THEMEN, theorieZu, THEMEN, VORSCHAU, WOCHEN } from '../../src/theorie/plan';
 import type { Thema } from '../../src/theorie/typen';
 import { routeLesen } from '../../src/ui/route';
-import { nachrechnen } from './rechnen';
+import { nachrechnen, umformungPruefen } from './rechnen';
 
 const texte = import.meta.glob<Thema>('../../src/theorie/themen/*.ts', { eager: true, import: 'default' });
 const inhalt = (id: string) => texte[`../../src/theorie/themen/${id}.ts`];
@@ -74,6 +74,13 @@ describe('Plan', () => {
     }
   });
 
+  it('jede Aufgabe gehört zu einem Thema ihrer Kategorie', () => {
+    for (const a of AUFGABEN) {
+      const passend = KATEGORIE_THEMEN[a.kategorie].filter((id) => findeThema(id)!.aufgaben.includes(a.id));
+      expect(passend, `${a.id} fehlt in src/theorie/plan.ts`).not.toEqual([]);
+    }
+  });
+
   it('Aufgaben verweisen auf eine Theorie-Seite, die es gibt', () => {
     expect(theorieZu(findeAufgabe('vigenere')!)).toEqual({
       titel: 'Vigenère und One-Time-Pad',
@@ -118,6 +125,10 @@ describe.each(THEMEN.map((t) => [t.id] as const))('Thema %s', (id) => {
 
   it('alle Zahlengleichungen stimmen', () => {
     for (const f of alleFormeln(t)) expect(nachrechnen(f).falsch).toEqual([]);
+  });
+
+  it('alle Umformungen stimmen, durch Einsetzen geprüft', () => {
+    for (const f of alleFormeln(t)) expect(umformungPruefen(f).falsch).toEqual([]);
   });
 
   it('kein Dollarzeichen ist übrig, in Tabellen steht reiner Text', () => {

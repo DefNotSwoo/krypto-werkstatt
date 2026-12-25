@@ -4,7 +4,7 @@ import type { Thema } from '../typen';
 const thema: Thema = {
   worum: [
     text(
-      'Ein Programm ist korrekt, wenn es tut, was vereinbart war. Diese Vereinbarung heißt Spezifikation. Ohne sie ist die Frage „Ist das richtig?“ gar nicht zu beantworten.',
+      'Tut ein Programm, was vereinbart war, nennt man es korrekt. Diese Vereinbarung heißt Spezifikation. Ohne sie ist die Frage „Ist das richtig?“ gar nicht zu beantworten.',
     ),
     text(
       'Ein Taschenrechner, der 7 geteilt durch 2 mit 3 beantwortet, ist korrekt, wenn ganze Zahlen vereinbart waren. Ob das jemand haben wollte, ist eine andere Frage. Für beide gibt es einen eigenen Namen.',

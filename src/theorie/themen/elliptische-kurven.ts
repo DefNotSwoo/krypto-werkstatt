@@ -22,7 +22,7 @@ const thema: Thema = {
     ),
   ],
   begriffe: [
-    { wort: 'Edwards-Kurve', englisch: 'Edwards curve', text: 'Die Form aus der Vorlesung: $x^2 + y^2 = 1 + d · x^2 · y^2$.' },
+    { wort: 'Edwards-Kurve', englisch: 'Edwards curve', text: 'Die Form, mit der diese Seite rechnet: $x^2 + y^2 = 1 + d · x^2 · y^2$.' },
     { wort: 'Basispunkt', englisch: 'base point', text: 'Öffentlich festgelegter Punkt $G$, von dem alle ausgehen. Er spielt die Rolle des Generators.' },
     { wort: 'Skalarmultiplikation', englisch: 'scalar multiplication', text: '$[k] ⋆ G$: den Punkt $G$ insgesamt $k$-mal zu sich selbst addieren.' },
     { wort: 'Nichtquadrat', englisch: 'non-square', text: 'Eine Zahl, zu der es modulo $p$ keine Quadratwurzel gibt. Modulo 19 ist 8 so eine Zahl.' },
@@ -124,7 +124,7 @@ const thema: Thema = {
         ),
         text('Von einem Punkt schickt man meist nur eine Koordinate und ein einzelnes Bit. Die andere lässt sich aus der Kurvengleichung berechnen.'),
         klappe('Verrät einen Angriff: warum die Größe trotzdem zählt', [
-          text('Auf der Beispielkurve probiert man die 7 Vielfachen einfach durch. Mit Baby- und Riesenschritten schafft man auch 40 oder 60 Bit noch bequem. Und hat die Anzahl der Punkte nur kleine Primfaktoren, zerfällt das Problem wie bei Zahlen modulo p.'),
+          text('Auf der Beispielkurve probiert man die 7 Vielfachen einfach durch. Mit Baby- und Riesenschritten schafft man 40 Bit bequem und 60 Bit mit etwas Geduld. Und hat die Anzahl der Punkte nur kleine Primfaktoren, zerfällt das Problem wie bei Zahlen modulo p.'),
         ]),
       ],
     },

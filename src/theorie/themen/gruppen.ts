@@ -112,7 +112,7 @@ const thema: Thema = {
       titel: 'Modulo einer zusammengesetzten Zahl',
       bloecke: [
         text('Ist der Modul keine Primzahl, nimmt man nur die Zahlen, die teilerfremd zu ihm sind. Bei RSA mit $n = p · q$ sind das $φ(n) = (p - 1) · (q - 1)$ Stück. Auch das ist eine Gruppe, geschrieben $ℤ_n^*$, aber bei zwei verschiedenen ungeraden Primzahlen ist sie nicht zyklisch.'),
-        liste('Die Anzahl der Elemente ist hier das Geheimnis.', 'Wer sie kennt, kann RSA entschlüsseln.'),
+        text('Die Anzahl der Elemente ist hier das Geheimnis: Wer sie kennt, kann RSA entschlüsseln.'),
       ],
     },
   ],

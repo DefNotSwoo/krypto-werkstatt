@@ -42,14 +42,14 @@ const thema: Thema = {
         ['N', 'Nonce mit 12 Bytes'],
         ['A', 'Kopfdaten, die lesbar bleiben, zum Beispiel eine Empfängeradresse'],
         ['Enc', 'verschlüsseln mit CTR und Tag berechnen'],
-        ['Dec', 'erst den Tag prüfen, dann entschlüsseln'],
+        ['Dec', 'erst das Tag prüfen, dann entschlüsseln'],
       ],
-      gilt: 'Passt der Tag nicht, gibt es **keinen** Klartext, sondern nur einen Fehler.',
+      gilt: 'Passt das Tag nicht, gibt es **keinen** Klartext, sondern nur einen Fehler.',
     },
     {
       name: 'Tag erraten',
       formel: 'P = frac{1}{2^128}',
-      zeichen: [['P', 'Wahrscheinlichkeit, dass ein geratener Tag stimmt']],
+      zeichen: [['P', 'Wahrscheinlichkeit, dass ein geratenes Tag stimmt']],
     },
   ],
   beispiel: {
@@ -144,7 +144,7 @@ const thema: Thema = {
     'Eine Nonce muss einmalig sein, nicht geheim. Ein einfacher Zähler reicht, solange er nie zurückspringt.',
     'Nach einem Neustart wieder bei Nonce 0 anzufangen, ist ein klassischer Fehler. Dann läuft derselbe Schlüsselstrom noch einmal.',
     'Den Klartext nie verwenden, bevor das Tag geprüft ist.',
-    'Ein Hash ohne Schlüssel ist kein Tag. Den kann jeder nach einer Änderung neu berechnen.',
+    'Ein Hash ohne Schlüssel ersetzt das Tag nicht. Einen Hash kann jeder nach einer Änderung neu berechnen.',
   ],
   fragen: [
     {

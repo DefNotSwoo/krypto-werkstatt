@@ -4,7 +4,7 @@ import type { Thema } from '../typen';
 const thema: Thema = {
   worum: [
     text(
-      '**Zusatz.** Diese Systeme kommen in Übungen und alten Klausuren vor, auf den vorliegenden Folien aber nicht. Die Erklärungen sind deshalb eigenes Material.',
+      '**Zusatz.** Diese Systeme kommen in Übungen und alten Klausuren vor, auf den aktuellen Folien aber nicht.',
     ),
     text(
       'Alle Varianten beantworten dieselbe Frage: Wie viele der Teile müssen noch leben? Und läuft die Reserve schon mit, oder wartet sie frisch im Schrank?',

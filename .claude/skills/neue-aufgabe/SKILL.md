@@ -68,6 +68,13 @@ Ordner `src/aufgaben/<kategorie>/<id>/` mit `index.ts` und `loesung.ts`. Das Reg
 - **`erklaerung`:** Schwachstelle, Mathematik, Angriff, richtige Absicherung, Schritt für Schritt mit den echten Werten. Der Teil `angriff` nennt die Flag.
 - **`loesung.ts`:** der Angriff mit den Bausteinen aus `src/crypto`, nur mit `material` und `orakel`. Kein Import aus `index.ts`, sonst könnte er Geheimnisse benutzen.
 
+**Theorie und Woche:** Trage die `id` in `src/theorie/plan.ts` ein, sonst schlägt `tests/theorie/themen.test.ts` fehl:
+
+- In `THEMEN` bei `aufgaben` des Themas, das am besten passt. Es muss in `KATEGORIE_THEMEN` zur Kategorie der Aufgabe gehören. Auf dieses Thema zeigt der Theorie-Link der Aufgabe.
+- In `WOCHEN` bei `aufgaben` jeder Woche, die dieses Thema enthält, und genauso in `VORSCHAU`. Kommt das Thema in keiner Woche vor, bleibt es beim ersten Schritt.
+- Der Link ist vor dem Lösen sichtbar. Würde schon der Titel des Themas die Schwachstelle verraten, nimm ein allgemeineres Thema der Kategorie.
+- Neue Theorie-Texte schreibst du nicht. Passt kein Thema, nimm das nächstliegende.
+
 Neue Krypto-Funktionen kommen als reine Funktionen in `src/crypto` und bekommen einen Test in `tests/crypto`, wo es geht im Vergleich mit `node:crypto`.
 
 ## 5. Prüfen
@@ -75,13 +82,14 @@ Neue Krypto-Funktionen kommen als reine Funktionen in `src/crypto` und bekommen 
 Der Reihe nach, bis alles stimmt:
 
 1. `npx tsc --noEmit`
-2. `npx vitest run tests/aufgaben/<kategorie>.test.ts` prüft 50 Seeds je Stufe und legt die Prüfsummen der neuen Aufgabe an. Dauern die Tests deiner Aufgabe länger als etwa 10 Sekunden, gib ihr eine eigene Testdatei, wie es `tests/aufgaben/rsa.test.ts` und `rsa-fermat.test.ts` zeigen.
-3. `npm run -s aufgaben -- pruefe <id>` testet Angriff und Hinweis 4 mit vielen weiteren Seeds. Es muss überall „0 falsch“ stehen und die längste Zeit unter 5000 ms liegen.
-4. Lies die Texte aller drei Stufen einmal so, wie der Nutzer sie sieht: Stimmen Zahlen und Rechnungen? Verrät etwas vor Hinweis 4 zu viel? Rechne ein Beispiel aus der Erklärung nach.
-5. `npm test` und `npm run build` müssen ohne Fehler durchlaufen.
-6. `git diff <Startpunkt> --numstat -- tests` darf bei vorhandenen Prüfsummen (`*.snap`) keine gelöschten Zeilen zeigen. Sonst hast du eine alte Aufgabe verändert. Mache das rückgängig.
+2. `npx vitest run tests/theorie/themen.test.ts` prüft die Zuordnung zu Thema und Woche.
+3. `npx vitest run tests/aufgaben/<kategorie>.test.ts` prüft 50 Seeds je Stufe und legt die Prüfsummen der neuen Aufgabe an. Dauern die Tests deiner Aufgabe länger als etwa 10 Sekunden, gib ihr eine eigene Testdatei, wie es `tests/aufgaben/rsa.test.ts` und `rsa-fermat.test.ts` zeigen.
+4. `npm run -s aufgaben -- pruefe <id>` testet Angriff und Hinweis 4 mit vielen weiteren Seeds. Es muss überall „0 falsch“ stehen und die längste Zeit unter 5000 ms liegen.
+5. Lies die Texte aller drei Stufen einmal so, wie der Nutzer sie sieht: Stimmen Zahlen und Rechnungen? Verrät etwas vor Hinweis 4 zu viel? Rechne ein Beispiel aus der Erklärung nach.
+6. `npm test` und `npm run build` müssen ohne Fehler durchlaufen.
+7. `git diff <Startpunkt> --numstat -- tests` darf bei vorhandenen Prüfsummen (`*.snap`) keine gelöschten Zeilen zeigen. Sonst hast du eine alte Aufgabe verändert. Mache das rückgängig.
 
-Hast du deinen eigenen Generator nach Schritt 2 geändert, erneuere nur seine Prüfsummen: `npx vitest run <Testdatei> -t "<id>" -u`. Benutze `-u` nie ohne `-t`.
+Hast du deinen eigenen Generator nach Schritt 3 geändert, erneuere nur seine Prüfsummen: `npx vitest run <Testdatei> -t "<id>" -u`. Benutze `-u` nie ohne `-t`.
 
 Schlägt etwas fehl, suche die Ursache und behebe sie. Ein Fehlschlag bei einem einzigen Seed ist ein echter Fehler und kein Pech. Verbiete nie einzelne Seeds.
 

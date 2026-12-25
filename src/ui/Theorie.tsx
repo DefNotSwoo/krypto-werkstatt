@@ -12,6 +12,7 @@ import type { FormelEintrag, Thema } from '../theorie/typen';
 import { Bloecke, inline } from './Bloecke';
 import { Fehlerfang } from './Fehlerfang';
 import { Formel } from './Formel';
+import { Schiebbar } from './Schiebbar';
 import type { Ort } from './route';
 
 /** Eine Woche oder eine Kategorie: Themen in fester Reihenfolge und Aufgaben dazu. */
@@ -310,11 +311,11 @@ function FormelKarte({ eintrag }: { eintrag: FormelEintrag }) {
   return (
     <div className="formel-karte">
       <h3>{eintrag.name}</h3>
-      <div className="gesetzt" tabIndex={0} role="group" aria-label={`Formel: ${eintrag.name}`}>
+      <Schiebbar className="gesetzt" name={`Formel: ${eintrag.name}`}>
         {zeilen.map((z) => (
           <Formel key={z} formel={z} block />
         ))}
-      </div>
+      </Schiebbar>
       <dl>
         {eintrag.zeichen.map(([zeichen, bedeutung]) => (
           <div key={zeichen}>

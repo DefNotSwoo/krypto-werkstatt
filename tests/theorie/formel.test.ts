@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formelLesen, namenIn } from '../../src/theorie/formel';
-import { nachrechnen } from './rechnen';
+import { nachrechnen, umformungPruefen } from './rechnen';
 
 describe('Schreibweise für Formeln', () => {
   it('erkennt Zahlen, Variablen, Wörter und Indizes', () => {
@@ -55,5 +55,27 @@ describe('Nachrechnen', () => {
 
   it('lässt Formeln mit Variablen in Ruhe', () => {
     expect(nachrechnen('c = (m + k) mod 26')).toEqual({ geprueft: 0, falsch: [] });
+  });
+});
+
+describe('Umformungen durch Einsetzen', () => {
+  it.each([
+    '2^{n+1} = 2 · 2^n',
+    'n = a^2 - b^2 = (a - b) · (a + b)',
+    '((m + a) + b) mod 26 = (m + (a + b)) mod 26',
+    'c_1 ⊕ c_2 = (m_1 ⊕ k) ⊕ (m_2 ⊕ k) ⊕ 0 = (m_1 ⊕ m_2) ⊕ k ⊕ k',
+    '2 · R - R^2 - R = R · (1 - R) ≥ 0',
+  ])('%s stimmt', (f) => {
+    const { geprueft, falsch } = umformungPruefen(f);
+    expect(geprueft).toBe(1);
+    expect(falsch).toEqual([]);
+  });
+
+  it.each(['2^{n+1} = 2^n + 1', '(a + b)^2 = a^2 + b^2', '2 · R - R^2 = R^2 + 2 · R'])('%s fällt auf', (f) => {
+    expect(umformungPruefen(f).falsch).toHaveLength(1);
+  });
+
+  it('eine Festlegung ist keine Umformung', () => {
+    expect(umformungPruefen('c = m + k').geprueft).toBe(0);
   });
 });

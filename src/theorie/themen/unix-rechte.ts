@@ -4,7 +4,7 @@ import type { Thema } from '../typen';
 const thema: Thema = {
   worum: [
     text(
-      'Unix, Linux und macOS speichern zu jeder Datei nur drei Dinge: wem sie gehört, zu welcher Gruppe sie gehört und zwölf Bits. Damit lässt sich erstaunlich viel regeln, und man kann es mit einem Blick lesen.',
+      'Unix, Linux und macOS brauchen für die Rechte an einer Datei nur drei Angaben: wem sie gehört, zu welcher Gruppe sie gehört und zwölf Bits. Damit lässt sich erstaunlich viel regeln, und man kann es mit einem Blick lesen.',
     ),
     text(
       'Der Preis für die Einfachheit: Eine Datei hat genau **eine** Gruppe. Wer feinere Regeln braucht, muss zusätzliche Gruppen anlegen oder echte Zugriffslisten einschalten.',

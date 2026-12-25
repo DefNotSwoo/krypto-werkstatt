@@ -4,8 +4,11 @@ import type { Knoten } from '../../src/theorie/formel';
 /** Ganze Zahlen rechnen exakt, alles andere als Kommazahl. */
 type Wert = bigint | number;
 
-/** Kommt eine Variable vor, gibt es keinen Zahlenwert. */
+/** Kommt eine Variable ohne eingesetzten Wert vor, gibt es keinen Zahlenwert. */
 class Unbekannt extends Error {}
+
+/** Werte für Variablen wie `m` oder `c_1`, siehe umformungPruefen. */
+let eingesetzt = new Map<string, bigint>();
 
 const kopf = (k: Knoten | undefined) => (k && 'text' in k ? k.text : '');
 const zahl = (w: Wert) => Number(w);
@@ -50,6 +53,7 @@ function euklid(a: Wert, b: Wert): bigint {
   return b === 0n ? BigInt(a) : euklid(b, rest(a, b));
 }
 function fakultaet(n: Wert): bigint {
+  if (n < 0) throw new Unbekannt();
   let f = 1n;
   for (let i = 2n; i <= BigInt(n); i++) f *= i;
   return f;
@@ -80,7 +84,16 @@ function rechne(teile: Knoten[]): Wert {
   return wert(teile[0]);
 }
 
+/** Schlüssel einer Variablen, auch mit einfachem Index: `m`, `c_1`, `x_i`. */
+function variable(k: Knoten): string | null {
+  if (k.art === 'name') return k.text;
+  if (k.art !== 'index' || k.basis.art !== 'name' || !k.unten || !('text' in k.unten)) return null;
+  return `${k.basis.text}_${k.unten.text}`;
+}
+
 function wert(k: Knoten): Wert {
+  const w = eingesetzt.get(variable(k) ?? '');
+  if (w !== undefined) return k.art === 'index' && k.oben ? hoch(w, wert(k.oben)) : w;
   switch (k.art) {
     case 'zahl':
       return k.text.includes(',') ? Number(k.text.replace(',', '.')) : BigInt(k.text);
@@ -172,6 +185,52 @@ export function nachrechnen(formel: string): Pruefung {
       if (!gleich) ergebnis.falsch.push(`${formel}: ${vorher} ${g.zeichen} ${w}`);
     }
     vorher = w;
+  }
+  return ergebnis;
+}
+
+function variablenIn(k: Knoten): string[] {
+  const v = variable(k);
+  if (v) return k.art === 'index' && k.oben ? [v, ...variablenIn(k.oben)] : [v];
+  if (k.art === 'zeile' || k.art === 'klammer') return k.teile.flatMap(variablenIn);
+  if (k.art === 'bruch' || k.art === 'binom') return [k.oben, k.unten].flatMap(variablenIn);
+  if (k.art === 'wurzel') return variablenIn(k.inhalt);
+  if (k.art === 'index') return [k.basis, k.unten, k.oben].flatMap((t) => (t ? variablenIn(t) : []));
+  return [];
+}
+
+/**
+ * Prüft Umformungen wie `2^{n+1} = 2 · 2^n` durch Einsetzen verschiedener Zahlen.
+ * Verglichen werden nur Seiten mit genau denselben Variablen, denn `c = m + k`
+ * ist eine Festlegung und keine Umformung.
+ */
+export function umformungPruefen(formel: string): Pruefung {
+  const teile = (formelLesen(formel) as { teile: Knoten[] }).teile;
+  const seiten: Knoten[][] = [[]];
+  for (const t of teile) {
+    if (t.art === 'op' && '≤≥<>≠≡'.includes(t.text)) break;
+    if (t.art === 'op' && t.text === '=') seiten.push([]);
+    else seiten.at(-1)!.push(t);
+  }
+  const ergebnis: Pruefung = { geprueft: 0, falsch: [] };
+  for (let i = 1; i < seiten.length; i++) {
+    const [links, rechts] = [seiten[i - 1], seiten[i]];
+    const [a, b] = [links, rechts].map((s) => [...new Set(s.flatMap(variablenIn))].sort().join());
+    if (a === '' || a !== b) continue;
+    let gerechnet = false;
+    for (let versuch = 0; versuch < 30; versuch++) {
+      eingesetzt = new Map(a.split(',').map((name, j) => [name, BigInt(1 + ((versuch * 7 + j * 5 + versuch * j * 3) % 11))]));
+      const [x, y] = [versuche(links), versuche(rechts)];
+      eingesetzt = new Map();
+      // Nicht jede Belegung ist erlaubt, etwa k größer als n beim Binomialkoeffizienten.
+      if (x === null || y === null) continue;
+      gerechnet = true;
+      if (Math.abs(zahl(x) - zahl(y)) > 1e-9 * Math.max(1, Math.abs(zahl(y)))) {
+        ergebnis.falsch.push(`${formel}: ${x} ≠ ${y}`);
+        break;
+      }
+    }
+    if (gerechnet) ergebnis.geprueft++;
   }
   return ergebnis;
 }

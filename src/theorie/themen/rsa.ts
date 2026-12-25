@@ -4,7 +4,7 @@ import type { Thema } from '../typen';
 const thema: Thema = {
   worum: [
     text(
-      'RSA war das erste bekannte Verfahren mit öffentlichem Schlüssel und wird bis heute benutzt. Die Idee: Zwei große Primzahlen malzunehmen ist leicht, sie aus dem Ergebnis wiederzufinden ist extrem schwer.',
+      'RSA war eines der ersten Verfahren mit öffentlichem Schlüssel und wird bis heute benutzt. Die Idee: Zwei große Primzahlen malzunehmen ist leicht, sie aus dem Ergebnis wiederzufinden ist extrem schwer.',
     ),
     text(
       'Das ist wie ein gedrucktes Telefonbuch: Zu einem Namen die Nummer zu finden geht schnell. Zu einer Nummer den Namen zu finden heißt, alles durchzulesen. Wer die beiden Primzahlen kennt, besitzt sozusagen das zweite, nach Nummern sortierte Buch.',

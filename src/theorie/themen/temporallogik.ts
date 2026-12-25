@@ -98,7 +98,7 @@ const thema: Thema = {
           'Von innen nach außen arbeiten: Unter jeden Zustand schreiben, ob die innerste Teilformel dort gilt.',
           'Damit die nächstgrößere Teilformel auswerten, wieder für jeden Zustand.',
           'Am Ende zählt nur der **erste** Zustand. Gilt die ganze Formel dort, erfüllt der Lauf sie.',
-          'Bei der Schleife genügt ein Durchgang, danach wiederholt sich alles.',
+          'Bei der Schleife genügt ein Durchgang. Nach ihrem letzten Zustand geht es wieder bei ihrem ersten weiter.',
         ),
       ],
     },

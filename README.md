@@ -8,6 +8,8 @@ Die Seite läuft komplett im Browser, ohne Backend und ohne Anmeldung.
 
 - **Aufgaben in sechs Kategorien:** Klassisch, XOR und Zufall, AES falsch benutzt, RSA falsch benutzt, Hashes und Protokolle, Finale. Jede gibt es in leicht, mittel und schwer.
 - **Immer neue Varianten:** Jede Aufgabe ist ein Generator. Derselbe Seed ergibt immer dieselbe Aufgabe und lässt sich per Link teilen.
+- **Theorie zu jeder Kategorie:** Formeln, bei denen jedes Zeichen erklärt ist, durchgerechnete Beispiele, typische Fehler und Fragen zum Selbsttest. Was einen Angriff verrät, steht zugeklappt mit Warnung.
+- **„Mein Studiengang“:** derselbe Stoff nach Vorlesungswochen sortiert, mit den passenden Aufgaben und einer Vorschau auf Themen, die wahrscheinlich noch kommen.
 - **Hinweise in vier Stufen,** vom Denkanstoß bis zur vollständigen Lösung. Sie kosten Punkte, der Preis steht vorher dabei.
 - **Simulierte Server („Orakel“),** die man angreifen darf. Sie laufen in einem Web Worker, nie im Netz.
 - **Werkbank:** Umwandeln, XOR, Häufigkeitsanalyse, Blockansicht, Rechnen modulo n und ein JavaScript-Editor mit Abbruch und Zeitlimit.
@@ -47,6 +49,7 @@ npm run dev
 | `src/crypto` | Verfahren und Angriffe als reine Funktionen |
 | `src/zufall` | Zufall mit Seed, Textbausteine, Primzahlen |
 | `src/aufgaben` | ein Ordner je Aufgabe mit Generator (`index.ts`) und Lösungsangriff (`loesung.ts`), **verrät alle Lösungen** |
+| `src/theorie` | Theorie-Seiten (`themen/<id>.ts`), Wochenplan (`plan.ts`) und die kleine Formelsprache (`formel.ts`) |
 | `src/orakel` | simulierte Server, gemeinsam genutzt von Browser, Tests und `npm run orakel` |
 | `src/werkbank` | Werkzeuge und Code-Editor |
 | `src/fortschritt` | Punkte, Hinweise, Speichern |
@@ -57,6 +60,10 @@ npm run dev
 ### Wie die Aufgaben geprüft werden
 
 Zu jeder Aufgabe gehört ein Angriff, der nur das öffentliche Material und das Orakel bekommt, nie die Geheimnisse. Die Tests lassen ihn und den Code aus dem letzten Hinweis je Schwierigkeit gegen 50 Seeds laufen. Außerdem prüfen sie, dass kein früher Hinweis die Flag verrät und dass alte Links dieselbe Aufgabe ergeben.
+
+### Wie die Theorie geprüft wird
+
+Formeln stehen als Text im Quelltext, zum Beispiel `c = (m + k) mod 26`. Daraus entsteht ein Baum, den die Seite als MathML anzeigt und mit dem die Tests rechnen. So wird jede ausgeschriebene Zahlengleichung nachgerechnet, und Umformungen wie `2^{n+1} = 2 · 2^n` werden mit eingesetzten Zahlen geprüft. Weitere Tests vergleichen Beispiele und Tabellen mit den Funktionen aus `src/crypto`. Ob ein Text gut erklärt, kann kein Test prüfen.
 
 ### Eigener Code im Editor
 
@@ -71,7 +78,7 @@ Im Projekt liegt ein Skill, der eine neue Aufgabe entwirft, baut und prüft:
 /neue-aufgabe rsa mittel
 ```
 
-Kategorien sind `klassisch`, `xor`, `aes`, `rsa`, `protokolle` und `finale`. Ohne Angaben wählt der Skill selbst. Er nimmt eine Aufgabe nur auf, wenn alle Tests und der Build durchlaufen, speichert sie als lokalen Commit und nennt im Chat nur Titel, Kategorie und Schwierigkeit. Vorher müssen alle eigenen Änderungen committet sein.
+Kategorien sind `klassisch`, `xor`, `aes`, `rsa`, `protokolle` und `finale`. Ohne Angaben wählt der Skill selbst. Er ordnet die Aufgabe auch dem passenden Theorie-Thema und der Vorlesungswoche zu. Er nimmt sie nur auf, wenn alle Tests und der Build durchlaufen, speichert sie als lokalen Commit und nennt im Chat nur Titel, Kategorie und Schwierigkeit. Vorher müssen alle eigenen Änderungen committet sein.
 
 Die KI hilft nur beim Entwickeln. Die Website selbst ruft keine KI auf und enthält keinen API-Schlüssel.
 

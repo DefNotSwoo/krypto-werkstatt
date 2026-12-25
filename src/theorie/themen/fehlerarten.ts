@@ -88,7 +88,7 @@ const thema: Thema = {
     },
   ],
   fehler: [
-    'Fault und Failure vertauschen. Reihenfolge merken: Ursache, Zustand, Ausfall.',
+    'Fehlerursache (fault) und Ausfall (failure) vertauschen. Reihenfolge merken: Ursache, Zustand, Ausfall.',
     'Annehmen, dass jeder Defekt zum Ausfall führt. Viele bleiben folgenlos oder werden abgefangen.',
     'Die Badewannenkurve als Ausfallwahrscheinlichkeit beschriften.',
     'Safety und Security verwechseln. Hier geht es um Schutz vor Unfällen, nicht vor Angreifern.',

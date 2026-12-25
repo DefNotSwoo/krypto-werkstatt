@@ -43,7 +43,7 @@ const thema: Thema = {
   beispiel: {
     titel: 'Wohin mit den Ladesäulen?',
     bloecke: [
-      text('Eine Stadt hat Kreuzungen, die durch Straßen verbunden sind. Von jeder Kreuzung aus soll man nach höchstens einer Straße an einer Ladesäule sein. Reichen dafür fünf Säulen?'),
+      text('Eine Stadt hat Kreuzungen, die durch Straßen verbunden sind. Von jeder Kreuzung aus soll man nach höchstens einer Straße an einer Ladesäule sein. Reichen dafür die Säulen, die schon gekauft sind?'),
       text('Einen Vorschlag zu **prüfen** ist leicht: Man geht alle Kreuzungen einmal durch. Einen zu **finden** ist schwer. Bei 30 Kreuzungen gibt es so viele Teilmengen:'),
       mathe('2^30 = 1073741824'),
       text('Das schafft ein Rechner noch. Bei 100 Kreuzungen nicht mehr. So wächst der Aufwand mit einer Milliarde Schritten pro Sekunde:'),

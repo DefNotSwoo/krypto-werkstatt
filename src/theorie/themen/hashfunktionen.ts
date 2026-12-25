@@ -35,7 +35,7 @@ const thema: Thema = {
         ['Kollision', 'irgendein Paar mit gleichem Hashwert finden'],
         ['n', 'Länge des Hashwerts in Bit'],
       ],
-      gilt: 'Es gibt keinen besseren Angriff als Probieren. Bei MD5 und SHA-1 stimmt das nicht mehr.',
+      gilt: 'Es gibt keinen besseren Angriff als Probieren. Bei Kollisionen von MD5 und SHA-1 stimmt das nicht mehr.',
     },
     {
       name: 'Geburtstagsparadoxon',

@@ -4,7 +4,7 @@ import type { Thema } from '../typen';
 const thema: Thema = {
   worum: [
     text(
-      'Beim Testen probiert man einige Abläufe aus. Model Checking untersucht **alle**, sogar die unendlich langen. Das klingt unmöglich, klappt aber, weil ein System nur endlich viele verschiedene Zustände hat.',
+      'Beim Testen probiert man einige Abläufe aus. Model Checking untersucht **alle**, sogar die unendlich langen. Das klingt unmöglich, klappt aber, weil das untersuchte Modell nur endlich viele verschiedene Zustände hat.',
     ),
     text(
       'Der Vergleich mit einem Labyrinth passt gut: Man muss nicht jeden möglichen Spaziergang gehen. Es genügt, jeden Raum und jede Tür einmal anzusehen.',

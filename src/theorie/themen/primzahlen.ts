@@ -107,7 +107,7 @@ const thema: Thema = {
     {
       frage: 'Warum ist es kein Widerspruch, dass Primzahltests schnell sind und Faktorisieren langsam?',
       antwort:
-        'Ein Test nutzt Eigenschaften, die nur Primzahlen haben, zum Beispiel den kleinen Satz von Fermat. Verletzt eine Zahl sie, ist sie nicht prim. Ihre Faktoren kennt man damit noch nicht.',
+        'Ein Test prüft Eigenschaften, die jede Primzahl hat, zum Beispiel aus dem kleinen Satz von Fermat. Verletzt eine Zahl sie, ist sie sicher nicht prim. Ihre Faktoren kennt man damit noch nicht.',
     },
   ],
 };

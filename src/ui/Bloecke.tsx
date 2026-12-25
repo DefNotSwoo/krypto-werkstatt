@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Block } from '../aufgaben/typen';
 import { Formel } from './Formel';
 import { Schaubild } from './Schaubild';
+import { Schiebbar } from './Schiebbar';
 import { KopierKnopf } from './KopierKnopf';
 
 /** Wandelt `Code`, **fett** und $Formeln$ um. Es wird nie HTML aus Daten eingesetzt. */
@@ -39,9 +40,9 @@ function EinBlock({ block }: { block: Block }) {
       return <pre className="formel">{block.text}</pre>;
     case 'mathe':
       return (
-        <div className="formel gesetzt" tabIndex={0} role="group" aria-label="Formel">
+        <Schiebbar className="formel gesetzt" name="Formel">
           <Formel formel={block.formel} block />
-        </div>
+        </Schiebbar>
       );
     case 'code':
       return (
@@ -63,7 +64,7 @@ function EinBlock({ block }: { block: Block }) {
       );
     case 'tabelle':
       return (
-        <div className="tabelle" tabIndex={0} role="group" aria-label={`Tabelle: ${block.kopf.join(', ')}`}>
+        <Schiebbar className="tabelle" name={`Tabelle: ${block.kopf.join(', ')}`}>
           <table>
             <thead>
               <tr>
@@ -84,7 +85,7 @@ function EinBlock({ block }: { block: Block }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </Schiebbar>
       );
   }
 }
