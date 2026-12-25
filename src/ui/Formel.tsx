@@ -2,6 +2,7 @@ import { createElement as el, Fragment } from 'react';
 import type { ReactNode } from 'react';
 import { formelLesen, ketteTeilen } from '../theorie/formel';
 import type { Knoten } from '../theorie/formel';
+import { formelVorlesen } from '../theorie/vorlesen';
 
 /** Rechenzeichen aus Buchstaben brauchen Abstand, Funktionsnamen nicht. */
 const WIE_RECHENZEICHEN = new Set(['mod', 'und', 'oder']);
@@ -65,15 +66,18 @@ function bauen(k: Knoten): ReactNode {
   }
 }
 
+const mathe = (k: Knoten, block = false) =>
+  el('math', { 'aria-label': formelVorlesen(k), display: block ? 'block' : undefined }, bauen(k));
+
 /** Eine Formel im Satz oder, mit `block`, auf eigener Zeile. */
 export function Formel({ formel, block = false }: { formel: string; block?: boolean }) {
-  return el('math', block ? { display: 'block' } : null, bauen(formelLesen(formel)));
+  return mathe(formelLesen(formel), block);
 }
 
 /**
  * Formel im Fließtext. Browser brechen MathML nie um, eine lange Rechnung ragt
- * auf dem Handy also aus der Seite. Ketten wie a = b = c werden deshalb vor
- * jedem Gleichheitszeichen geteilt, dort darf die Zeile enden. `danach` ist ein
+ * auf dem Handy also aus der Seite. Ketten wie a = b = c und lange Gleichungen
+ * werden deshalb vor jedem Gleichheitszeichen geteilt, dort darf die Zeile enden. `danach` ist ein
  * Satzzeichen, das nicht allein in die nächste Zeile rutschen soll.
  */
 export function FormelImSatz({ formel, danach }: { formel: string; danach: string }) {
@@ -82,7 +86,7 @@ export function FormelImSatz({ formel, danach }: { formel: string; danach: strin
     <Fragment key={i}>
       {i > 0 && <wbr />}
       <span className="formel-im-satz">
-        {el('math', null, bauen(k))}
+        {mathe(k)}
         {i === stuecke.length - 1 && danach}
       </span>
     </Fragment>

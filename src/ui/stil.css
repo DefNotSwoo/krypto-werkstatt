@@ -28,7 +28,7 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -0.015em; }
+h1 { overflow-wrap: anywhere; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 750; letter-spacing: -0.015em; }
 h2 { font-size: 1.25rem; font-weight: 700; }
 h3 { font-size: 1.125rem; font-weight: 700; }
 p, ul, ol { margin: 0; }
@@ -274,7 +274,8 @@ select, .regler input, textarea {
 textarea { font: 400 0.95rem/1.5 var(--mono); width: 100%; resize: vertical; overflow-wrap: anywhere; }
 textarea[readonly] { background: #e9eeeb; }
 textarea[aria-invalid='true'] { border-color: var(--orange-dunkel); border-width: 2px; }
-.format { display: inline-flex; align-items: center; gap: 0.5rem; }
+.format { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; max-width: 100%; }
+select { max-width: 100%; }
 .format label, .feld > label { font-weight: 600; }
 .regler { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
 .regler input { width: 4.5rem; }
@@ -427,3 +428,10 @@ p math, li math, dd math, summary math { font-size: 1.05em; }
 .schaubild .punkt.betont { fill: var(--orange); }
 .schaubild .betont rect { fill: var(--petrol); stroke: var(--petrol); }
 .schaubild .betont text { fill: #fff; font-weight: 600; }
+
+/* Im Kontrastmodus von Windows ersetzt der Browser Hintergrundfarben. Hier sind sie der Inhalt. */
+@media (forced-colors: active) {
+  .blockbild, .farbprobe, .diagramm, .schaubild { forced-color-adjust: none; }
+  .diagramm, .schaubild { background: var(--blatt); color: var(--tinte); }
+  .kopf nav a:not([aria-current]), .thema-nav li a:not([aria-current]) { border-color: Canvas; }
+}

@@ -4,6 +4,7 @@ import { Formel, FormelImSatz } from './Formel';
 import { Schaubild } from './Schaubild';
 import { Schiebbar } from './Schiebbar';
 import { KopierKnopf } from './KopierKnopf';
+import { Textkasten } from './Textkasten';
 
 /** Wandelt `Code`, **fett** und $Formeln$ um. Es wird nie HTML aus Daten eingesetzt. */
 export function inline(text: string): ReactNode[] {
@@ -43,9 +44,7 @@ function EinBlock({ block }: { block: Block }) {
       return (
         <div className="code">
           <KopierKnopf text={block.text} was="Code" />
-          <pre tabIndex={0} aria-label="Quellcode">
-            {block.text}
-          </pre>
+          <Textkasten name="Quellcode">{block.text}</Textkasten>
         </div>
       );
     case 'bild':
@@ -63,11 +62,16 @@ function EinBlock({ block }: { block: Block }) {
           <table>
             <thead>
               <tr>
-                {block.kopf.map((k) => (
-                  <th key={k} scope="col">
-                    {k.replaceAll('`', '')}
-                  </th>
-                ))}
+                {/* Eine Spalte ohne Überschrift bekommt kein th, das wäre ein leerer Name. */}
+                {block.kopf.map((k) =>
+                  k === '' ? (
+                    <td key={k} />
+                  ) : (
+                    <th key={k} scope="col">
+                      {k.replaceAll('`', '')}
+                    </th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>

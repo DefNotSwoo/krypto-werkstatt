@@ -5,6 +5,7 @@ import type { Block } from '../../src/aufgaben/typen';
 import { formelLesen, namenIn } from '../../src/theorie/formel';
 import { findeThema, KATEGORIE_THEMEN, theorieZu, THEMEN, VORSCHAU, WOCHEN } from '../../src/theorie/plan';
 import type { Thema } from '../../src/theorie/typen';
+import { formelVorlesen } from '../../src/theorie/vorlesen';
 import { routeLesen } from '../../src/ui/route';
 import { nachrechnen, umformungPruefen } from './rechnen';
 
@@ -129,6 +130,11 @@ describe.each(THEMEN.map((t) => [t.id] as const))('Thema %s', (id) => {
 
   it('alle Umformungen stimmen, durch Einsetzen geprüft', () => {
     for (const f of alleFormeln(t)) expect(umformungPruefen(f).falsch).toEqual([]);
+  });
+
+  it('jede Formel lässt sich vorlesen, kein Zeichen bleibt ohne Wort', () => {
+    // Ein neues Rechenzeichen gehört dann in src/theorie/vorlesen.ts. „…“ macht nur eine Pause.
+    for (const f of alleFormeln(t)) expect(formelVorlesen(formelLesen(f))).toMatch(/^(?=.*[a-zA-Z\d])[a-zA-ZäöüÄÖÜß\d ,;:.…-]+$/);
   });
 
   it('kein Dollarzeichen ist übrig, in Tabellen steht reiner Text', () => {

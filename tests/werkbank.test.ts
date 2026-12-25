@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { zufaelligeAufgabe } from '../src/aufgaben/auswahl';
 import { AUFGABEN } from '../src/aufgaben/register';
-import { buchstabenAnalyse, haeufigsteBytes, haeufigsteGruppen } from '../src/werkbank/analyse';
+import { blockStellen, buchstabenAnalyse, haeufigsteBytes, haeufigsteGruppen } from '../src/werkbank/analyse';
 import { FORMATE, istText, lies, schreibe } from '../src/werkbank/formate';
 import { rechnen, zahlLesen } from '../src/werkbank/rechnen';
 import type { RechnungId } from '../src/werkbank/rechnen';
@@ -84,5 +84,16 @@ describe('Modular rechnen', () => {
     for (const e of [r('potenz', '3', '7', '0'), r('teilen', '3', '0'), r('wurzel', '-1', '2'), r('wurzel', '8', '0'), r('potenz', '3', '7')]) {
       expect(e.fehler).toEqual(expect.any(String));
     }
+  });
+});
+
+describe('Stellen mehrfacher Blöcke', () => {
+  const zeilen = [['a', 'b', 'a'], ['b', 'a']];
+  it('zählt ab 1 durch, auch über den Zeilenumbruch', () => {
+    expect(blockStellen(zeilen, 'a', false)).toEqual(['1', '3', '5']);
+  });
+  it('nennt bei mehreren Zeilen Zeile und Block', () => {
+    expect(blockStellen(zeilen, 'b', true)).toEqual(['1.2', '2.1']);
+    expect(blockStellen(zeilen, 'c', true)).toEqual([]);
   });
 });

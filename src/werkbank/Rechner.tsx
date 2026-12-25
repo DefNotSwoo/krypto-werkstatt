@@ -1,5 +1,6 @@
 import { useDeferredValue, useMemo } from 'react';
 import { KopierKnopf } from '../ui/KopierKnopf';
+import { Textkasten } from '../ui/Textkasten';
 import type { Ablage } from './ablage';
 import { rechnen, RECHNUNGEN } from './rechnen';
 import type { RechnungId } from './rechnen';
@@ -53,7 +54,7 @@ export function Rechner({ stand, setze }: { stand: Ablage['rechnen']; setze: Set
       {e.fehler === null && e.ergebnis !== null && (
         <div className="ergebnis">
           <h3>Ergebnis</h3>
-          <pre tabIndex={0}>{String(e.ergebnis)}</pre>
+          <Textkasten name="Ergebnis der Rechnung">{String(e.ergebnis)}</Textkasten>
           <p className="leise umbruch">
             Hex: {e.ergebnis < 0n ? '−' : ''}0x{(e.ergebnis < 0n ? -e.ergebnis : e.ergebnis).toString(16)}
           </p>

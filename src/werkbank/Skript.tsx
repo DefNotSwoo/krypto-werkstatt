@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { findeAufgabe } from '../aufgaben/register';
 import { KopierKnopf } from '../ui/KopierKnopf';
+import { Textkasten } from '../ui/Textkasten';
 import type { Ablage } from './ablage';
 import { ausfuehren } from './ausfuehren';
 import type { Ende, Zeile } from './ausfuehren';
@@ -142,20 +143,21 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
       {ergebnis !== null && (
         <div className="ergebnis">
           <h3>Ergebnis</h3>
-          <pre tabIndex={0}>{ergebnis}</pre>
+          <Textkasten name="Ergebnis des Codes">{ergebnis}</Textkasten>
           <KopierKnopf text={ergebnis} was="Ergebnis" />
         </div>
       )}
       {zeilen.length > 0 && (
         <div className="konsole">
           <h3>Ausgabe</h3>
-          <pre tabIndex={0} aria-label="Ausgabe">
+          <Textkasten name="Ausgabe">
             {zeilen.map((z, i) => (
               <span key={i} className={z.art === 'fehler' ? 'warnung' : undefined}>
-                {`${z.text}\n`}
+                {/* Mit Wort, denn die Farbe allein sieht nicht jeder. */}
+                {`${z.art === 'fehler' ? 'Achtung: ' : ''}${z.text}\n`}
               </span>
             ))}
-          </pre>
+          </Textkasten>
         </div>
       )}
     </section>

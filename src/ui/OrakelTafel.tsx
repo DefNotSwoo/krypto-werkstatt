@@ -4,6 +4,7 @@ import type { OrakelBefehl } from '../aufgaben/typen';
 import { OrakelGespraech } from '../orakel/verbindung';
 import type { OrakelOrt } from '../orakel/verbindung';
 import { KopierKnopf } from './KopierKnopf';
+import { Textkasten } from './Textkasten';
 
 interface Eintrag {
   nr: number;
@@ -74,9 +75,7 @@ export function OrakelTafel({ ort, befehle, onEditor }: Props) {
         </p>
         <div className="code">
           <KopierKnopf text={javaBeispiel(ort, befehle[0])} was="Java-Code" />
-          <pre tabIndex={0} aria-label="Java-Beispiel">
-            {javaBeispiel(ort, befehle[0])}
-          </pre>
+          <Textkasten name="Java-Beispiel">{javaBeispiel(ort, befehle[0])}</Textkasten>
         </div>
       </details>
     </section>

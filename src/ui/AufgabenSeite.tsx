@@ -21,6 +21,7 @@ import { OrakelTafel } from './OrakelTafel';
 import { aufgabenLink } from './route';
 import type { Route } from './route';
 import { springeZu } from './springeZu';
+import { Textkasten } from './Textkasten';
 import { useAktiveZeit } from './useAktiveZeit';
 
 type AufgabenRoute = Extract<Route, { seite: 'aufgabe' }>;
@@ -223,13 +224,9 @@ function MaterialAnsicht({ material, aufgabe, variante }: MaterialProps) {
         </span>
       </figcaption>
       {/* Bei mehreren Zeilen zählt die Einteilung, deshalb dann kein Umbruch. */}
-      <pre
-        className={material.inhalt.includes('\n') ? 'zeilen' : undefined}
-        tabIndex={0}
-        aria-label={`Inhalt von ${material.datei}`}
-      >
+      <Textkasten name={`Inhalt von ${material.datei}`} className={material.inhalt.includes('\n') ? 'zeilen' : undefined}>
         {material.inhalt}
-      </pre>
+      </Textkasten>
     </figure>
   );
 }

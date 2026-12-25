@@ -101,10 +101,33 @@ export function namenIn(k: Knoten): string[] {
   }
 }
 
-/** Teilt eine Rechenkette vor jedem Gleichheitszeichen. Eine einfache Gleichung bleibt ganz. */
+/** So viele Zeichen hat eine Formel ungefähr auf dem Bildschirm. */
+function zeichenZahl(k: Knoten): number {
+  const breiteste = (...teile: (Knoten | undefined)[]) => Math.max(0, ...teile.map((t) => (t ? zeichenZahl(t) : 0)));
+  switch (k.art) {
+    case 'zeile':
+      return k.teile.reduce((n, t) => n + zeichenZahl(t), 0);
+    case 'klammer':
+      return k.teile.reduce((n, t) => n + zeichenZahl(t), 2);
+    case 'bruch':
+    case 'binom':
+      return breiteste(k.oben, k.unten);
+    case 'wurzel':
+      return 1 + zeichenZahl(k.inhalt);
+    case 'index':
+      return zeichenZahl(k.basis) + breiteste(k.unten, k.oben);
+    default:
+      return k.text.length;
+  }
+}
+
+/** Ab hier passt eine Gleichung bei 320 px nicht mehr sicher in eine Zeile. */
+const LANG = 24;
+
+/** Teilt eine Rechenkette oder lange Gleichung vor jedem Gleichheitszeichen. Eine kurze bleibt ganz. */
 export function ketteTeilen(k: Knoten): Knoten[] {
   if (k.art !== 'zeile') return [k];
   const gleich = k.teile.flatMap((t, i) => (i > 0 && t.art === 'op' && '=≡≈'.includes(t.text) ? [i] : []));
-  if (gleich.length < 2) return [k];
+  if (gleich.length === 0 || (gleich.length === 1 && zeichenZahl(k) < LANG)) return [k];
   return [0, ...gleich].map((von, i) => ({ art: 'zeile', teile: k.teile.slice(von, gleich[i]) }));
 }

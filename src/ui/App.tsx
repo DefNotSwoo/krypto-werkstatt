@@ -91,7 +91,8 @@ export function App() {
           <strong>{punkte}</strong> Punkte
         </p>
       </header>
-      <main ref={inhalt} tabIndex={-1}>
+      {/* Der Name wird vorgelesen, sobald der Fokus nach einem Seitenwechsel hier landet. */}
+      <main id="inhalt" ref={inhalt} tabIndex={-1} aria-label={titel ?? 'Aufgaben'}>
         {route.seite === 'karte' && <Karte fortschritt={fortschritt} />}
         {route.seite === 'werkbank' && <Werkbank />}
         {route.seite === 'fortschritt' && <FortschrittSeite fortschritt={fortschritt} />}

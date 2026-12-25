@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formelLesen, ketteTeilen, namenIn } from '../../src/theorie/formel';
+import { formelVorlesen } from '../../src/theorie/vorlesen';
 import { nachrechnen, umformungPruefen } from './rechnen';
 
 describe('Schreibweise für Formeln', () => {
@@ -30,8 +31,34 @@ describe('Umbruch langer Rechnungen', () => {
     expect(teile(kette)).toEqual(['x_5', '= (5 · 11 + 3) mod 16', '= 58 mod 16', '≈ 10'].map(formelLesen));
   });
 
+  it('teilt auch eine einzelne lange Gleichung', () => {
+    expect(teile('0,99 · (3 · 0,82 - 2 · 0,83) = 0,88704')).toEqual(['0,99 · (3 · 0,82 - 2 · 0,83)', '= 0,88704'].map(formelLesen));
+  });
+
   it('lässt einfache Gleichungen und Gleichheitszeichen in Klammern ganz', () => {
     for (const f of ['a = b + c', 'a + b', 'f(a = b) = c']) expect(teile(f)).toEqual([formelLesen(f)]);
+  });
+});
+
+describe('Vorlesen', () => {
+  it.each([
+    ['x^2', 'x hoch 2'],
+    ['2^{-3} = 0,125', '2 hoch minus 3 gleich 0,125'],
+    ['c_i = (m_i + k_{i mod n}) mod 26', 'c Index i gleich Klammer auf m Index i plus k Index i modulo n Ende Index Klammer zu modulo 26'],
+    ['x_5^2', 'x Index 5 hoch 2'],
+    ['2^{n+1}', '2 hoch n plus 1 Ende hoch'],
+    ['frac{1}{2}', '1 durch 2'],
+    ['frac{a + b}{2}', 'Bruch a plus b durch 2 Ende Bruch'],
+    ['log_2(N)', 'Logarithmus zur Basis 2 Klammer auf groß N Klammer zu'],
+    ['sum_{i=1}^{n} p_i', 'Summe für i gleich 1 bis n von p Index i'],
+    ['prod_{v} x', 'Produkt über v von x'],
+    ['sqrt{2}', 'Wurzel aus 2'],
+    ['sqrt{a + b} - 1', 'Wurzel aus a plus b Ende Wurzel minus 1'],
+    ['binom{n}{k}', 'n über k'],
+    ['⌈x⌉', 'aufgerundet x Ende aufgerundet'],
+    ['□ (a → ♢ b)', 'immer Klammer auf a daraus folgt irgendwann b Klammer zu'],
+  ])('%s', (formel, satz) => {
+    expect(formelVorlesen(formelLesen(formel))).toBe(satz);
   });
 });
 

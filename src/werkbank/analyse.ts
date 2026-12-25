@@ -51,6 +51,17 @@ export function blockZeilen(text: string, breite: number): { zeilen: string[][];
   return { zeilen, fehler: '' };
 }
 
+/** Alle Stellen eines Blocks, gezählt ab 1. Bei mehreren Zeilen als „Zeile.Block“. */
+export function blockStellen(zeilen: string[][], block: string, mitZeile: boolean): string[] {
+  let nr = 0;
+  return zeilen.flatMap((zeile, z) =>
+    zeile.flatMap((b, i) => {
+      nr++;
+      return b === block ? [mitZeile ? `${z + 1}.${i + 1}` : String(nr)] : [];
+    }),
+  );
+}
+
 /** Jeder Block mit seiner Anzahl, häufigste zuerst. */
 export function bloeckeZaehlen(bloecke: string[]): [string, number][] {
   const anzahl = new Map<string, number>();
