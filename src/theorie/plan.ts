@@ -166,6 +166,42 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Eine Checkliste quer durch alle Kategorien.',
     aufgaben: ['meisterstueck'],
   },
+  {
+    id: 'gemeinsam-rechnen',
+    titel: 'Gemeinsam rechnen',
+    kurz: 'Ein Ergebnis erfahren, ohne die eigene Eingabe zu nennen.',
+    aufgaben: [],
+  },
+  {
+    id: 'geheimnisteilung',
+    titel: 'Geheimnisse aufteilen',
+    kurz: 'Zwei Anteile, die einzeln nichts verraten, und was man damit rechnen kann.',
+    aufgaben: [],
+  },
+  {
+    id: 'gmw',
+    titel: 'Oblivious Transfer und GMW',
+    kurz: 'Der Trick für das UND, und damit für jede Rechnung.',
+    aufgaben: [],
+  },
+  {
+    id: 'k-anonymitaet',
+    titel: 'k-Anonymität',
+    kurz: 'In der Gruppe verschwinden, und wann das nicht reicht.',
+    aufgaben: [],
+  },
+  {
+    id: 'verrauschte-antworten',
+    titel: 'Verrauschte Antworten',
+    kurz: 'Statistik herausgeben, ohne Einzelne zu verraten.',
+    aufgaben: [],
+  },
+  {
+    id: 'anonyme-kommunikation',
+    titel: 'Metadaten und Tor',
+    kurz: 'Verstecken, wer mit wem spricht.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -199,14 +235,14 @@ export const WOCHEN: Woche[] = [
     nr: 2,
     titel: 'Multiparty Computation',
     kurz: 'Gemeinsam rechnen, ohne die eigenen Eingaben zu verraten.',
-    themen: [],
+    themen: ['gemeinsam-rechnen', 'geheimnisteilung', 'gmw'],
     aufgaben: [],
   },
   {
     nr: 3,
     titel: 'Anonymität und Privatsphäre',
     kurz: 'Warum Namen streichen nicht reicht, und was Metadaten verraten.',
-    themen: [],
+    themen: ['k-anonymitaet', 'verrauschte-antworten', 'anonyme-kommunikation'],
     aufgaben: [],
   },
   {

@@ -41,6 +41,11 @@ function entwederOder(a: Wert, b: Wert): bigint {
   if (!g) throw new Error('⊕ nur mit ganzen Zahlen');
   return g[0] ^ g[1];
 }
+function und(a: Wert, b: Wert): bigint {
+  const g = ganz(a, b);
+  if (!g) throw new Error('⊙ nur mit ganzen Zahlen');
+  return g[0] & g[1];
+}
 function euklid(a: Wert, b: Wert): bigint {
   return b === 0n ? BigInt(a) : euklid(b, rest(a, b));
 }
@@ -52,12 +57,12 @@ function fakultaet(n: Wert): bigint {
 
 /** Rechnet eine Folge von Knoten aus. mod bindet am schwächsten, dann + und −, dann · und /. */
 function rechne(teile: Knoten[]): Wert {
-  for (const stufe of [['mod'], ['+', '−', '⊕'], ['·', '/']]) {
+  for (const stufe of [['mod'], ['+', '−', '⊕'], ['·', '/', '⊙']]) {
     for (let i = teile.length - 1; i > 0; i--) {
       const z = kopf(teile[i]);
       if (!stufe.includes(z)) continue;
       const [a, b] = [rechne(teile.slice(0, i)), rechne(teile.slice(i + 1))];
-      return { mod: rest, '+': plus, '−': minus, '⊕': entwederOder, '·': mal, '/': durch }[z]!(a, b);
+      return { mod: rest, '+': plus, '−': minus, '⊕': entwederOder, '·': mal, '⊙': und, '/': durch }[z]!(a, b);
     }
   }
   if (kopf(teile[0]) === '−') return minus(0n, rechne(teile.slice(1)));

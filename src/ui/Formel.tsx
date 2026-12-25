@@ -26,7 +26,8 @@ function bauen(k: Knoten): ReactNode {
     case 'text':
       return el('mtext', null, k.text);
     case 'op':
-      return el('mo', null, k.text);
+      // Der Doppelstrich fürs Aneinanderhängen wäre sonst eine Klammer ohne Abstand.
+      return el('mo', k.text === '‖' ? { lspace: '0.3em', rspace: '0.3em', stretchy: 'false' } : null, k.text);
     case 'bruch':
       return el('mfrac', null, bauen(k.oben), bauen(k.unten));
     case 'wurzel':
