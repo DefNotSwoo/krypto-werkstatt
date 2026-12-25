@@ -38,6 +38,8 @@ Vor dem ersten `npm run oberflaeche` lädt `npx playwright install --only-shell 
 
 `dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages. Der Workflow `.github/workflows/seite.yml` prüft jeden Stand auf `main` mit beiden Testarten. Veröffentlicht wird nur von Hand über **Actions > Seite > Run workflow**.
 
+Dependabot schlägt einmal im Monat neue Fassungen der Pakete und Actions als Pull Request vor (`.github/dependabot.yml`). Der Workflow prüft auch diese, zusammengeführt wird nur von Hand.
+
 ## Ehrlich gesagt
 
 - **Die Flags sind im Browser auffindbar.** Ohne Backend muss die Seite jede Aufgabe selbst erzeugen und prüfen. Wer den Quelltext oder den Debugger benutzt, kommt ohne Angriff an die Lösung. Punkte und Fortschritt lassen sich genauso fälschen. Die Plattform ist zum Lernen da und taugt nicht für einen Wettbewerb mit Rangliste.

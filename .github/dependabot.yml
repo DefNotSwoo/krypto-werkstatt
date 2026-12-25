@@ -1,0 +1,32 @@
+# Schlägt einmal im Monat neue Fassungen als Pull Request vor. Zusammengeführt
+# wird nur von Hand. Hauptversionen kommen einzeln, alles andere gebündelt.
+# Das Limit gilt je Eintrag, zusammen sind höchstens drei gleichzeitig offen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Eine Woche warten: Fehlerhafte oder gekaperte Fassungen fallen meist vorher auf.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    groups:
+      kleine-updates:
+        update-types: [minor, patch]
+      # react und react-dom laufen nur in derselben Fassung zusammen.
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+        update-types: [major]
+
+  # Hebt auch den festgelegten Commit samt Versionskommentar in den Workflows an.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    groups:
+      kleine-updates:
+        update-types: [minor, patch]
