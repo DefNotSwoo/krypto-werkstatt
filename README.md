@@ -55,7 +55,7 @@ npm run dev
 | `src/fortschritt` | Punkte, Hinweise, Speichern |
 | `src/ui` | Oberfläche in React |
 | `tests` | Tests mit Vitest |
-| `werkzeuge` | Skripte für die Kommandozeile |
+| `werkzeuge` | Skripte für die Kommandozeile, Lizenzliste für den Build |
 
 ### Wie die Aufgaben geprüft werden
 
@@ -88,4 +88,4 @@ Vite, React, TypeScript (strict), Vitest und CodeMirror für den Editor. Weitere
 
 ## Lizenz
 
-Der eigene Code steht unter der [MIT-Lizenz](LICENSE). Pakete und Schriften behalten ihre eigenen Lizenzen.
+Der eigene Code steht unter der [MIT-Lizenz](LICENSE). Pakete und Schriften behalten ihre eigenen Lizenzen. Der Build sammelt deren Texte in `dist/lizenzen.txt` und bricht ab, wenn einer fehlt.

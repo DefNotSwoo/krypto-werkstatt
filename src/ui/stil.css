@@ -82,6 +82,7 @@ main:focus, h2:focus { outline: none; }
 .kopf-punkte { margin-left: auto; font-variant-numeric: tabular-nums; }
 
 main { max-width: 84rem; margin: 0 auto; padding: 2.25rem clamp(1rem, 4vw, 3rem) 5rem; }
+.fuss { max-width: 84rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 1.5rem; font-size: 0.95rem; }
 .schmal { max-width: 44rem; display: grid; gap: 1.25rem; justify-items: start; }
 
 /* Knöpfe */

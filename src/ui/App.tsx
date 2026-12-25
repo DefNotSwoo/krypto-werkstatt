@@ -109,6 +109,12 @@ export function App() {
           </div>
         )}
       </main>
+      {/* Die Datei entsteht erst beim Bauen, siehe werkzeuge/lizenzen.ts. */}
+      {import.meta.env.PROD && (
+        <footer className="fuss">
+          <a href="./lizenzen.txt">Lizenzen</a>
+        </footer>
+      )}
     </>
   );
 }
