@@ -5,15 +5,15 @@
  *   H(p) = sum_{i=1}^{n} p_i · log_2 frac{1}{p_i}
  *
  * Einzelne Buchstaben sind Variablen, längere Wörter stehen aufrecht (mod, log,
- * Enc). `frac{a}{b}`, `sqrt{a}`, `sum` und `prod` haben eine feste Bedeutung,
- * Text in "Anführungszeichen" bleibt Text. Das Ergebnis ist ein Baum: Die
+ * Enc). `frac{a}{b}`, `binom{n}{k}`, `sqrt{a}`, `sum` und `prod` haben eine feste
+ * Bedeutung, Text in "Anführungszeichen" bleibt Text. Das Ergebnis ist ein Baum: Die
  * Oberfläche macht daraus MathML, die Tests rechnen damit nach.
  */
 export type Knoten =
   | { art: 'zeile'; teile: Knoten[] }
   | { art: 'klammer'; auf: string; zu: string; teile: Knoten[] }
   | { art: 'zahl' | 'name' | 'wort' | 'text' | 'op'; text: string }
-  | { art: 'bruch'; oben: Knoten; unten: Knoten }
+  | { art: 'bruch' | 'binom'; oben: Knoten; unten: Knoten }
   | { art: 'wurzel'; inhalt: Knoten }
   | { art: 'index'; basis: Knoten; unten?: Knoten; oben?: Knoten };
 
@@ -56,7 +56,7 @@ export function formelLesen(formel: string): Knoten {
     const t = teile[i];
     if (t === undefined || /^[{}^_)\]⌋⌉]$/.test(t)) throw fehler(`„${t ?? 'Ende'}“ an falscher Stelle`);
     i++;
-    if (t === 'frac') return { art: 'bruch', oben: gruppe(), unten: gruppe() };
+    if (t === 'frac' || t === 'binom') return { art: t === 'frac' ? 'bruch' : 'binom', oben: gruppe(), unten: gruppe() };
     if (t === 'sqrt') return { art: 'wurzel', inhalt: gruppe() };
     if (t in GROSS) return { art: 'op', text: GROSS[t] };
     if (t in KLAMMERN) return { art: 'klammer', auf: t, zu: KLAMMERN[t], teile: zeileBis(KLAMMERN[t]) };
@@ -90,6 +90,7 @@ export function namenIn(k: Knoten): string[] {
     case 'wort':
       return [k.text];
     case 'bruch':
+    case 'binom':
       return [k.oben, k.unten].flatMap(namenIn);
     case 'wurzel':
       return namenIn(k.inhalt);

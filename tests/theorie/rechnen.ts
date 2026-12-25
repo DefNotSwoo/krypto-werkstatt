@@ -92,6 +92,10 @@ function wert(k: Knoten): Wert {
     }
     case 'bruch':
       return durch(wert(k.oben), wert(k.unten));
+    case 'binom': {
+      const [n, i] = [wert(k.oben), wert(k.unten)];
+      return fakultaet(n) / (fakultaet(i) * fakultaet(minus(n, i)));
+    }
     case 'wurzel':
       return Math.sqrt(zahl(wert(k.inhalt)));
     case 'index':

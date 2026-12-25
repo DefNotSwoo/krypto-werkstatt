@@ -39,6 +39,7 @@ describe('Nachrechnen', () => {
     '⌈log_2(240)⌉ = 8',
     '1011_2 ⊕ 0110_2 = 1101_2',
     'ggT(84, 30) = 6',
+    'binom{10}{3} = 120',
     '"4B"_16 ⊕ "2A"_16 = "61"_16 = 97',
   ])('%s stimmt', (f) => {
     const { geprueft, falsch } = nachrechnen(f);

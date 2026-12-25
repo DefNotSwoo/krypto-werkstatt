@@ -202,6 +202,42 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Verstecken, wer mit wem spricht.',
     aufgaben: [],
   },
+  {
+    id: 'zaehlen',
+    titel: 'Zählen und Wahrscheinlichkeit',
+    kurz: 'Wie viele Möglichkeiten gibt es, und was ist im Durchschnitt zu erwarten?',
+    aufgaben: [],
+  },
+  {
+    id: 'entropie',
+    titel: 'Information und Entropie',
+    kurz: 'Ungewissheit messen, in Bit.',
+    aufgaben: ['losautomat'],
+  },
+  {
+    id: 'raten',
+    titel: 'Wie lange dauert Raten?',
+    kurz: 'Schlimmster Fall, Durchschnitt und die beliebtesten Schlüssel zuerst.',
+    aufgaben: ['ein-byte-xor', 'losautomat'],
+  },
+  {
+    id: 'transinformation',
+    titel: 'Was ein Hinweis verrät',
+    kurz: 'Bedingte Entropie, Transinformation und Seitenkanäle.',
+    aufgaben: [],
+  },
+  {
+    id: 'komplexitaet',
+    titel: 'Leichte und schwere Probleme',
+    kurz: 'Warum „viel zu langsam“ als Schutz genügt.',
+    aufgaben: [],
+  },
+  {
+    id: 'perfect-code',
+    titel: 'Public Key mit einem Stadtplan',
+    kurz: 'Eine Falltür zum Anfassen, und warum sie nicht hält.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -249,14 +285,14 @@ export const WOCHEN: Woche[] = [
     nr: 4,
     titel: 'Information und Entropie',
     kurz: 'Ungewissheit in Bit messen.',
-    themen: [],
+    themen: ['zaehlen', 'entropie', 'raten', 'transinformation'],
     aufgaben: ['ein-byte-xor', 'losautomat'],
   },
   {
     nr: 5,
     titel: 'Komplexität und Public Key',
     kurz: 'Vom One-Time-Pad zu schweren Problemen, auf denen Verschlüsselung aufbaut.',
-    themen: [],
+    themen: ['one-time-pad', 'komplexitaet', 'perfect-code'],
     aufgaben: ['doppelter-block', 'wiederholter-xor'],
   },
   {

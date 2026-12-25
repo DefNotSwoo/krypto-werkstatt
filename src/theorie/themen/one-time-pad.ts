@@ -48,6 +48,17 @@ const thema: Thema = {
       ],
       gilt: 'Der Strich bedeutet „wenn man schon weiß, dass“. In Worten: Den Geheimtext zu kennen, bringt nichts.',
     },
+    {
+      name: 'Dasselbe mit Entropie',
+      formel: ['H(M | C) = H(M)', 'H(K) ≥ H(M)'],
+      zeichen: [
+        ['H', 'Entropie, also die Ungewissheit in Bit. Mehr dazu in Woche 4.'],
+        ['M', 'die Nachricht als Zufallsgröße'],
+        ['C', 'der Geheimtext als Zufallsgröße'],
+        ['K', 'der Schlüssel als Zufallsgröße'],
+      ],
+      gilt: 'Die zweite Zeile folgt aus der ersten, das hat Claude Shannon 1949 bewiesen. Um $n$ beliebige Bits perfekt zu schützen, braucht man also mindestens $n$ Bits Schlüssel. Bessere Ideen ändern daran nichts.',
+    },
   ],
   beispiel: {
     titel: 'Ein Geheimtext, zwei Wahrheiten',

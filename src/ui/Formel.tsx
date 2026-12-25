@@ -30,6 +30,14 @@ function bauen(k: Knoten): ReactNode {
       return el('mo', k.text === '‖' ? { lspace: '0.3em', rspace: '0.3em', stretchy: 'false' } : null, k.text);
     case 'bruch':
       return el('mfrac', null, bauen(k.oben), bauen(k.unten));
+    case 'binom':
+      return el(
+        'mrow',
+        null,
+        el('mo', null, '('),
+        el('mfrac', { linethickness: '0' }, bauen(k.oben), bauen(k.unten)),
+        el('mo', null, ')'),
+      );
     case 'wurzel':
       return el('msqrt', null, bauen(k.inhalt));
     case 'index': {

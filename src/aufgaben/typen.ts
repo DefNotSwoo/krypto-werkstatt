@@ -34,6 +34,8 @@ export interface Bild {
   hoehe: number;
   kaesten: { ort: [number, number]; breite: number; text: string; betont?: boolean }[];
   xor?: [number, number][];
+  /** Verbindungen ohne Pfeilspitze, sie liegen unter den Kästen. */
+  linien?: [[number, number], [number, number]][];
   /** Linienzüge, die Pfeilspitze sitzt am letzten Punkt. */
   pfeile: [number, number][][];
 }

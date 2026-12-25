@@ -23,6 +23,9 @@ export function Schaubild({ bild }: { bild: Bild }) {
       viewBox={`0 0 ${bild.breite} ${bild.hoehe}`}
       style={{ maxWidth: bild.breite * 1.2 }}
     >
+      {bild.linien?.map((l, i) => (
+        <polyline key={i} points={l.map((p) => p.join(',')).join(' ')} />
+      ))}
       {bild.pfeile.map((p, i) => (
         <Pfeil key={i} punkte={p} />
       ))}
