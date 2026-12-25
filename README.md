@@ -27,7 +27,7 @@ npm run dev
 | Befehl | Zweck |
 | --- | --- |
 | `npm run dev` | Entwicklungsserver |
-| `npm test` | Tests für Kryptografie, Aufgaben und Theorie |
+| `npm test` | Tests für Kryptografie, Aufgaben, Theorie und Java-Beispiele |
 | `npm run oberflaeche` | Seite bauen und in Chromium, Firefox und WebKit prüfen |
 | `npm run build` | Typprüfung und fertige Seite in `dist/` |
 | `npm run preview` | fertige Seite lokal ansehen |
@@ -68,6 +68,10 @@ Zu jeder Aufgabe gehört ein Angriff, der nur das öffentliche Material und das 
 ### Wie die Theorie geprüft wird
 
 Formeln stehen als Text im Quelltext, zum Beispiel `c = (m + k) mod 26`. Daraus entsteht ein Baum, den die Seite als MathML anzeigt und mit dem die Tests rechnen. So wird jede ausgeschriebene Zahlengleichung nachgerechnet, und Umformungen wie `2^{n+1} = 2 · 2^n` werden mit eingesetzten Zahlen geprüft. Weitere Tests vergleichen Beispiele und Tabellen mit den Funktionen aus `src/crypto`. Ob ein Text gut erklärt, kann kein Test prüfen.
+
+### Wie die Java-Beispiele geprüft werden
+
+`npm test` übersetzt allen Java-Code der Seite mit `javac` und ruft ihn mit denselben Eingaben auf wie die Fassung in TypeScript. Beide müssen dieselben Bytes liefern. Das Beispielprogramm für die Orakel spricht dabei wirklich mit dem Server aus `npm run orakel`. Dafür braucht es ein JDK ab Version 17 in `JAVA_HOME`, im `PATH` oder unter `~/.jdks`. Ohne JDK werden diese Tests lokal übersprungen, bei GitHub sind sie Pflicht.
 
 ### Wie die Oberfläche geprüft wird
 

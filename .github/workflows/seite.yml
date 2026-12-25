@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: 26
       - run: npm ci
+      # Übersetzt auch die Java-Beispiele, javac ist auf diesen Rechnern schon da.
       - run: npm test
 
   oberflaeche:

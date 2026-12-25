@@ -62,7 +62,7 @@ Ordner `src/aufgaben/<kategorie>/<id>/` mit `index.ts` und `loesung.ts`. Das Reg
 - **`punkte`:** vergleichbar schwere Aufgaben aus der Liste als Maßstab.
 - **`symbol`:** ein gefüllter SVG-Pfad im Feld 48 x 48 (`fillRule` ist `evenodd`), ein zur Geschichte passendes Werkzeug oder Ding.
 - **`erzeuge`:** einzige Stelle mit Zufall, immer über das übergebene `Zufall`-Objekt, nie `Math.random`, Datum oder `crypto`. Flag mit `neueFlag`. Ungeeignete Werte verwirfst du in einer Schleife, die sicher endet.
-- **`material`:** als Text, mit dem auch eine Lösung in Java arbeiten kann.
+- **`material`:** als Text, mit dem auch eine Lösung in Java arbeiten kann. Zeigt die Aufgabe Java-Quelltext, übersetzt `npm test` jede `.java`-Datei. Ergänze in `tests/java.test.ts` einen Vergleich mit dem Orakel oder der TypeScript-Fassung.
 - **`orakel`:** Befehlsnamen nur aus `a` bis `z`, Eingabe höchstens 8192 Zeichen, `beispiel` muss gültig sein. Unlesbare Eingaben werfen einen verständlichen Fehler.
 - **`hinweise`:** Denkanstoß, Ansatz, erster Schritt, vollständige Lösung, mit den echten Werten der Variante. Erst Hinweis 4 nennt die Flag. Er enthält auf oberster Ebene einen vollständigen `js(...)`-Block, der nur `material` und `orakel` benutzt und die Flag zurückgibt. Schleifen darin haben eine Grenze und werfen sonst einen Fehler.
 - **`erklaerung`:** Schwachstelle, Mathematik, Angriff, richtige Absicherung, Schritt für Schritt mit den echten Werten. Der Teil `angriff` nennt die Flag.
