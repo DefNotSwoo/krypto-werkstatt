@@ -8,12 +8,14 @@ export type KategorieId = 'klassisch' | 'xor' | 'aes' | 'rsa' | 'protokolle' | '
 
 /**
  * Baustein für alle Texte einer Aufgabe. Es sind reine Daten, damit Tests sie
- * ohne Oberfläche prüfen können. In Texten sind `Code` und **fett** erlaubt.
+ * ohne Oberfläche prüfen können. In Texten sind `Code`, **fett** und $Formeln$ erlaubt.
  */
 export type Block =
   | { art: 'text'; text: string }
   | { art: 'liste'; punkte: string[] }
   | { art: 'formel'; text: string }
+  /** Gesetzte Formel, Schreibweise siehe src/theorie/formel.ts. */
+  | { art: 'mathe'; formel: string }
   | { art: 'code'; sprache: 'js' | 'text'; text: string }
   | { art: 'tabelle'; kopf: string[]; zeilen: string[][] }
   /** Eingeklappt, damit man bei mehreren Stationen nicht zu weit vorausliest. */
@@ -22,6 +24,7 @@ export type Block =
 export const text = (inhalt: string): Block => ({ art: 'text', text: inhalt });
 export const liste = (...punkte: string[]): Block => ({ art: 'liste', punkte });
 export const formel = (inhalt: string): Block => ({ art: 'formel', text: inhalt });
+export const mathe = (inhalt: string): Block => ({ art: 'mathe', formel: inhalt });
 export const js = (inhalt: string): Block => ({ art: 'code', sprache: 'js', text: inhalt.trim() });
 export const tabelle = (kopf: string[], zeilen: string[][]): Block => ({ art: 'tabelle', kopf, zeilen });
 

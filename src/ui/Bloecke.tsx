@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import type { Block } from '../aufgaben/typen';
+import { Formel } from './Formel';
 import { KopierKnopf } from './KopierKnopf';
 
-/** Wandelt `Code` und **fett** um. Es wird nie HTML aus Daten eingesetzt. */
-function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((teil, i) => {
+/** Wandelt `Code`, **fett** und $Formeln$ um. Es wird nie HTML aus Daten eingesetzt. */
+export function inline(text: string): ReactNode[] {
+  return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\$[^$]+\$)/).map((teil, i) => {
     if (teil.length > 2 && teil.startsWith('`')) return <code key={i}>{teil.slice(1, -1)}</code>;
     if (teil.length > 4 && teil.startsWith('**')) return <strong key={i}>{teil.slice(2, -2)}</strong>;
+    if (teil.length > 2 && teil.startsWith('$')) return <Formel key={i} formel={teil.slice(1, -1)} />;
     return teil;
   });
 }
@@ -25,6 +27,12 @@ function EinBlock({ block }: { block: Block }) {
       );
     case 'formel':
       return <pre className="formel">{block.text}</pre>;
+    case 'mathe':
+      return (
+        <div className="formel gesetzt" tabIndex={0} role="group" aria-label="Formel">
+          <Formel formel={block.formel} block />
+        </div>
+      );
     case 'code':
       return (
         <div className="code">

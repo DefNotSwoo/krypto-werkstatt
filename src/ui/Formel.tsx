@@ -1,0 +1,47 @@
+import { createElement as el, Fragment } from 'react';
+import type { ReactNode } from 'react';
+import { formelLesen } from '../theorie/formel';
+import type { Knoten } from '../theorie/formel';
+
+/** Rechenzeichen aus Buchstaben brauchen Abstand, Funktionsnamen nicht. */
+const WIE_RECHENZEICHEN = new Set(['mod', 'und', 'oder']);
+
+const alle = (teile: Knoten[]) => teile.map((t, i) => <Fragment key={i}>{bauen(t)}</Fragment>);
+
+/** MathML kann der Browser selbst darstellen und vorlesen, ganz ohne Bibliothek. */
+function bauen(k: Knoten): ReactNode {
+  switch (k.art) {
+    case 'zeile':
+      return el('mrow', null, alle(k.teile));
+    case 'klammer':
+      return el('mrow', null, el('mo', null, k.auf), alle(k.teile), el('mo', null, k.zu));
+    case 'zahl':
+      return el('mn', null, k.text);
+    case 'name':
+      return el('mi', null, k.text);
+    case 'wort':
+      return WIE_RECHENZEICHEN.has(k.text)
+        ? el('mo', { lspace: '0.35em', rspace: '0.35em' }, k.text)
+        : el('mi', null, k.text);
+    case 'text':
+      return el('mtext', null, k.text);
+    case 'op':
+      return el('mo', null, k.text);
+    case 'bruch':
+      return el('mfrac', null, bauen(k.oben), bauen(k.unten));
+    case 'wurzel':
+      return el('msqrt', null, bauen(k.inhalt));
+    case 'index': {
+      const { basis, unten, oben } = k;
+      const gross = basis.art === 'op' && (basis.text === '∑' || basis.text === '∏');
+      const [beide, nurUnten, nurOben] = gross ? ['munderover', 'munder', 'mover'] : ['msubsup', 'msub', 'msup'];
+      if (unten && oben) return el(beide, null, bauen(basis), bauen(unten), bauen(oben));
+      return unten ? el(nurUnten, null, bauen(basis), bauen(unten)) : el(nurOben, null, bauen(basis), oben && bauen(oben));
+    }
+  }
+}
+
+/** Eine Formel im Satz oder, mit `block`, auf eigener Zeile. */
+export function Formel({ formel, block = false }: { formel: string; block?: boolean }) {
+  return el('math', block ? { display: 'block' } : null, bauen(formelLesen(formel)));
+}
