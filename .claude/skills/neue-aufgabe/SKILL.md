@@ -86,7 +86,7 @@ Der Reihe nach, bis alles stimmt:
 3. `npx vitest run tests/aufgaben/<kategorie>.test.ts` prüft 50 Seeds je Stufe und legt die Prüfsummen der neuen Aufgabe an. Dauern die Tests deiner Aufgabe länger als etwa 10 Sekunden, gib ihr eine eigene Testdatei, wie es `tests/aufgaben/rsa.test.ts` und `rsa-fermat.test.ts` zeigen.
 4. `npm run -s aufgaben -- pruefe <id>` testet Angriff und Hinweis 4 mit vielen weiteren Seeds. Es muss überall „0 falsch“ stehen und die längste Zeit unter 5000 ms liegen.
 5. Lies die Texte aller drei Stufen einmal so, wie der Nutzer sie sieht: Stimmen Zahlen und Rechnungen? Verrät etwas vor Hinweis 4 zu viel? Rechne ein Beispiel aus der Erklärung nach.
-6. `npm test` und `npm run oberflaeche` müssen ohne Fehler durchlaufen. Der zweite Befehl baut die Seite und prüft auch die neue Aufgabe bei 390 px. Fehlen die Testbrowser, reicht `npm run build`. Sag dann, dass die Browser-Tests nicht gelaufen sind.
+6. `npm test` und `npm run oberflaeche` müssen ohne Fehler durchlaufen. Der zweite Befehl baut die Seite und prüft auch die neue Aufgabe auf schmalen Schirmen. Fehlen die Testbrowser, reicht `npm run build`. Sag dann, dass die Browser-Tests nicht gelaufen sind.
 7. `git diff <Startpunkt> --numstat -- tests` darf bei vorhandenen Prüfsummen (`*.snap`) keine gelöschten Zeilen zeigen. Sonst hast du eine alte Aufgabe verändert. Mache das rückgängig.
 
 Hast du deinen eigenen Generator nach Schritt 3 geändert, erneuere nur seine Prüfsummen: `npx vitest run <Testdatei> -t "<id>" -u`. Benutze `-u` nie ohne `-t`.

@@ -2,7 +2,8 @@ import type { Page } from '@playwright/test';
 import { AUFGABEN, findeThema, KATEGORIE_THEMEN, KATEGORIEN, STUFEN, VORSCHAU, WOCHEN } from './daten';
 import { expect, test } from './hilfen';
 
-test.use({ viewport: { width: 390, height: 844 } });
+/** Ein übliches Handy und der Schreibtisch mit 400 % Zoom, den WCAG 1.4.10 verlangt. */
+const BREITEN = [390, 320];
 
 /** Adresse und Überschrift. Die Listen kommen aus den Daten, neue Seiten sind also automatisch dabei. */
 type Seite = [adresse: string, titel: string];
@@ -65,7 +66,7 @@ function zuBreit(page: Page) {
 }
 
 for (const [name, seiten] of Object.entries(GRUPPEN)) {
-  test(`bei 390 px passt alles: ${name}`, async ({ page }) => {
+  test(`auf schmalen Schirmen passt alles: ${name}`, async ({ page }) => {
     expect(seiten.length).toBeGreaterThan(0);
     await page.addInitScript((stand) => localStorage.setItem('krypto-werkstatt', stand), ALLES_OFFEN);
     for (const [adresse, titel] of seiten) {
@@ -78,7 +79,11 @@ for (const [name, seiten] of Object.entries(GRUPPEN)) {
         document.querySelectorAll('details').forEach((d) => (d.open = true));
         await document.fonts.ready;
       });
-      expect.soft(await zuBreit(page), adresse).toEqual([]);
+      for (const width of BREITEN) {
+        await page.setViewportSize({ width, height: 844 });
+        // Mit poll, weil WebKit die Seite nach dem Verkleinern erst einen Moment später neu anordnet.
+        await expect.soft.poll(() => zuBreit(page), { message: `${adresse} bei ${width} px`, timeout: 3000 }).toEqual([]);
+      }
     }
   });
 }
