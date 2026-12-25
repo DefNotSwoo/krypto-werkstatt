@@ -41,6 +41,9 @@ function entwederOder(a: Wert, b: Wert): bigint {
   if (!g) throw new Error('⊕ nur mit ganzen Zahlen');
   return g[0] ^ g[1];
 }
+function euklid(a: Wert, b: Wert): bigint {
+  return b === 0n ? BigInt(a) : euklid(b, rest(a, b));
+}
 function fakultaet(n: Wert): bigint {
   let f = 1n;
   for (let i = 2n; i <= BigInt(n); i++) f *= i;
@@ -61,6 +64,10 @@ function rechne(teile: Knoten[]): Wert {
   if (teile.length > 1 && kopf(teile.at(-1)) === '!') return fakultaet(rechne(teile.slice(0, -1)));
   if (teile.length === 2 && teile[0].art === 'index' && kopf(teile[0].basis) === 'log' && teile[0].unten) {
     return Math.log(zahl(wert(teile[1]))) / Math.log(zahl(wert(teile[0].unten)));
+  }
+  if (teile.length === 2 && kopf(teile[0]) === 'ggT' && teile[1].art === 'klammer') {
+    const i = teile[1].teile.findIndex((t) => kopf(t) === ',');
+    return euklid(rechne(teile[1].teile.slice(0, i)), rechne(teile[1].teile.slice(i + 1)));
   }
   if (teile.length !== 1) throw new Unbekannt();
   return wert(teile[0]);

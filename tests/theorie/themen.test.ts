@@ -12,7 +12,7 @@ const texte = import.meta.glob<Thema>('../../src/theorie/themen/*.ts', { eager: 
 const inhalt = (id: string) => texte[`../../src/theorie/themen/${id}.ts`];
 
 /** Namen von Funktionen und Rechenzeichen, die man nicht jedes Mal erklären muss. */
-const BEKANNT = new Set(['mod', 'log']);
+const BEKANNT = new Set(['mod', 'log', 'ggT']);
 
 function bloeckeTief(bloecke: Block[]): Block[] {
   return bloecke.flatMap((b) => (b.art === 'klappe' ? [b, ...bloeckeTief(b.bloecke)] : [b]));

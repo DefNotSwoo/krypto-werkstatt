@@ -100,6 +100,72 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'AES als Schlüsselstrom, dazu ein Siegel gegen Veränderung.',
     aufgaben: [],
   },
+  {
+    id: 'modulo',
+    titel: 'Rechnen modulo n',
+    kurz: 'Reste, ggT, Inverses und schnelles Potenzieren.',
+    aufgaben: [],
+  },
+  {
+    id: 'rsa',
+    titel: 'RSA',
+    kurz: 'Zwei Primzahlen, ein öffentlicher und ein privater Schlüssel.',
+    aufgaben: ['kleines-n'],
+  },
+  {
+    id: 'primzahlen',
+    titel: 'Primzahlen wählen',
+    kurz: 'Groß, unabhängig und wirklich zufällig, sonst zerfällt der Schlüssel.',
+    aufgaben: ['kleines-n', 'fermat'],
+  },
+  {
+    id: 'rsa-padding',
+    titel: 'Padding und Restsatz',
+    kurz: 'Warum man Nachrichten nie nackt in RSA steckt.',
+    aufgaben: ['kleiner-exponent', 'gemeinsamer-modulus'],
+  },
+  {
+    id: 'hashfunktionen',
+    titel: 'Hashfunktionen',
+    kurz: 'Fingerabdrücke für Daten, und wie schwer Treffer zu finden sind.',
+    aufgaben: [],
+  },
+  {
+    id: 'passwoerter',
+    titel: 'Passwörter speichern',
+    kurz: 'Warum ein Hash allein nicht reicht.',
+    aufgaben: ['wortliste'],
+  },
+  {
+    id: 'mac',
+    titel: 'MAC und HMAC',
+    kurz: 'Ein Fingerabdruck, den nur Eingeweihte berechnen können.',
+    aufgaben: ['length-extension'],
+  },
+  {
+    id: 'gruppen',
+    titel: 'Gruppen und Generatoren',
+    kurz: 'Die Rechenwelt hinter Diffie-Hellman und RSA.',
+    aufgaben: [],
+  },
+  {
+    id: 'diffie-hellman',
+    titel: 'Diffie-Hellman',
+    kurz: 'Ein gemeinsames Geheimnis über eine abgehörte Leitung.',
+    aufgaben: ['kleine-gruppe'],
+  },
+  {
+    id: 'echtheit',
+    titel: 'Echtheit und Wiederholung',
+    kurz: 'Mit wem spreche ich, und ist die Nachricht frisch?',
+    aufgaben: ['mitm'],
+  },
+  {
+    id: 'checkliste',
+    titel: 'Was prüfe ich zuerst?',
+    kurz: 'Eine Checkliste quer durch alle Kategorien.',
+    aufgaben: ['meisterstueck'],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -107,9 +173,9 @@ export const KATEGORIE_THEMEN: Record<KategorieId, string[]> = {
   klassisch: ['caesar', 'substitution', 'vigenere', 'transposition'],
   xor: ['xor', 'wiederholter-schluessel', 'one-time-pad', 'zufall'],
   aes: ['aes', 'ecb', 'cbc', 'ctr-gcm'],
-  rsa: [],
-  protokolle: [],
-  finale: [],
+  rsa: ['modulo', 'rsa', 'primzahlen', 'rsa-padding'],
+  protokolle: ['hashfunktionen', 'passwoerter', 'mac', 'gruppen', 'diffie-hellman', 'echtheit'],
+  finale: ['checkliste'],
 };
 
 export interface Woche {
