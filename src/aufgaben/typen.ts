@@ -18,8 +18,27 @@ export type Block =
   | { art: 'mathe'; formel: string }
   | { art: 'code'; sprache: 'js' | 'text'; text: string }
   | { art: 'tabelle'; kopf: string[]; zeilen: string[][] }
+  | Bild
   /** Eingeklappt, damit man bei mehreren Stationen nicht zu weit vorausliest. */
   | { art: 'klappe'; titel: string; bloecke: Block[] };
+
+/**
+ * Einfaches Schaubild als Daten. Die Oberfläche zeichnet daraus ein SVG, das auf
+ * dem Handy mitschrumpft. Punkte sind [x, y], gemessen bis zur Mitte.
+ */
+export interface Bild {
+  art: 'bild';
+  /** Ersetzt das Bild für alle, die es nicht sehen. */
+  beschreibung: string;
+  breite: number;
+  hoehe: number;
+  kaesten: { ort: [number, number]; breite: number; text: string; betont?: boolean }[];
+  xor?: [number, number][];
+  /** Linienzüge, die Pfeilspitze sitzt am letzten Punkt. */
+  pfeile: [number, number][][];
+}
+
+export const bild = (inhalt: Omit<Bild, 'art'>): Block => ({ art: 'bild', ...inhalt });
 
 export const text = (inhalt: string): Block => ({ art: 'text', text: inhalt });
 export const liste = (...punkte: string[]): Block => ({ art: 'liste', punkte });

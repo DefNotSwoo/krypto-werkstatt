@@ -36,6 +36,11 @@ function hoch(a: Wert, b: Wert): Wert {
   const g = ganz(a, b);
   return g && g[1] >= 0n ? g[0] ** g[1] : zahl(a) ** zahl(b);
 }
+function entwederOder(a: Wert, b: Wert): bigint {
+  const g = ganz(a, b);
+  if (!g) throw new Error('⊕ nur mit ganzen Zahlen');
+  return g[0] ^ g[1];
+}
 function fakultaet(n: Wert): bigint {
   let f = 1n;
   for (let i = 2n; i <= BigInt(n); i++) f *= i;
@@ -44,12 +49,12 @@ function fakultaet(n: Wert): bigint {
 
 /** Rechnet eine Folge von Knoten aus. mod bindet am schwächsten, dann + und −, dann · und /. */
 function rechne(teile: Knoten[]): Wert {
-  for (const stufe of [['mod'], ['+', '−'], ['·', '/']]) {
+  for (const stufe of [['mod'], ['+', '−', '⊕'], ['·', '/']]) {
     for (let i = teile.length - 1; i > 0; i--) {
       const z = kopf(teile[i]);
       if (!stufe.includes(z)) continue;
       const [a, b] = [rechne(teile.slice(0, i)), rechne(teile.slice(i + 1))];
-      return { mod: rest, '+': plus, '−': minus, '·': mal, '/': durch }[z]!(a, b);
+      return { mod: rest, '+': plus, '−': minus, '⊕': entwederOder, '·': mal, '/': durch }[z]!(a, b);
     }
   }
   if (kopf(teile[0]) === '−') return minus(0n, rechne(teile.slice(1)));
@@ -78,6 +83,12 @@ function wert(k: Knoten): Wert {
     case 'wurzel':
       return Math.sqrt(zahl(wert(k.inhalt)));
     case 'index':
+      // 1011_2 ist binär, "4B"_16 hexadezimal.
+      if (k.unten && !k.oben) {
+        const [ziffern, basis] = [kopf(k.basis), kopf(k.unten)];
+        if (basis === '2' && /^[01]+$/.test(ziffern)) return BigInt(`0b${ziffern}`);
+        if (basis === '16' && /^[0-9A-F]+$/.test(ziffern)) return BigInt(`0x${ziffern}`);
+      }
       if (k.unten || !k.oben) throw new Unbekannt();
       return hoch(wert(k.basis), wert(k.oben));
     default:

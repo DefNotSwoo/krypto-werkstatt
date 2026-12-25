@@ -37,13 +37,15 @@ describe('Nachrechnen', () => {
     'sqrt{2} ≈ 1,41',
     '2^{-3} = 0,125',
     '⌈log_2(240)⌉ = 8',
+    '1011_2 ⊕ 0110_2 = 1101_2',
+    '"4B"_16 ⊕ "2A"_16 = "61"_16 = 97',
   ])('%s stimmt', (f) => {
     const { geprueft, falsch } = nachrechnen(f);
     expect(geprueft).toBeGreaterThan(0);
     expect(falsch).toEqual([]);
   });
 
-  it.each(['(22 + 5) mod 26 = 2', 'x = 3 = 4', '7 · 43 ≡ 2 mod 60', 'log_2(26!) ≈ 88,3', '2^128 ≈ 3 · 10^38', '1 / 3 = 0,33'])(
+  it.each(['(22 + 5) mod 26 = 2', 'x = 3 = 4', '7 · 43 ≡ 2 mod 60', 'log_2(26!) ≈ 88,3', '2^128 ≈ 3 · 10^38', '1 / 3 = 0,33', '1011_2 ⊕ 0110_2 = 1100_2'])(
     '%s fällt auf',
     (f) => expect(nachrechnen(f).falsch).toHaveLength(1),
   );

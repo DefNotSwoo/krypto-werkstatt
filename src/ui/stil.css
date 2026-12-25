@@ -410,3 +410,13 @@ p math, li math, dd math, summary math { font-size: 1.05em; }
   .kopf nav a { padding: 0.45rem 0.55rem; }
   .wochen > li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Schaubilder */
+.schaubild { display: block; width: 100%; height: auto; }
+.schaubild polyline, .schaubild .xor { fill: none; stroke: var(--tinte); stroke-width: 1.5; }
+.schaubild .spitze { fill: var(--tinte); }
+.schaubild rect { fill: var(--blatt); stroke: #8b9b99; }
+.schaubild .xor circle { fill: var(--blatt); }
+.schaubild text { font: 0.875rem var(--sans); fill: var(--tinte); text-anchor: middle; dominant-baseline: central; }
+.schaubild .betont rect { fill: var(--petrol); stroke: var(--petrol); }
+.schaubild .betont text { fill: #fff; font-weight: 600; }

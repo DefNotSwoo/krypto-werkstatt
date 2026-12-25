@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Block } from '../aufgaben/typen';
 import { Formel } from './Formel';
+import { Schaubild } from './Schaubild';
 import { KopierKnopf } from './KopierKnopf';
 
 /** Wandelt `Code`, **fett** und $Formeln$ um. Es wird nie HTML aus Daten eingesetzt. */
@@ -42,6 +43,8 @@ function EinBlock({ block }: { block: Block }) {
           </pre>
         </div>
       );
+    case 'bild':
+      return <Schaubild bild={block} />;
     case 'klappe':
       return (
         <details className="klappe">
