@@ -2,6 +2,9 @@ import type { Anfrage, Antwort, OrakelOrt } from './orakel.worker';
 
 export type { OrakelOrt } from './orakel.worker';
 
+export const NICHT_ERREICHBAR =
+  'Das Orakel ließ sich nicht starten. Lade die Seite neu, dein Fortschritt und dein Code bleiben erhalten.';
+
 /** Startet den Orakel-Worker. Wer den Kanal bekommt, kann Fragen stellen. */
 export function orakelStarten(ort: OrakelOrt, beiFehler: () => void): { kanal: MessagePort; beenden: () => void } {
   const worker = new Worker(new URL('./orakel.worker.ts', import.meta.url), { type: 'module' });
@@ -25,7 +28,7 @@ export class OrakelGespraech {
   frage(befehl: string, eingabe: string): Promise<Antwort> {
     if (!this.verbindung) {
       this.verbindung = orakelStarten(this.ort, () => {
-        for (const [nr, melden] of this.offen) melden({ nr, fehler: 'Das Orakel ist nicht erreichbar.' });
+        for (const [nr, melden] of this.offen) melden({ nr, fehler: NICHT_ERREICHBAR });
         this.beenden();
       });
       this.verbindung.kanal.onmessage = ({ data }: MessageEvent<Antwort>) => {

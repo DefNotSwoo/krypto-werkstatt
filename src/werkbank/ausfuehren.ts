@@ -1,5 +1,5 @@
 import type { MaterialMap } from '../aufgaben/typen';
-import { orakelStarten } from '../orakel/verbindung';
+import { NICHT_ERREICHBAR, orakelStarten } from '../orakel/verbindung';
 import type { OrakelOrt } from '../orakel/verbindung';
 import LAUFZEIT from './laufzeit.worker.js?raw';
 
@@ -60,7 +60,7 @@ export function ausfuehren(
   // Jeder Lauf bekommt ein frisches Orakel. Beide Worker reden direkt
   // miteinander, die Seite reicht nur den Kanal weiter.
   const server = orakel && orakelStarten(orakel.ort, () => {
-    beenden({ art: 'gescheitert', text: 'Das Orakel ist nicht erreichbar.', zeile: null });
+    beenden({ art: 'gescheitert', text: NICHT_ERREICHBAR, zeile: null });
   });
   if (server) worker.postMessage(null, [server.kanal]);
 

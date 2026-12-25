@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { findeAufgabe } from '../aufgaben/register';
+import { Fehlerfang } from '../ui/Fehlerfang';
 import { KopierKnopf } from '../ui/KopierKnopf';
 import { Textkasten } from '../ui/Textkasten';
 import type { Ablage } from './ablage';
@@ -111,9 +112,11 @@ export function Skript({ stand, setze }: { stand: Ablage['skript']; setze: Setze
           </>
         )}
       </p>
-      <Suspense fallback={<div className="editor laedt">Editor wird geladen …</div>}>
-        <Editor ref={griff} start={start.current} onAendern={merken} onStarten={starten} />
-      </Suspense>
+      <Fehlerfang was="Der Editor">
+        <Suspense fallback={<div className="editor laedt">Editor wird geladen …</div>}>
+          <Editor ref={griff} start={start.current} onAendern={merken} onStarten={starten} />
+        </Suspense>
+      </Fehlerfang>
       <div className="knopfreihe">
         {/* Ein Knopf für beides, damit der Tastaturfokus beim Start bleibt. */}
         <button type="button" className="knopf haupt" onClick={abbrechen ?? starten}>

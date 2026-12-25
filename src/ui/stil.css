@@ -104,6 +104,7 @@ main { max-width: 84rem; margin: 0 auto; padding: 2.25rem clamp(1rem, 4vw, 3rem)
 .knopf.haupt:hover { background: var(--orange-dunkel); }
 .knopf.klein { font-size: 0.95rem; padding: 0.42rem 0.75rem; }
 .knopfreihe { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.nicht-geladen { max-width: 44rem; display: grid; gap: 0.9rem; justify-items: start; padding: 1rem 1.2rem; background: var(--blatt); border-left: 4px solid var(--orange); }
 
 /* Aufgabenkarte */
 .karte-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-bottom: 2rem; }

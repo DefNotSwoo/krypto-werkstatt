@@ -202,10 +202,7 @@ export function ThemaSeite({ sammlung, kopf, fortschritt }: ThemaProps) {
       <article className="thema-text">
         <h1>{kopf.titel}</h1>
         {sammlung.hinweis && <p className="notiz">{sammlung.hinweis}</p>}
-        <Fehlerfang
-          key={kopf.id}
-          meldung="Dieser Text ließ sich nicht laden. Prüfe deine Verbindung und lade die Seite neu."
-        >
+        <Fehlerfang key={kopf.id} was="Dieser Text">
           <Suspense fallback={<p className="leise">Text wird geladen …</p>}>
             <ThemaInhalt id={kopf.id} />
           </Suspense>
