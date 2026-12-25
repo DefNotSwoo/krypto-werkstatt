@@ -3,7 +3,7 @@ import { KATEGORIEN } from '../../src/aufgaben/kategorien';
 import { AUFGABEN, findeAufgabe } from '../../src/aufgaben/register';
 import type { Block } from '../../src/aufgaben/typen';
 import { formelLesen, namenIn } from '../../src/theorie/formel';
-import { findeThema, KATEGORIE_THEMEN, theorieZu, THEMEN, WOCHEN } from '../../src/theorie/plan';
+import { findeThema, KATEGORIE_THEMEN, theorieZu, THEMEN, VORSCHAU, WOCHEN } from '../../src/theorie/plan';
 import type { Thema } from '../../src/theorie/typen';
 import { routeLesen } from '../../src/ui/route';
 import { nachrechnen } from './rechnen';
@@ -47,20 +47,25 @@ describe('Plan', () => {
   });
 
   it('alle verlinkten Aufgaben und Themen gibt es', () => {
-    for (const id of [...THEMEN, ...WOCHEN].flatMap((x) => x.aufgaben)) expect(findeAufgabe(id), id).toBeDefined();
-    for (const id of [...WOCHEN.flatMap((w) => w.themen), ...Object.values(KATEGORIE_THEMEN).flat()]) {
+    for (const id of [...THEMEN, ...WOCHEN, VORSCHAU].flatMap((x) => x.aufgaben)) expect(findeAufgabe(id), id).toBeDefined();
+    for (const id of [...WOCHEN.flatMap((w) => w.themen), ...VORSCHAU.themen, ...Object.values(KATEGORIE_THEMEN).flat()]) {
       expect(findeThema(id), id).toBeDefined();
     }
   });
 
   it('jedes Thema ist über eine Woche oder Kategorie erreichbar', () => {
-    const erreichbar = new Set([...WOCHEN.flatMap((w) => w.themen), ...Object.values(KATEGORIE_THEMEN).flat()]);
+    const erreichbar = new Set([...WOCHEN.flatMap((w) => w.themen), ...VORSCHAU.themen, ...Object.values(KATEGORIE_THEMEN).flat()]);
     expect(THEMEN.map((t) => t.id).filter((id) => !erreichbar.has(id))).toEqual([]);
   });
 
   it('die Wochen sind fortlaufend nummeriert, jede Kategorie ist vorgesehen', () => {
     expect(WOCHEN.map((w) => w.nr)).toEqual(WOCHEN.map((_, i) => i + 1));
     expect(Object.keys(KATEGORIE_THEMEN)).toEqual(KATEGORIEN.map((k) => k.id));
+  });
+
+  it('kein Thema der Vorschau steckt schon in einer Woche', () => {
+    const inWochen = new Set(WOCHEN.flatMap((w) => w.themen));
+    expect(VORSCHAU.themen.filter((id) => inWochen.has(id))).toEqual([]);
   });
 
   it('eine Woche nennt alle Aufgaben ihrer Themen', () => {
@@ -85,6 +90,7 @@ describe('Plan', () => {
     expect(routeLesen('#/studium')).toEqual({ seite: 'studium' });
     expect(routeLesen('#/studium/1')).toEqual({ seite: 'theorie', ort: { woche: 1 }, thema: null });
     expect(routeLesen('#/studium/1/caesar')).toEqual({ seite: 'theorie', ort: { woche: 1 }, thema: 'caesar' });
+    expect(routeLesen('#/studium/vorschau/tls')).toEqual({ seite: 'theorie', ort: { woche: 'vorschau' }, thema: 'tls' });
     expect(routeLesen('#/studium/x')).toEqual({ seite: 'unbekannt' });
     expect(routeLesen('#/theorie/klassisch/a/b')).toEqual({ seite: 'unbekannt' });
   });

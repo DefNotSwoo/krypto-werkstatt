@@ -105,6 +105,7 @@ function wert(k: Knoten): Wert {
       if (k.unten && !k.oben) {
         const [ziffern, basis] = [kopf(k.basis), kopf(k.unten)];
         if (basis === '2' && /^[01]+$/.test(ziffern)) return BigInt(`0b${ziffern}`);
+        if (basis === '8' && /^[0-7]+$/.test(ziffern)) return BigInt(`0o${ziffern}`);
         if (basis === '16' && /^[0-9A-F]+$/.test(ziffern)) return BigInt(`0x${ziffern}`);
       }
       if (k.unten || !k.oben) throw new Unbekannt();

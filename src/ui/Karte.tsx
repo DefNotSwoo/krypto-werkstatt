@@ -4,7 +4,7 @@ import { STUFEN } from '../aufgaben/typen';
 import type { Aufgabe } from '../aufgaben/typen';
 import { typErgebnis } from '../fortschritt/modell';
 import type { Fortschritt } from '../fortschritt/modell';
-import { KATEGORIE_THEMEN, WOCHEN } from '../theorie/plan';
+import { KATEGORIE_THEMEN, VORSCHAU, WOCHEN } from '../theorie/plan';
 import { aufgabenStand } from './Theorie';
 import { ZufallsWahl } from './ZufallsWahl';
 
@@ -77,6 +77,15 @@ function Studiengang({ fortschritt }: { fortschritt: Fortschritt }) {
             </li>
           ),
         )}
+        <li>
+          <a className="werkzeug" href="#/studium/vorschau">
+            <span className="werkzeug-text">
+              <span>{VORSCHAU.titel}</span>
+              <strong>Was noch kommen könnte</strong>
+              <span className="stufen">eigene Ergänzung</span>
+            </span>
+          </a>
+        </li>
       </ol>
     </section>
   );

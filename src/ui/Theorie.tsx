@@ -6,12 +6,13 @@ import type { KategorieId } from '../aufgaben/typen';
 import { typErgebnis } from '../fortschritt/modell';
 import type { Fortschritt } from '../fortschritt/modell';
 import { themaLaden } from '../theorie/laden';
-import { findeThema, KATEGORIE_THEMEN, WOCHEN } from '../theorie/plan';
+import { findeThema, KATEGORIE_THEMEN, VORSCHAU, WOCHEN } from '../theorie/plan';
 import type { ThemaKopf } from '../theorie/plan';
 import type { FormelEintrag, Thema } from '../theorie/typen';
 import { Bloecke, inline } from './Bloecke';
 import { Fehlerfang } from './Fehlerfang';
 import { Formel } from './Formel';
+import type { Ort } from './route';
 
 /** Eine Woche oder eine Kategorie: Themen in fester Reihenfolge und Aufgaben dazu. */
 export interface Sammlung {
@@ -22,19 +23,25 @@ export interface Sammlung {
   oben: { titel: string; link: string };
   themen: ThemaKopf[];
   aufgaben: string[];
+  /** Steht über jeder Seite der Sammlung. */
+  hinweis?: string;
 }
 
 const koepfe = (ids: string[]) => ids.flatMap((id) => findeThema(id) ?? []);
 
-export function sammlungFinden(ort: { woche: number } | { kategorie: string }): Sammlung | undefined {
+export function sammlungFinden(ort: Ort): Sammlung | undefined {
+  const studium = { titel: 'Mein Studiengang', link: '#/studium' };
   if ('woche' in ort) {
+    if (ort.woche === 'vorschau') {
+      return { ...VORSCHAU, link: '#/studium/vorschau', oben: studium, themen: koepfe(VORSCHAU.themen) };
+    }
     const w = WOCHEN.find((x) => x.nr === ort.woche);
     return (
       w && {
         titel: `Woche ${w.nr}: ${w.titel}`,
         kurz: w.kurz,
         link: `#/studium/${w.nr}`,
-        oben: { titel: 'Mein Studiengang', link: '#/studium' },
+        oben: studium,
         themen: koepfe(w.themen),
         aufgaben: w.aufgaben,
       }
@@ -106,6 +113,22 @@ export function StudiumSeite({ fortschritt }: { fortschritt: Fortschritt }) {
             </p>
           </li>
         ))}
+        <li>
+          <span className="wochen-nr">{VORSCHAU.titel}</span>
+          <div>
+            <h2>
+              <a href="#/studium/vorschau">Was noch kommen könnte</a>
+            </h2>
+            <p>
+              {VORSCHAU.kurz} {VORSCHAU.hinweis}
+            </p>
+          </div>
+          <p className="leise">
+            {VORSCHAU.themen.length} Themen
+            <br />
+            {aufgabenStand(fortschritt, VORSCHAU.aufgaben)}
+          </p>
+        </li>
       </ol>
     </div>
   );
@@ -123,6 +146,7 @@ export function SammlungSeite({ sammlung, fortschritt }: { sammlung: Sammlung; f
         <h1>{sammlung.titel}</h1>
         <p>{sammlung.kurz}</p>
       </header>
+      {sammlung.hinweis && <p className="notiz">{sammlung.hinweis}</p>}
       {themen.length === 0 ? (
         <p className="notiz">Die Erklärungen zu diesem Teil sind noch im Bau.</p>
       ) : (
@@ -176,6 +200,7 @@ export function ThemaSeite({ sammlung, kopf, fortschritt }: ThemaProps) {
       </nav>
       <article className="thema-text">
         <h1>{kopf.titel}</h1>
+        {sammlung.hinweis && <p className="notiz">{sammlung.hinweis}</p>}
         <Fehlerfang
           key={kopf.id}
           meldung="Dieser Text ließ sich nicht laden. Prüfe deine Verbindung und lade die Seite neu."

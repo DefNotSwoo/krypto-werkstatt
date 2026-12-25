@@ -322,6 +322,48 @@ export const THEMEN: ThemaKopf[] = [
     kurz: 'Fehlerbaum, Ereignisbaum und Sicherheitsstufen.',
     aufgaben: [],
   },
+  {
+    id: 'zugriffskontrolle',
+    titel: 'Wer darf was?',
+    kurz: 'Anmelden, Berechtigen und die Zugriffskontrollmatrix.',
+    aufgaben: [],
+  },
+  {
+    id: 'unix-rechte',
+    titel: 'Rechte unter Unix',
+    kurz: 'rwx, Oktalzahlen und warum eine Maske keine Subtraktion ist.',
+    aufgaben: [],
+  },
+  {
+    id: 'passwort-regeln',
+    titel: 'Passwortregeln heute',
+    kurz: 'Länge schlägt Sonderzeichen, und warum ständiges Ändern schadet.',
+    aufgaben: ['wortliste'],
+  },
+  {
+    id: 'tls',
+    titel: 'Netze und TLS',
+    kurz: 'Was beim Schloss-Symbol im Browser passiert.',
+    aufgaben: ['ecb-erkennen', 'ecb-auslesen', 'cbc-bitflipping', 'padding-orakel', 'mitm'],
+  },
+  {
+    id: 'schwachstellen',
+    titel: 'Schwachstellen und Seitenkanäle',
+    kurz: 'Wenn Daten zu Befehlen werden, und Geräte sich verplappern.',
+    aufgaben: ['padding-orakel'],
+  },
+  {
+    id: 'vorfaelle',
+    titel: 'Vorfälle und Forensik',
+    kurz: 'Was tun, wenn es passiert ist?',
+    aufgaben: [],
+  },
+  {
+    id: 'usable-security',
+    titel: 'Usable Security',
+    kurz: 'Sicherheit, die Menschen wirklich benutzen können.',
+    aufgaben: [],
+  },
 ];
 
 /** Themen je Kategorie. Eine leere Liste heißt: noch im Bau. */
@@ -411,10 +453,22 @@ export const WOCHEN: Woche[] = [
     nr: 10,
     titel: 'Systemsicherheit und Passwörter',
     kurz: 'Zugriffsrechte, Hashfunktionen und gespeicherte Passwörter.',
-    themen: [],
+    themen: ['zugriffskontrolle', 'unix-rechte', 'hashfunktionen', 'passwoerter', 'passwort-regeln'],
     aufgaben: ['wortliste', 'length-extension'],
   },
 ];
+
+/**
+ * Eigener Stoff zu Themen, die in der Vorlesung wahrscheinlich noch kommen. Sobald
+ * eins dran war, wandert seine Kennung von hier in eine neue Woche oben.
+ */
+export const VORSCHAU = {
+  titel: 'Vorschau',
+  kurz: 'Themen, die wahrscheinlich noch kommen: Netze, Schwachstellen, Vorfälle und Bedienbarkeit.',
+  hinweis: 'Eigene Ergänzung, noch nicht aus der Vorlesung.',
+  themen: ['tls', 'schwachstellen', 'vorfaelle', 'usable-security'],
+  aufgaben: ['ecb-erkennen', 'ecb-auslesen', 'cbc-bitflipping', 'padding-orakel', 'mitm'],
+};
 
 export const findeThema = (id: string): ThemaKopf | undefined => THEMEN.find((t) => t.id === id);
 

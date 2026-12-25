@@ -2,12 +2,15 @@ import { STUFEN } from '../aufgaben/typen';
 import type { Stufe } from '../aufgaben/typen';
 import { seedPruefen } from '../zufall/seed';
 
+/** Welche Sammlung von Themen: eine Woche, die Vorschau oder eine Kategorie. */
+export type Ort = { woche: number | 'vorschau' } | { kategorie: string };
+
 export type Route =
   | { seite: 'karte' }
   | { seite: 'fortschritt' }
   | { seite: 'werkbank' }
   | { seite: 'studium' }
-  | { seite: 'theorie'; ort: { woche: number } | { kategorie: string }; thema: string | null }
+  | { seite: 'theorie'; ort: Ort; thema: string | null }
   | { seite: 'aufgabe'; id: string; stufe: Stufe | null; seed: string | null; version: number | null }
   | { seite: 'unbekannt' };
 
@@ -18,10 +21,10 @@ export function routeLesen(hash: string): Route {
   if (pfad === 'fortschritt') return { seite: 'fortschritt' };
   if (pfad === 'werkbank') return { seite: 'werkbank' };
   if (pfad === 'studium') return { seite: 'studium' };
-  const theorie = pfad.match(/^(?:studium\/(\d{1,2})|theorie\/([a-z]+))(?:\/([a-z0-9-]+))?$/);
+  const theorie = pfad.match(/^(?:studium\/(\d{1,2}|vorschau)|theorie\/([a-z]+))(?:\/([a-z0-9-]+))?$/);
   if (theorie) {
     const [, woche, kategorie, thema = null] = theorie;
-    return { seite: 'theorie', ort: woche ? { woche: Number(woche) } : { kategorie }, thema };
+    return { seite: 'theorie', ort: woche ? { woche: woche === 'vorschau' ? woche : Number(woche) } : { kategorie }, thema };
   }
   const id = pfad.match(/^aufgabe\/([a-z0-9-]+)$/)?.[1];
   if (!id) return { seite: 'unbekannt' };
