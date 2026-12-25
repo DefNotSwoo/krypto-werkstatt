@@ -27,13 +27,16 @@ npm run dev
 | Befehl | Zweck |
 | --- | --- |
 | `npm run dev` | Entwicklungsserver |
-| `npm test` | alle Tests |
+| `npm test` | Tests für Kryptografie, Aufgaben und Theorie |
+| `npm run oberflaeche` | Seite bauen und in Chromium, Firefox und WebKit prüfen |
 | `npm run build` | Typprüfung und fertige Seite in `dist/` |
 | `npm run preview` | fertige Seite lokal ansehen |
 | `npm run orakel` | Orakel auf `127.0.0.1:4100`, für Lösungen in Java oder anderen Sprachen |
 | `npm run aufgaben -- pruefe <id>` | eine Aufgabe mit vielen zusätzlichen Seeds prüfen |
 
-`dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages. Der Workflow `.github/workflows/seite.yml` testet jeden Stand auf `main`. Veröffentlicht wird nur von Hand über **Actions > Seite > Run workflow**.
+Vor dem ersten `npm run oberflaeche` lädt `npx playwright install --only-shell chromium firefox webkit` die Testbrowser, rund 330 MB.
+
+`dist/` besteht nur aus statischen Dateien mit relativen Pfaden und läuft deshalb auch in einem Unterordner, zum Beispiel bei GitHub Pages. Der Workflow `.github/workflows/seite.yml` prüft jeden Stand auf `main` mit beiden Testarten. Veröffentlicht wird nur von Hand über **Actions > Seite > Run workflow**.
 
 ## Ehrlich gesagt
 
@@ -55,6 +58,7 @@ npm run dev
 | `src/fortschritt` | Punkte, Hinweise, Speichern |
 | `src/ui` | Oberfläche in React |
 | `tests` | Tests mit Vitest |
+| `oberflaeche` | Browser-Tests mit Playwright |
 | `werkzeuge` | Skripte für die Kommandozeile, Lizenzliste für den Build |
 
 ### Wie die Aufgaben geprüft werden
@@ -64,6 +68,10 @@ Zu jeder Aufgabe gehört ein Angriff, der nur das öffentliche Material und das 
 ### Wie die Theorie geprüft wird
 
 Formeln stehen als Text im Quelltext, zum Beispiel `c = (m + k) mod 26`. Daraus entsteht ein Baum, den die Seite als MathML anzeigt und mit dem die Tests rechnen. So wird jede ausgeschriebene Zahlengleichung nachgerechnet, und Umformungen wie `2^{n+1} = 2 · 2^n` werden mit eingesetzten Zahlen geprüft. Weitere Tests vergleichen Beispiele und Tabellen mit den Funktionen aus `src/crypto`. Ob ein Text gut erklärt, kann kein Test prüfen.
+
+### Wie die Oberfläche geprüft wird
+
+Playwright bedient die gebaute Seite in Chromium, Firefox und WebKit: Aufgabe lösen, Fortschritt sichern und laden, Orakel und Editor benutzen, durch die Theorie blättern. Dazu öffnet es jede Seite bei 390 px Breite und sucht nach Teilen, die über den Rand ragen. Jeder Test scheitert auch an Fehlern in der Konsole und an Anfragen nach außen. WebKit ist die Grundlage von Safari, ersetzt aber kein echtes iPhone.
 
 ### Eigener Code im Editor
 
@@ -84,7 +92,7 @@ Die KI hilft nur beim Entwickeln. Die Website selbst ruft keine KI auf und enth�
 
 ## Technik
 
-Vite, React, TypeScript (strict), Vitest und CodeMirror für den Editor. Weitere Bibliotheken zur Laufzeit gibt es nicht, auch keine für Kryptografie.
+Vite, React, TypeScript (strict), Vitest, Playwright und CodeMirror für den Editor. Weitere Bibliotheken zur Laufzeit gibt es nicht, auch keine für Kryptografie.
 
 ## Lizenz
 

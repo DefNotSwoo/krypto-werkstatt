@@ -12,7 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  pruefen:
+  # Beide Prüfungen laufen gleichzeitig, veröffentlicht wird nur, wenn beide bestehen.
+  tests:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,7 +26,22 @@ jobs:
           node-version: 26
       - run: npm ci
       - run: npm test
+
+  oberflaeche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: npm ci
       - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium firefox webkit
+      - run: npx playwright test
+      # Genau der Build, den die Browser gerade geprüft haben.
       - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -33,7 +49,7 @@ jobs:
 
   veroeffentlichen:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: pruefen
+    needs: [tests, oberflaeche]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

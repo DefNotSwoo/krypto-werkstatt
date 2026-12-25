@@ -14,7 +14,8 @@
     "orakel": "node werkzeuge/orakel.mjs",
     "aufgaben": "node werkzeuge/aufgaben.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "oberflaeche": "npm run build && playwright test"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",
@@ -30,6 +31,7 @@
     "@fontsource-variable/bitter": "^5.3.1",
     "@fontsource-variable/source-sans-3": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
